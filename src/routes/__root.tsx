@@ -18,6 +18,9 @@ export const Route = createRootRoute({
       { name: 'viewport', content: 'width=device-width,initial-scale=1' },
       { title: 'elias ghanayem' },
       { name: 'description', content: 'elias ghanayem, computer science student at the university of illinois urbana-champaign' },
+      { property: 'og:title', content: 'elias ghanayem' },
+      { property: 'og:description', content: 'computer science student at the university of illinois urbana-champaign' },
+      { property: 'og:type', content: 'website' },
     ],
     links: [
       { rel: 'icon', href: '/icon.svg', type: 'image/svg+xml' },

@@ -1,6 +1,6 @@
 # elias ghanayem
 
-My personal site. TanStack Start, React and TypeScript, running on Cloudflare Workers.
+My personal site, live at https://me.eghan.workers.dev. TanStack Start, React and TypeScript, running on Cloudflare Workers.
 
 The pixel drawings at the top are drawn in code. Their lit windows are Conway's Game of Life, and their color comes from
 the last song I played, film I watched or place I ate at.
@@ -22,6 +22,10 @@ npm run dev
 ```
 
 Open http://127.0.0.1:3000. To connect Spotify, visit `/connect`. Sign-ins last 6 months.
+
+## Publishing
+
+Every push to `main` is built and published by Cloudflare. New files in `migrations/` also need `npm run db:live`.
 
 ## License
 
