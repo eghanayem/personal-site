@@ -1,5 +1,5 @@
 // Based on assets/js/main.js from Wii.JS by andrewplus, GPL-3.0. Changed December 30, 2026:
-// no jQuery, original sounds, a Start button that opens the site, a live Chicago clock.
+// no jQuery, original sounds, a Start button that opens the site, a live clock.
 const $ = id => document.getElementById(id);
 const body = document.body, menu = document.querySelector('.main-menu'), splash = document.querySelector('.splash-screen');
 const HOME = '/';
@@ -43,38 +43,73 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeChannel(); });
 // Coming here with the browser's back button can restore the page mid-transition
 addEventListener('pageshow', e => { if (e.persisted) { body.className = ''; busy = false; } });
 
+// The visitor's own time and date
 function tick() {
-  const now = new Date(), zone = { timeZone: 'America/Chicago' };
-  $('time').textContent = now.toLocaleTimeString('en-US', { ...zone, hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).toLowerCase();
-  $('date').textContent = now.toLocaleDateString('en-US', { ...zone, weekday: 'short', month: 'numeric', day: 'numeric' }).toLowerCase().replace(',', '');
+  const now = new Date();
+  $('time').textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).toLowerCase();
+  $('date').textContent = now.toLocaleDateString('en-US', { weekday: 'short', month: 'numeric', day: 'numeric' }).toLowerCase().replace(',', '');
 }
 tick(); setInterval(tick, 5000);
 
-/* Original sounds, made in the browser */
-let audio, soundOn = true, tune = 0;
-function note(freq, when = 0, length = .16, loud = .07, type = 'triangle') {
-  if (!audio || !soundOn) return;
-  const o = audio.createOscillator(), g = audio.createGain(), at = audio.currentTime + when;
-  o.type = type; o.frequency.value = freq; o.connect(g).connect(audio.destination);
-  g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(loud, at + .012); g.gain.exponentialRampToValueAtTime(.0001, at + length);
+/* Original sounds and music for the menu, made in the browser */
+let audio, out, soundOn = true, tune = 0;
+// A soft bell: a pure tone with a quieter, shorter overtone
+function bell(freq, at, length = 1.2, loud = .05) {
+  [[1, 1, 1], [2, .35, .6], [4, .12, .25]].forEach(([times, share, last]) => {
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = freq * times; o.connect(g).connect(out);
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(loud * share, at + .008); g.gain.exponentialRampToValueAtTime(.0001, at + length * last);
+    o.start(at); o.stop(at + length * last + .02);
+  });
+}
+// A slow, breathy chord underneath
+function pad(freqs, at, length) {
+  freqs.forEach(freq => {
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.type = 'triangle'; o.frequency.value = freq; o.connect(g).connect(out);
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.012, at + length * .4); g.gain.linearRampToValueAtTime(0, at + length);
+    o.start(at); o.stop(at + length + .02);
+  });
+}
+// A pitch that slides, for zooming in and out
+function slide(from, to, length, loud = .05) {
+  const o = audio.createOscillator(), g = audio.createGain(), at = audio.currentTime;
+  o.frequency.setValueAtTime(from, at); o.frequency.exponentialRampToValueAtTime(to, at + length); o.connect(g).connect(out);
+  g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(loud, at + length * .3); g.gain.exponentialRampToValueAtTime(.0001, at + length);
   o.start(at); o.stop(at + length + .02);
 }
-const chime = list => list.forEach((f, i) => note(f, i * .075, .3));
-const sounds = { hover: () => note(880, 0, .06, .03), zip: () => chime([392, 523, 659, 784]), back: () => chime([523, 392]), start: () => chime([523, 659, 784, 1047]) };
+const ready = f => () => { if (audio && soundOn) f(audio.currentTime); };
+const sounds = {
+  hover: ready(at => bell(1175, at, .12, .025)),
+  zip: ready(at => { slide(220, 880, .5); bell(784, at + .1, .5); bell(1175, at + .28, .9); }),
+  back: ready(at => { slide(700, 200, .3); bell(587, at, .4); }),
+  start: ready(at => [587, 740, 880, 1175].forEach((f, i) => bell(f, at + i * .07, 1))),
+};
+// Four calm bars in D, with rests so it can loop without getting tiring. 0 is a rest.
+const BARS = [
+  { chord: [147, 220, 277, 330], line: [740, 0, 0, 880, 0, 0, 659, 0] },
+  { chord: [123, 185, 220, 294], line: [0, 587, 0, 0, 740, 0, 0, 0] },
+  { chord: [98, 196, 247, 370], line: [494, 0, 587, 0, 0, 740, 0, 659] },
+  { chord: [110, 196, 277, 330], line: [0, 0, 554, 0, 0, 0, 0, 0] },
+];
+const STEP = .36;
 function music(on) {
   clearInterval(tune); tune = 0;
   if (!on || !soundOn || !audio) return;
-  const line = [262, 330, 392, 494, 440, 392, 330, 0, 220, 262, 330, 440, 392, 330, 294, 0]; let i = 0;
+  let i = 0;
   tune = setInterval(() => {
-    if (document.hidden) return;
-    const f = line[i % line.length]; if (f) note(f, 0, .55, .025, 'sine');
-    if (i % 8 === 0) note(i % 16 ? 110 : 131, 0, 1.6, .035, 'sine');
+    if (document.hidden || audio.state !== 'running') return;
+    const bar = BARS[Math.floor(i / 8) % 4], step = i % 8, at = audio.currentTime + .03;
+    if (step === 0) pad(bar.chord, at, STEP * 8.6);
+    if (bar.line[step]) bell(bar.line[step], at, 1.6, .04);
+    if (step % 4 === 2) bell(bar.chord[2] * 2, at, .5, .012);
     i++;
-  }, 330);
+  }, STEP * 1000);
 }
 // Browsers only allow sound after a click or key press
-['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => {
-  audio ??= new AudioContext(); audio.resume(); if (!tune && !body.classList.contains('starting')) music(true);
+['pointerdown', 'click', 'keydown'].forEach(ev => addEventListener(ev, () => {
+  if (!audio) { audio = new AudioContext(); out = audio.destination; }
+  audio.resume(); if (!tune && !body.classList.contains('starting')) music(true);
 }, true));
 document.querySelectorAll('button, a').forEach(b => b.addEventListener('pointerenter', sounds.hover));
 $('sound').addEventListener('click', () => { soundOn = !soundOn; $('sound').textContent = soundOn ? 'sound on' : 'sound off'; $('sound').setAttribute('aria-pressed', soundOn); music(soundOn); });

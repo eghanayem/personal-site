@@ -2,6 +2,7 @@ import { HeadContent, Link, Outlet, Scripts, createRootRoute, useRouterState } f
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Footer } from '../components/Footer'
 import { Picture } from '../components/Picture'
+import { SoundButton } from '../components/SoundButton'
 import { ThemeButton } from '../components/ThemeButton'
 import styles from '../styles.css?url'
 
@@ -73,6 +74,7 @@ function Site() {
       <header>
         <h1>elias ghanayem</h1>
         <nav aria-label="main">
+          <SoundButton />
           {TABS.map((tab) => (
             <Link key={tab.to} to={tab.to} resetScroll={false} activeOptions={{ exact: tab.to === '/' }}>
               {tab.name}

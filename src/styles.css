@@ -29,14 +29,15 @@ main a:hover, .plain:hover { color: var(--accent); text-decoration-color: curren
 
 h1 { font-weight: 800; font-size: 38px; line-height: 1.1; letter-spacing: -.02em; margin: 0; text-align: center; }
 nav { display: flex; justify-content: center; align-items: center; gap: 26px; margin: 18px 0 24px; }
-nav a, #theme { position: relative; color: var(--muted); text-decoration: none; padding: 8px 0; transition: color .3s; white-space: nowrap; }
+nav a, #theme, #sound { position: relative; color: var(--muted); text-decoration: none; padding: 8px 0; transition: color .3s; white-space: nowrap; }
 nav a::after {
   content: ""; position: absolute; inset: auto 0 4px; height: 2px; background: var(--accent);
   transform: scaleX(0); opacity: 0; transition: transform .3s ease-in-out, opacity .3s ease-in-out;
 }
-nav a:hover, nav a[aria-current], #theme:hover { color: var(--text); }
+nav a:hover, nav a[aria-current], #theme:hover, #sound:hover { color: var(--text); }
 nav a:hover::after, nav a[aria-current]::after { transform: scaleX(1); opacity: 1; }
-#theme { display: grid; place-items: center; width: 32px; height: 40px; }
+#theme, #sound { display: grid; place-items: center; width: 32px; height: 40px; }
+#sound svg { width: 20px; height: 20px; }
 #theme svg { grid-area: 1 / 1; width: 20px; height: 20px; transition: transform .3s ease, opacity .3s ease; }
 [data-theme="day"] .sun, [data-theme="night"] .moon { opacity: 0; transform: rotate(-60deg) scale(.6); }
 .icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -63,9 +64,8 @@ nav a:hover::after, nav a[aria-current]::after { transform: scaleX(1); opacity: 
 #title[href]:hover { text-decoration: underline; text-underline-offset: 4px; }
 .live::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--accent); vertical-align: 2px; animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .3; } }
-.flip { display: flex; flex: none; }
-.flip button { width: 34px; height: 44px; text-align: center; font-size: 26px; line-height: 1; color: var(--muted); transition: color .15s; }
-.flip button:hover { color: var(--accent); }
+.flip { flex: none; width: 34px; height: 44px; text-align: center; font-size: 26px; line-height: 1; color: var(--muted); transition: color .15s; }
+.flip:hover { color: var(--accent); }
 #pause { color: var(--muted); font-size: 15px; flex: none; transition: color .15s; }
 #pause:hover { color: var(--text); }
 [data-theme="day"] #pause { visibility: hidden; }
@@ -135,7 +135,7 @@ dialog form button { padding: 10px; }
 @media (max-width: 480px) {
   .page { padding-top: 36px; }
   h1 { font-size: 34px; }
-  nav { gap: 15px; } nav a { font-size: 16px; }
+  nav { gap: 11px; } #theme, #sound { flex: none; } nav a { font-size: 16px; }
   .cards { gap: 12px; }
   dl > div { grid-template-columns: 104px 1fr; }
 }

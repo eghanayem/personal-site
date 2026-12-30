@@ -3,7 +3,7 @@
 @view-transition { navigation: auto; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #000; user-select: none; font-family: "Funnel Sans", sans-serif; }
-button, a { font: inherit; color: inherit; border: 0; cursor: pointer; text-decoration: none; }
+button, a { font: inherit; color: inherit; border: 0; text-decoration: none; }
 
 .art { background: url(chicago-day.png) 50% 100% / cover; image-rendering: pixelated; }
 .night .art { background-image: url(chicago-night.png); }
@@ -61,3 +61,15 @@ button, a { font: inherit; color: inherit; border: 0; cursor: pointer; text-deco
   #time { font-size: 26px; } #date { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+
+/* A pointing hand while you're on the menu */
+html, button, a { cursor: url(cursor.svg) 12 4, pointer; }
+
+/* The channel looks like an old television: rounded black corners, a dark edge and faint lines */
+.splash-screen { overflow: hidden; background-color: #000; }
+.splash-screen::after {
+  content: ""; position: absolute; inset: 0; border-radius: 7vmin; pointer-events: none;
+  background: repeating-linear-gradient(#0000 0 2px, #0002 2px 4px), radial-gradient(ellipse at center, #0000 52%, #0009 100%);
+  box-shadow: 0 0 0 12vmin #000, inset 0 0 12vmin 2vmin #000c; transition: opacity 400ms ease;
+}
+.starting .splash-screen::after { opacity: 0; }
