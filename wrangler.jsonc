@@ -6,5 +6,5 @@
   "main": "@tanstack/react-start/server-entry",
   "observability": { "enabled": true },
   // The database holds dodger scores, the last song and film, and the Spotify sign-in
-  "d1_databases": [{ "binding": "DB", "database_name": "elias-ghanayem", "migrations_dir": "migrations" }]
+  "d1_databases": [{ "binding": "DB", "database_name": "elias-ghanayem", "database_id": "734c5a9c-fece-4850-b862-e61078c8a284", "migrations_dir": "migrations" }]
 }
