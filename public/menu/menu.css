@@ -1,0 +1,63 @@
+/* Based on assets/css/menu.css from Wii.JS by andrewplus, GPL-3.0. Changed December 30, 2026:
+   its images are replaced with CSS and SVG drawings, and the layout fits phones. */
+@view-transition { navigation: auto; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; user-select: none; font-family: "Funnel Sans", sans-serif; }
+button, a { font: inherit; color: inherit; border: 0; cursor: pointer; text-decoration: none; }
+
+.art { background: url(chicago-day.png) 50% 100% / cover; image-rendering: pixelated; }
+.night .art { background-image: url(chicago-night.png); }
+.name { font-weight: 800; letter-spacing: -.02em; line-height: 1.1; white-space: nowrap; color: #fff; text-shadow: 0 2px 0 #10203c, 0 0 14px #10203ccc; }
+
+/* main menu */
+.main-menu {
+  position: absolute; inset: 0; opacity: 1; visibility: visible;
+  background: repeating-linear-gradient(#e9ebed 0 3px, #e1e4e7 3px 6px);
+  transition: transform 900ms, opacity 400ms, visibility 900ms;
+}
+.channel-splash .main-menu { transform: scale(4); opacity: 0; visibility: hidden; }
+.top-section { height: calc(100% - 190px); display: grid; place-items: center; padding: 2vh 3vw 0; }
+.channels { --w: min(21.5vw, calc((100vh - 230px) / 3 * 1.72), 400px); display: grid; grid-template-columns: repeat(4, var(--w)); gap: 1.6vh 1.5vw; }
+.channel-icon {
+  display: block; padding: 0; width: var(--w); aspect-ratio: 1.82; position: relative; overflow: hidden;
+  border-radius: 13% / 22%; border: 3px solid #b4b9bf; background: #d3d7db;
+}
+.channel-icon.blank { background: repeating-linear-gradient(#cdd1d5 0 2px, #dadde0 2px 4px); animation: play .3s steps(3) infinite; }
+@keyframes play { to { background-position-y: 12px; } }
+.channel-icon .art { position: absolute; inset: 0; display: grid; place-items: center; }
+.channel-icon .name { font-size: calc(var(--w) * .115); }
+.occupied { transition: 400ms ease; box-shadow: 0 2px 5px #0003; }
+.occupied:hover, .occupied:focus-visible { border-color: #35b6e6; box-shadow: 0 0 0 4px #35b6e6, 0 0 18px #35b6e688; transform: scale(1.02); outline: 0; }
+
+.bottom-section { position: absolute; inset: auto 0 0; height: 190px; }
+.wave { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wave path { fill: #cfd4d9; stroke: #35b6e6; stroke-width: 4; vector-effect: non-scaling-stroke; }
+.date { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); text-align: center; color: #666b71; white-space: nowrap; }
+.date span { display: block; } #time { font-size: 40px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; } #date { font-size: 22px; margin-top: 4px; }
+.corner-button {
+  position: absolute; bottom: 40px; width: 104px; height: 104px; padding: 0 14px; border-radius: 50%; display: grid; place-items: center; text-align: center;
+  font-size: 18px; font-weight: 500; line-height: 1.1; color: #4c5157; background: radial-gradient(circle at 50% 30%, #fff, #e4e7ea); box-shadow: 0 0 0 3px #35b6e6, 0 3px 8px #0003; transition: 300ms;
+}
+.corner-button.left { left: 5vw; } .corner-button.right { right: 5vw; }
+.corner-button:hover, .corner-button:focus-visible { transform: scale(1.1); outline: 0; }
+
+/* channel splash screen */
+.splash-screen { position: absolute; inset: 0 0 auto; height: 80vh; display: grid; place-items: center; opacity: 0; visibility: hidden; transform: scale(.3); transition: opacity 500ms ease, transform 500ms ease, visibility 500ms, height 450ms cubic-bezier(.5, 0, .2, 1); }
+.channel-splash .splash-screen { opacity: 1; visibility: visible; transform: scale(1); }
+.splash-bar { position: absolute; inset: auto 0 -20vh; height: 20vh; display: grid; place-items: center; opacity: 0; visibility: hidden; background: linear-gradient(#f3f4f6, #cfd4d9); border-top: 2px solid #000; transition: bottom 500ms ease, opacity 500ms ease, visibility 500ms; }
+.channel-splash .splash-bar { bottom: 0; opacity: 1; visibility: visible; }
+.starting .splash-screen { height: 100vh; }
+.starting .splash-bar { bottom: -20vh; }
+.splash-buttons { display: flex; gap: clamp(16px, 5vw, 90px); }
+.btn { width: clamp(130px, 19vw, 320px); height: clamp(52px, 10vh, 90px); border-radius: 99px; color: #474747; font-size: clamp(20px, 2.2vw, 34px); font-weight: 500; background: linear-gradient(#fff, #e6e9ec); box-shadow: 0 0 0 3px #35b6e6, 0 3px 6px #0002; transition: 150ms ease; }
+.btn:hover, .btn:focus-visible { transform: scale(1.08); outline: 0; box-shadow: 0 0 0 5px #35b6e6; }
+
+@media (max-width: 700px) {
+  .channels { --w: min(43vw, calc((100vh - 220px) / 4 * 1.72)); grid-template-columns: repeat(2, var(--w)); gap: 1.6vh 4vw; }
+  .channel-icon:nth-child(n+9) { display: none; }
+  .top-section { height: calc(100% - 150px); } .bottom-section { height: 150px; }
+  .corner-button { width: 78px; height: 78px; font-size: 15px; bottom: 34px; padding: 0 8px; }
+  .corner-button.left { left: 14px; } .corner-button.right { right: 14px; }
+  #time { font-size: 26px; } #date { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }

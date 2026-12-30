@@ -1,0 +1,106 @@
+import { useCallback, useEffect, useState } from 'react'
+import { lastPlace, links } from '../content'
+import { hueOf } from '../lib/hue'
+import { longDate } from '../lib/posts'
+import type { Film, Song } from '../lib/types'
+
+type Card = {
+  id: 'song' | 'film' | 'food'
+  kicker: string
+  title: string
+  detail: string
+  link: string
+  img: string
+  h: number
+  s: number
+  live?: boolean
+  explicit?: boolean
+}
+
+const plate =
+  'data:image/svg+xml,' +
+  encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 120"><path fill="#2f7d6b" d="M0 0h88v120H0z"/><circle cx="44" cy="60" r="30" fill="#fff"/><circle cx="44" cy="60" r="20" fill="none" stroke="#2f7d6b" stroke-width="2"/></svg>')
+
+const get = <T,>(url: string): Promise<T | null> => fetch(url).then((r) => (r.ok ? (r.json() as Promise<T>) : null)).catch(() => null)
+const color = (src: string) => hueOf(src).catch(() => ({ h: 44, s: 30 }))
+
+async function songCard(song: Song): Promise<Card> {
+  return {
+    id: 'song', kicker: song.playing ? 'now playing on spotify' : 'last played on spotify', live: song.playing,
+    title: song.title.toLowerCase(), detail: song.artist.toLowerCase(), explicit: song.explicit, link: song.link, img: song.cover, ...(await color(song.cover)),
+  }
+}
+async function filmCard(film: Film): Promise<Card> {
+  const img = `/api/poster?for=${encodeURIComponent(film.link)}`
+  return {
+    id: 'film', kicker: `last watched · ${longDate(film.watched).split(',')[0]}`, title: `${film.title.toLowerCase()} (${film.year})`,
+    detail: `${film.stars} on letterboxd`.trim(), link: film.link, img, ...(await color(img)),
+  }
+}
+
+/** Song, film and food, one at a time. The one showing gives the site its color. */
+export function Cards({ onColor }: { onColor: (h: number, s: number) => void }) {
+  const [cards, setCards] = useState<Card[]>(
+    lastPlace ? [{ id: 'food', kicker: 'last ate at', title: lastPlace.name, detail: `${lastPlace.score} on beli`, link: links.beli, img: plate, h: 166, s: 45 }] : [],
+  )
+  const [id, setId] = useState<Card['id']>('song')
+  const [turned, setTurned] = useState(0)
+
+  const put = useCallback((card: Card) => {
+    const order = ['song', 'film', 'food']
+    setCards((old) => [...old.filter((c) => c.id !== card.id), card].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)))
+  }, [])
+
+  useEffect(() => {
+    let heard = '', gone = false
+    get<Film>('/api/film').then(async (film) => { if (film) { const c = await filmCard(film); if (!gone) put(c) } })
+    const listen = async () => {
+      if (document.hidden) return
+      const song = await get<Song>('/api/song')
+      if (!song || heard === song.link + song.playing) return
+      heard = song.link + song.playing
+      const c = await songCard(song)
+      if (!gone) put(c)
+    }
+    listen()
+    const timer = setInterval(listen, 30_000)
+    document.addEventListener('visibilitychange', listen)
+    return () => { gone = true; clearInterval(timer); document.removeEventListener('visibilitychange', listen) }
+  }, [put])
+
+  const at = Math.max(0, cards.findIndex((c) => c.id === id))
+  const card = cards[at]
+  useEffect(() => {
+    if (!card) return
+    const style = document.documentElement.style
+    style.setProperty('--h', String(card.h))
+    style.setProperty('--s', `${card.s}%`)
+    onColor(card.h, card.s)
+  }, [card?.h, card?.s])
+
+  const flip = (step: number) => { setId(cards[(at + step + cards.length) % cards.length].id); setTurned(turned + 1) }
+
+  if (!card) return <div className="cards" aria-hidden="true"><div className="waiting" /></div>
+  const turn = turned ? ' turn' : ''
+  return (
+    <div className="cards">
+      <a id="cover" key={`c${card.id}`} className={(card.id === 'song' ? 'square' : '') + turn} href={card.link} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
+        <img src={card.img} alt="" />
+      </a>
+      <div key={`n${card.id}`} className={`now${turn}`} aria-live="polite">
+        <span id="kicker" className={card.live ? 'live' : undefined}>{card.kicker}</span>
+        <span className="name">
+          <a id="title" href={card.link} target="_blank" rel="noopener">{card.title}</a>
+          {card.explicit && <span id="explicit" role="img" aria-label="explicit">e</span>}
+        </span>
+        <span id="detail">{card.detail}</span>
+      </div>
+      {cards.length > 1 && (
+        <div className="flip">
+          <button type="button" aria-label="previous: song, film or food" onClick={() => flip(-1)}>‹</button>
+          <button type="button" aria-label="next: song, film or food" onClick={() => flip(1)}>›</button>
+        </div>
+      )}
+    </div>
+  )
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "elias-ghanayem",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "@tanstack/react-start/server-entry",
+  "observability": { "enabled": true },
+  // The database holds dodger scores, the last song and film, and the Spotify sign-in
+  "d1_databases": [{ "binding": "DB", "database_name": "elias-ghanayem", "migrations_dir": "migrations" }]
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Based on Wii.JS by andrewplus (https://github.com/andrewplus/Wii.JS), GPL-3.0.
+     Changed December 30, 2026: one channel, new art and sounds, working Start button, phone layout, no jQuery.
+     This folder is GPL-3.0. The full text is in the LICENSE file next to this one. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>elias ghanayem</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="menu.css">
+    <link rel="prefetch" href="/">
+  </head>
+  <body>
+    <div class="main-menu">
+      <div class="top-section"><div class="channels" id="channels">
+        <button type="button" class="channel-icon occupied" id="channel" aria-label="open the elias ghanayem channel"><span class="art"><span class="name">elias ghanayem</span></span></button>
+      </div></div>
+      <div class="bottom-section">
+        <svg class="wave" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14H250C330 14 330 74 420 74H780C870 74 870 14 950 14H1200V220H0Z"/></svg>
+        <button type="button" class="corner-button left" id="sound" aria-pressed="true">sound on</button>
+        <div class="date"><span id="time"></span><span id="date"></span></div>
+        <a class="corner-button right" href="/">classic site</a>
+      </div>
+    </div>
+
+    <div class="splash-screen art" aria-hidden="true"><span class="name" id="bigname">elias ghanayem</span></div>
+    <div class="splash-bar"><div class="splash-buttons">
+      <button type="button" class="btn" id="back">menu</button>
+      <button type="button" class="btn" id="start">start</button>
+    </div></div>
+    <script src="menu.js"></script>
+  </body>
+</html>
