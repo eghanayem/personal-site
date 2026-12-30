@@ -45,7 +45,7 @@ addEventListener('pageshow', e => { if (e.persisted) { body.className = ''; busy
 
 function tick() {
   const now = new Date(), zone = { timeZone: 'America/Chicago' };
-  $('time').textContent = now.toLocaleTimeString('en-US', { ...zone, hour: 'numeric', minute: '2-digit' }).toLowerCase();
+  $('time').textContent = now.toLocaleTimeString('en-US', { ...zone, hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).toLowerCase();
   $('date').textContent = now.toLocaleDateString('en-US', { ...zone, weekday: 'short', month: 'numeric', day: 'numeric' }).toLowerCase().replace(',', '');
 }
 tick(); setInterval(tick, 5000);
