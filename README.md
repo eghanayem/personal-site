@@ -21,6 +21,8 @@ npm install
 npm run dev
 ```
 
+It's built with [Vite+](https://viteplus.dev). `npm run check` looks for mistakes in the code, and `npm test` makes sure every tengen level can be finished.
+
 Open http://127.0.0.1:3000. To connect Spotify, visit `/connect`. Sign-ins last 6 months.
 
 ## Publishing
