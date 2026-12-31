@@ -57,7 +57,7 @@ flowchart TD
 | --- | --- | --- |
 | Spotify | 20 seconds | OAuth, limited to one account. Only reads what's playing and recently played |
 | Letterboxd | 1 hour | None, it's a public feed |
-| Monkeytype | 15 minutes | Optional key, only for the newest test |
+| Monkeytype | 15 minutes | Optional key, for the newest test and a request limit of our own |
 | Retro Rewind | 15 minutes | None |
 | ListenBrainz | Only used when Spotify fails | None |
 

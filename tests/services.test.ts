@@ -15,9 +15,9 @@ const race = { trackName: 'Wii DK Summit / Tour DK Summit', finishPos: 2, player
 const player = { vr: 9000, lastSeen: '2026-12-30T03:37:43Z', vrStats: { lastWeek: 10 }, miiImageBase64: 'mii' }
 
 // Every outside service, played by this one function. `down` makes them all fail.
-let down = false, asked = 0, lastRace: object = race
+let noProfile = false, down = false, asked = 0, lastRace: object = race
 beforeEach(() => {
-  env.DB = fakeD1(); down = false; asked = 0; lastRace = race
+  env.DB = fakeD1(); down = noProfile = false; asked = 0; lastRace = race
   vi.useFakeTimers({ now: new Date('2026-12-31T12:00:00Z') })
   vi.spyOn(console, 'warn').mockImplementation(() => {})
   vi.stubGlobal('fetch', async (url: string) => {
@@ -26,7 +26,9 @@ beforeEach(() => {
     if (url.includes('letterboxd')) return new Response(FEED)
     if (url.includes('racestats')) return Response.json({ recentRaces: [lastRace] })
     if (url.includes('rwfc')) return Response.json(player)
+    if (noProfile && url.includes('/profile')) return new Response('', { status: 429 })
     if (url.includes('results/last')) return Response.json({ data: { wpm: 121.6, acc: 95.2, mode: 'time', mode2: '30', timestamp: 3 } })
+    if (url.includes('personalBests?')) return Response.json({ data: [{ wpm: 147.1, acc: 100, timestamp: 4 }] })
     return Response.json({ data: { personalBests: { time: { 15: [{ wpm: 100.4, acc: 97.6, timestamp: 1 }, { wpm: 146.2, acc: 100, timestamp: 2 }] } } } })
   })
   return () => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks() }
@@ -60,7 +62,8 @@ test('the fastest typing test is the one shown', async () => expect(await typing
 
 test('with a key, the newest typing test comes along too', async () => {
   Object.assign(env, { MONKEYTYPE_KEY: 'test' })
-  try { expect(await typing()).toMatchObject({ wpm: 146, last: { wpm: 122, acc: 95, seconds: '30', when: 3 } }) }
+  noProfile = true // the key has its own limit, so a used up profile doesn't matter
+  try { expect(await typing()).toMatchObject({ wpm: 147, last: { wpm: 122, acc: 95, seconds: '30', when: 3 } }) }
   finally { delete (env as { MONKEYTYPE_KEY?: string }).MONKEYTYPE_KEY }
 })
 

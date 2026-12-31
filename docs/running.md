@@ -37,7 +37,7 @@ The site is set up for me, so a copy of it shows my songs, films and races until
 | For | Change |
 | --- | --- |
 | Letterboxd | `FEED` in `src/server/letterboxd.ts` |
-| Monkeytype | `PROFILE` in `src/server/monkeytype.ts` |
+| Monkeytype | `NAME` in `src/server/monkeytype.ts` |
 | Retro Rewind | `PLAYER` and `RACES` in `src/server/wii.ts` |
 | ListenBrainz | `USER` in `src/server/listenbrainz.ts` |
 | Spotify | `OWNER` in `src/server/spotify.ts`, then the steps below |
@@ -56,7 +56,7 @@ The site is set up for me, so a copy of it shows my songs, films and races until
 
 Only the account in `OWNER` can connect. Sign-ins last 6 months, then it's `/connect` again. If Spotify stops answering, ListenBrainz takes over.
 
-`MONKEYTYPE_KEY=` can go in the same file. It's optional, and shows the newest typing test instead of the best one. For the live site, run `npx wrangler secret put MONKEYTYPE_KEY` and paste the key when it asks.
+`MONKEYTYPE_KEY=` can go in the same file. It's optional, and shows the newest typing test instead of the best one. For the live site, run `npx wrangler secret put MONKEYTYPE_KEY` and paste the key when it asks. The key also has to be switched on in Monkeytype's settings.
 
 ## Changing things
 
