@@ -25,15 +25,24 @@ function Home() {
         )}
       </dl>
       {previously.length > 0 && <><h2>previously</h2><Roles list={previously} /></>}
+      <details className="story">
+        <summary>how i got here</summary>
+        {about.story.map((part) => <p key={part}>{part}</p>)}
+      </details>
     </>
   )
+}
+
+const Place = ({ place, icon, link }: { place: string; icon: string; link?: string }) => {
+  const inside = <><img src={icon} alt="" width={18} height={18} />{place}</>
+  return link ? <a href={link}>{inside}</a> : <span className="place">{inside}</span>
 }
 
 const Roles = ({ list }: { list: typeof currently }) => (
   <ul className="roles">
     {list.map((r) => (
       <li key={r.place}>
-        {r.what} @ <a href={r.link}><img src={r.icon} alt="" width={18} height={18} />{r.place}</a>
+        {r.what} @ <Place {...r} />{r.at && <>, <Place {...r.at} /></>}
         <details>
           <summary aria-label={`about ${r.place}`} />
           <span>{r.is}</span>

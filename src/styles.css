@@ -84,9 +84,9 @@ p { margin: 0 0 16px; text-wrap: pretty; }
 .todo { color: var(--muted); font-style: italic; }
 .roles { list-style: none; margin: 0; padding: 0; }
 .roles li { padding: 9px 0; border-top: 1px solid var(--line); }
-.roles a { white-space: nowrap; }
+.roles a, .place { white-space: nowrap; }
 .roles img { border-radius: 4px; margin: 0 5px 0 1px; vertical-align: -3px; }
-.roles span { display: block; color: var(--muted); font-size: 16px; }
+.roles span:not(.place) { display: block; color: var(--muted); font-size: 16px; }
 .roles p { margin: 4px 0 0; font-size: 16px; }
 .roles li:has(details) { position: relative; padding-right: 64px; }
 .roles summary { position: absolute; top: 0; right: 0; padding: 11px 0 11px 16px; list-style: none; cursor: pointer; color: var(--muted); font-size: 15px; transition: color .15s; }
@@ -95,6 +95,13 @@ p { margin: 0 0 16px; text-wrap: pretty; }
 .roles [open] { margin: 4px -64px 0 0; }
 .roles summary::after { content: "more"; }
 .roles [open] summary::after { content: "less"; }
+.story { margin-top: 28px; }
+.story summary { font-weight: 600; font-size: 17px; cursor: pointer; padding: 6px 0; transition: color .15s; }
+.story summary:hover, .story[open] summary { color: var(--accent); }
+.story p { margin: 10px 0 0; }
+.wii { display: flex; align-items: center; gap: 14px; min-height: 72px; }
+.wii img { border-radius: 50%; background: color-mix(in srgb, currentColor 10%, transparent); }
+.wii small { display: block; color: var(--muted); font-size: 15px; }
 dl { margin: 0; }
 dl > div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); }
 dt { color: var(--muted); } dd { margin: 0; }

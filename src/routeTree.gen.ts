@@ -20,6 +20,7 @@ import { Route as ApiFilmRouteImport } from './routes/api/film'
 import { Route as ApiPosterRouteImport } from './routes/api/poster'
 import { Route as ApiScoresRouteImport } from './routes/api/scores'
 import { Route as ApiSongRouteImport } from './routes/api/song'
+import { Route as ApiWiiRouteImport } from './routes/api/wii'
 import { Route as WritingIndexRouteImport } from './routes/writing.index'
 import { Route as WritingSlugRouteImport } from './routes/writing.$slug'
 
@@ -78,6 +79,11 @@ const ApiSongRoute = ApiSongRouteImport.update({
   path: '/api/song',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiWiiRoute = ApiWiiRouteImport.update({
+  id: '/api/wii',
+  path: '/api/wii',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WritingIndexRoute = WritingIndexRouteImport.update({
   id: '/writing/',
   path: '/writing/',
@@ -101,6 +107,7 @@ export interface FileRoutesByFullPath {
   '/api/poster': typeof ApiPosterRoute
   '/api/scores': typeof ApiScoresRoute
   '/api/song': typeof ApiSongRoute
+  '/api/wii': typeof ApiWiiRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/writing/': typeof WritingIndexRoute
 }
@@ -116,6 +123,7 @@ export interface FileRoutesByTo {
   '/api/poster': typeof ApiPosterRoute
   '/api/scores': typeof ApiScoresRoute
   '/api/song': typeof ApiSongRoute
+  '/api/wii': typeof ApiWiiRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/writing': typeof WritingIndexRoute
 }
@@ -132,6 +140,7 @@ export interface FileRoutesById {
   '/api/poster': typeof ApiPosterRoute
   '/api/scores': typeof ApiScoresRoute
   '/api/song': typeof ApiSongRoute
+  '/api/wii': typeof ApiWiiRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/writing/': typeof WritingIndexRoute
 }
@@ -149,6 +158,7 @@ export interface FileRouteTypes {
     | '/api/poster'
     | '/api/scores'
     | '/api/song'
+    | '/api/wii'
     | '/writing/$slug'
     | '/writing/'
   fileRoutesByTo: FileRoutesByTo
@@ -164,6 +174,7 @@ export interface FileRouteTypes {
     | '/api/poster'
     | '/api/scores'
     | '/api/song'
+    | '/api/wii'
     | '/writing/$slug'
     | '/writing'
   id:
@@ -179,6 +190,7 @@ export interface FileRouteTypes {
     | '/api/poster'
     | '/api/scores'
     | '/api/song'
+    | '/api/wii'
     | '/writing/$slug'
     | '/writing/'
   fileRoutesById: FileRoutesById
@@ -195,6 +207,7 @@ export interface RootRouteChildren {
   ApiPosterRoute: typeof ApiPosterRoute
   ApiScoresRoute: typeof ApiScoresRoute
   ApiSongRoute: typeof ApiSongRoute
+  ApiWiiRoute: typeof ApiWiiRoute
   WritingSlugRoute: typeof WritingSlugRoute
   WritingIndexRoute: typeof WritingIndexRoute
 }
@@ -278,6 +291,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSongRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/wii': {
+      id: '/api/wii'
+      path: '/api/wii'
+      fullPath: '/api/wii'
+      preLoaderRoute: typeof ApiWiiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/writing/': {
       id: '/writing/'
       path: '/writing'
@@ -307,6 +327,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPosterRoute: ApiPosterRoute,
   ApiScoresRoute: ApiScoresRoute,
   ApiSongRoute: ApiSongRoute,
+  ApiWiiRoute: ApiWiiRoute,
   WritingSlugRoute: WritingSlugRoute,
   WritingIndexRoute: WritingIndexRoute,
 }

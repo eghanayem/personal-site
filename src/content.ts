@@ -1,15 +1,21 @@
 // The words on the site that you'll want to change by hand. Anything left empty is not shown.
 
 export const about = {
-  intro: "i'm a computer science student at the university of illinois urbana-champaign, class of 2029.",
-  more: '', // one or two sentences: what you like building, and what you're looking for
-  into: '', // whatever has your attention this month
-  outside: '', // a sentence or two about you when you're not at a computer
+  intro: "i'm a first-gen computer science student at the university of illinois urbana-champaign, class of 2029, from plainfield, illinois.",
+  more: "i love how software connects to every other field. i want to build meaningful things that help people, whether that's full stack, backend, machine learning or infrastructure.", // one or two sentences: what you like building, and what you're looking for
+  into: "ai agents and alignment, which i'm still learning about", // whatever has your attention this month
+  story: [
+    "i played saxophone all through middle school and even won a jazz award. then i moved to a new high school that couldn't keep me on the band roster. programming met at the same time as band, so i took that instead and loved it. i joined byte club, the school's programming club, and later became its president.",
+    "i already spent my time on discord, youtube and minecraft, and all of that is software. i knew then that software would change the world, and it's even clearer now.",
+    "my path to uiuc wasn't clear cut. i had accepted a spot in engineering undeclared, my second choice, before i got into computer science off the waitlist. that's an honor i don't want to waste.",
+    "software can seem scary in the age of ai. i think we have a responsibility to make it carefully and with good intentions.",
+  ], // folded under "how i got here"
+  outside: "i go to the gym, i'm always listening to music, and i like trying new foods. lately i've been into mario kart wii, playing online through retro rewind.", // a sentence or two about you when you're not at a computer
 }
 
 // Where you work and have worked. `is` explains the place, `line` says what you do there.
 // Icons are small square pictures in public/places.
-type Role = { what: string; place: string; icon: string; link: string; is: string; line: string }
+type Role = { what: string; place: string; icon: string; link?: string; at?: { place: string; icon: string }; is: string; line: string }
 export const currently: Role[] = [
   {
     what: 'software engineering intern', place: 'illini media', icon: '/places/illini-media.png', link: 'https://illinimedia.org/',
@@ -22,12 +28,23 @@ export const currently: Role[] = [
     line: "i'm working on activity recognition: training a neural network to tell how someone is moving, then getting it to run on an apple watch. advised by mashfiqui rabbi.",
   },
   {
+    what: 'course associate', place: 'cs 124', icon: '/places/cs124.png', link: 'https://www.cs124.org/',
+    is: "uiuc's intro to computer science class, with more than 1,000 students.",
+    line: 'i hold office hours and mentor students one on one through projects they design themselves. promoted from course assistant.',
+  },
+  {
     what: 'tech and infrastructure committee', place: 'b[u]ilt', icon: '/places/built.png', link: 'https://built-illinois.org/',
     is: "black, indigenous and latinx in tech, uiuc's chapter of colorstack. it supports underrepresented students in computing.",
     line: 'we made project lago at nasa space apps and air canvas for engineering open house.',
   },
 ]
-export const previously: Role[] = []
+export const previously: Role[] = [
+  {
+    what: 'president', place: 'byte club', icon: '/places/byte-club.png', at: { place: 'plainfield north', icon: '/places/plainfield-north.png' },
+    is: "my high school's programming club.",
+    line: 'with a team of 12 officers, i doubled membership to more than 70, ran c++ and python workshops, and helped members build seven arduino rovers. i still advise the club.',
+  },
+]
 
 // Jobs outside of tech, shown under "outside cs"
 export const otherJobs = [
