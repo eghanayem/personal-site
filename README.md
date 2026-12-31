@@ -14,7 +14,7 @@ the last song I played, film I watched or place I ate at.
 ## Changing things
 
 - **Words, projects and links:** `src/content.ts`
-- **Blog posts:** one Markdown file each in `posts/`. Unfinished ones go in `posts/drafts/`, which never reaches the site but can be read here on GitHub
+- **Blog posts:** one Markdown file each in `posts/`. Unfinished ones go in `posts/drafts/`, which stays on your computer and never reaches the site or GitHub
 - **Pixel art:** `src/lib/scenes.ts`
 - **Games:** `public/games/`
 

@@ -6,3 +6,6 @@ dist
 .dev.vars*
 *.log
 *.tsbuildinfo
+# Unfinished posts stay on this computer
+posts/drafts/*
+!posts/drafts/_example.md
