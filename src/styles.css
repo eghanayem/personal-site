@@ -104,6 +104,8 @@ p { margin: 0 0 16px; text-wrap: pretty; }
 .wii { display: flex; align-items: center; gap: 14px; min-height: 72px; }
 .wii img { border-radius: 50%; background: color-mix(in srgb, currentColor 10%, transparent); }
 .wii small { display: block; color: var(--muted); font-size: 15px; }
+dd .mail { display: inline-flex; align-items: center; gap: 6px; text-decoration: underline; text-underline-offset: 3px; }
+dd .mail .icon { width: 15px; height: 15px; }
 dl { margin: 0; }
 dl > div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); }
 dt { color: var(--muted); } dd { margin: 0; }

@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { about, currently, links, previously, projects } from '../content'
+import { Email } from '../components/Footer'
 
 export const Route = createFileRoute('/home')({ component: Home })
 
@@ -22,7 +23,7 @@ function Home() {
         <div>
           <dt>freelance</dt>
           <dd>
-            websites for people and small businesses, like <a href={projects.at(-1)!.code}>scarlett rivera hair</a>
+            websites for people and small businesses, like <a href={projects.at(-1)!.code}>scarlett rivera hair</a>. want one? <Email label="email me" />
           </dd>
         </div>
         {about.into && (

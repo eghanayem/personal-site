@@ -2,9 +2,9 @@
 
 export const about = {
   // {uiuc} becomes the school's name with its icon
-  intro: "i'm a first-gen computer science student at {uiuc}, class of 2029, from plainfield, illinois.",
-  more: "i build backend systems, infrastructure and full stack apps, and i care most about software that helps people. i also like to fail. i get back up, learn from the mistake and try again, even when i'm the underdog.",
-  into: 'agentic ai, health tech, systems and startups', // whatever has your attention this month
+  intro: "hey, i'm elias. i'm a first-gen computer science student at {uiuc}, class of 2029, from plainfield, illinois.",
+  more: "i build software and the systems behind it. i care most about work that helps people, including the infrastructure nobody sees but everybody relies on. i also like to fail. i get back up, learn from the mistake and try again, even when i'm the underdog.",
+  into: 'agentic ai, backend and infrastructure, health tech, robotics and embedded systems', // whatever has your attention this month
   looking: 'software engineering internships for summer 2027', // leave empty once you have one
   story: [
     "i played saxophone all through middle school and even won a jazz award. then i moved to a new high school that couldn't keep me on the band roster. programming met at the same time as band, so i took that instead and loved it. i joined byte club, the school's programming club, and ended up running it for two years.",
@@ -42,13 +42,13 @@ export const currently: Role[] = [
     is: "uiuc's intro to computer science class, with more than 1,000 students.",
     points: [
       'teach java and object-oriented programming in office hours every week',
-      'mentored 61 students one on one through full stack projects they designed themselves',
+      'mentored 61 students one on one as they designed and built their own software with ai coding agents',
       'promoted after one semester as a course assistant, helping students across 60+ lessons and 14 quizzes',
     ],
   },
   {
     what: 'tech and infrastructure committee', place: 'b[u]ilt', icon: '/places/built.png', link: 'https://built-illinois.org/',
-    is: "black, indigenous and latinx in tech, uiuc's chapter of colorstack. it supports underrepresented students in computing.",
+    is: "black, indigenous and latinx in tech, uiuc's chapter of colorstack, a national community for black and latinx computer science students. i'm a member of both.",
     points: [
       'helped map mexico city sinking from nasa radar data in one weekend, on a team of five at nasa space apps',
       'put live drawings on youtube for air canvas, our exhibit at engineering open house',
@@ -62,8 +62,9 @@ export const previously: Role[] = [
     points: [
       'president for two years, leading 12 officers',
       'doubled the club to 70+ members',
-      'ran its first ever fundraiser and raised more than $1,000',
-      'taught 10+ workshops in c++ and python, and got seven arduino rovers built and running',
+      'ran its first ever fundraiser, a bake sale that raised more than $1,000',
+      'that money helped pay for student-built arduino rovers, and later an arcade machine that plays games members made',
+      'taught 10+ workshops in c++ and python, and got seven rovers built and running',
       'started its instagram and got the club on the school news, seen by 2,400+ students',
       'still advise the club today',
     ],
@@ -83,7 +84,7 @@ export const otherJobs = [
 export const places: { name: string; score: string }[] = [
 ]
 
-type Project = { name: string; year: string; line: string; when: string; about: string; points: string[]; stack: string; code: string; site?: string; event?: { name: string; is: string; link: string } }
+type Project = { name: string; year: string; line: string; when: string; about: string; points: string[]; stack: string; code?: string; site?: string; event?: { name: string; is: string; link: string } }
 export const projects: Project[] = [
   {
     name: 'tortes',
@@ -99,6 +100,21 @@ export const projects: Project[] = [
     ],
     stack: 'typescript · react · vite · postgresql · clerk',
     code: 'https://github.com/eghanayem/tortes',
+  },
+  {
+    name: 'this website',
+    year: '2026',
+    line: 'a home on the internet that changes with what i listen to and watch',
+    when: 'started december 2026 · in progress',
+    about: 'my resume, projects and hobbies in one place, with a few things to find along the way.',
+    points: [
+      "pixel art of chicago and the main quad drawn in code, with windows that light up by conway's game of life",
+      'takes its colors from the cover of the last song i played or film i watched',
+      'pulls live data from spotify, letterboxd, monkeytype and retro rewind, and remembers the last answer in case one is down',
+      'a wii-style channel menu, two games and a leaderboard',
+      'publishes itself about a minute after every push to github',
+    ],
+    stack: 'typescript · react · tanstack start · vite · cloudflare workers · d1 (sqlite)',
   },
   {
     name: 'project lago',
@@ -145,6 +161,21 @@ export const projects: Project[] = [
     event: { name: 'engineering open house', is: "uiuc's free, student-run engineering fair. thousands of visitors come each spring to try what students have built.", link: 'https://eoh.ec.illinois.edu/' },
     stack: 'python · opencv · mediapipe · ffmpeg',
     code: 'https://github.com/BUILT-Illinois/built-air-canvas-cv',
+  },
+  {
+    name: 'study group finder',
+    year: '2025',
+    line: 'an app that helps uiuc students find people to study with',
+    when: 'september to december 2025 · cs 124 honors · team of five',
+    about: 'students post a study session for their course, and others find it and show up. i planned the data, started the backend and built much of the app:',
+    points: [
+      'session posting with place search and live updates from the database',
+      "course search that works however you type the course's name",
+      'a button that adds a session to google calendar',
+      'a campus map for finding and rating study spots, and a profile with your past sessions',
+    ],
+    stack: 'typescript · react native · expo · firebase · google maps',
+    code: 'https://github.com/CS196Illinois/FA25-Group8',
   },
   {
     name: 'scarlett rivera hair',

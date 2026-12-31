@@ -10,18 +10,19 @@ const updated = new Date(__UPDATED__).toLocaleDateString('en-US', { month: 'long
 const MAIL = [114, 112, 127, 118, 121, 87, 126, 123, 123, 126, 121, 120, 126, 100, 57, 114, 115, 98]
 const KEY = 23
 
-function Email() {
-  const [text, setText] = useState('email')
+/** Copies my address */
+export function Email({ label = 'email' }: { label?: string }) {
+  const [text, setText] = useState(label)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const copy = async () => {
     const address = String.fromCharCode(...MAIL.map((n) => n ^ KEY))
     const ok = await navigator.clipboard.writeText(address).then(() => true, () => false)
     setText(ok ? 'copied' : address)
     clearTimeout(timer.current)
-    if (ok) timer.current = setTimeout(() => setText('email'), 1500)
+    if (ok) timer.current = setTimeout(() => setText(label), 1500)
   }
   return (
-    <button type="button" onClick={copy}>
+    <button className="mail" type="button" onClick={copy}>
       <span role="status">{text}</span>
       <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d={text === 'copied' ? 'M5 12.5l5 5L20 7' : 'M9 9h11v11H9zM5 15H4V4h11v1'} /></svg>
     </button>
