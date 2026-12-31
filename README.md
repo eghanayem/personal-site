@@ -1,5 +1,7 @@
 # elias ghanayem
 
+[![tests](https://github.com/eghanayem/site/actions/workflows/tests.yml/badge.svg)](https://github.com/eghanayem/site/actions/workflows/tests.yml)
+
 **This is the code for my personal website, [me.eghan.workers.dev](https://me.eghan.workers.dev).**
 
 I'm Elias, a computer science student at UIUC. The site is where recruiters, collaborators and anyone curious can see what I've built, where I've worked and what I'm interested in.
@@ -28,7 +30,7 @@ Why these were hard is in the [design notes](docs/design.md#the-hard-parts).
 
 ## Results
 
-A few of the 36 tests, from `npm test -- --reporter=verbose`:
+GitHub [runs all 36 tests](https://github.com/eghanayem/site/actions/workflows/tests.yml) on every push. A few of them:
 
 ```
 ✓ a dodger! score higher than the seconds played is refused

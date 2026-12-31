@@ -1,0 +1,29 @@
+# Runs on every push and pull request, so anyone can see whether the site's checks pass.
+# Publishing is separate: Cloudflare does that. See docs/running.md.
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# It only needs to read the code
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: Look for mistakes in the code
+        run: npm run check
+      - name: Run the tests and show how much they cover
+        run: npm run coverage
+      - name: Make sure it builds
+        run: npm run build

@@ -81,4 +81,4 @@ It's built with [Vite+](https://viteplus.dev).
 
 ## Publishing
 
-Every push to `main` is built and published by Cloudflare, which also sets the "last updated" date. New files in `migrations/` need `npm run db:live` first.
+Every push to `main` is built and published by Cloudflare, which also sets the "last updated" date. GitHub runs the tests at the same time, but a failed test doesn't stop the site from publishing, so run `npm test` first. New files in `migrations/` need `npm run db:live` first.
