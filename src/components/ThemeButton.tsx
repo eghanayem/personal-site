@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 
 export function ThemeButton() {
+  // The server can't know the visitor's choice, so this starts as day and catches up once the page is running.
+  // The colors are already right by then, set by the script in __root.tsx.
   const [night, setNight] = useState(false)
   useEffect(() => setNight(document.documentElement.dataset.theme === 'night'), [])
   const flip = () => {
@@ -8,6 +10,7 @@ export function ThemeButton() {
     document.documentElement.dataset.theme = theme
     try { localStorage.setItem('theme', theme) } catch {}
     setNight(!night)
+    // The skyline isn't part of React, so it's told separately
     dispatchEvent(new Event('themechange'))
   }
   const label = night ? 'day mode' : 'night mode'

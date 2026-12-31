@@ -59,6 +59,7 @@ for (let h = 0; h < 36; h++) {
 mast(156, 36, 47); mast(161, 36, 47);
 // Navy Pier and its wheel
 block(167, 17, 3, 3, false);
+// 40 dots around a circle make the wheel, and the cross in the middle is its spokes. Clicking it opens the games (Picture.tsx).
 for (let a = 0; a < 40; a++) put(Math.round(175 + 6 * Math.cos(a / 40 * 6.283)), Math.round(49 + 6 * Math.sin(a / 40 * 6.283)), 5);
 for (let i = -5; i <= 5; i++) { put(175 + i, 49, 5); put(175, 49 + i, 5); }
 
@@ -78,7 +79,9 @@ const tree = (cx: number, base: number, clumps: number[][], trunk = 2) => {
   box(cx - (trunk >> 1), base - 14, trunk, 14, DARK);
   clumps.forEach(([dx, dy, r]) => {
     for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) {
+      // Distance from the middle of the clump. The random part roughs up its edge, so it looks like leaves and not a ball.
       const d = x * x + y * y * 1.25; if (d > r * r + (rand() - .4) * r * 1.6) continue;
+      // Higher on the upper left, lower on the bottom right
       const lit = (-x - y * 1.4) / r + (rand() - .5) * .5;
       put(cx + dx + x, base + dy + y, lit > .75 ? LIGHT : lit < -.55 ? SHADE_LEAF : LEAF);
     }
@@ -91,6 +94,7 @@ both(36, 37, 11, 20, BRICK); both(36, 35, 12, 2, STONE); both(36, 34, 9, 1, SLAT
 both(40, 39, 3, 4, STONE); lamps(40, 48, 3, 5);
 // Dome: wide and shallow, with ribs, a railing and a little cap
 for (let j = 0; j < 13; j++) {
+  // Half the dome's width on this row. A power below 1 widens fast at the top and slowly after, which is what makes it look round.
   const half = Math.round(9 + 25 * ((j + .5) / 13) ** .62); wide(half, 13 + j, 1, DOME);
   for (let x = -half; x < -half * .25; x++) if (x > -half * .62) put(92 + x, 13 + j, SHINE);
   [.2, .42, .63, .83].forEach(f => both(Math.round(half * f), 13 + j, 1, 1, SLATE));
@@ -120,10 +124,13 @@ tree(10, 59, [[0, -36, 10], [-9, -27, 10], [9, -27, 9], [-2, -18, 11], [10, -17,
 
 // The lawn, back to front: mown stripes, crossing paths that widen toward you, and a few people
 export const lawn = Array.from({ length: (H - SHORE) * W }, (_, i) => {
+  // d is how many rows toward you, off is how far from the center, and w is how wide the paths are by then
   const x = i % W, d = Math.floor(i / W), off = x - 91.5, w = .7 + d * .42;
   if (d === 0 || d === 12) return 2;
   if (Math.abs(off) < 2.5 + d * .1 && d < 4) return 2;
+  // The two crossing paths. They meet 4 rows down, and are 13 pixels farther apart on each side for every row away from there.
   if (d > 1 && Math.abs(Math.abs(off) - Math.abs(d - 4) * 13) < w * 6.2 - 2) return 2;
+  // Stripes get wider toward you too. Adding 400 keeps the number positive, so left and right alternate the same way.
   const stripe = Math.floor((off / (1 + d * .16) + 400) / 11) % 2;
   return stripe;
 });

@@ -9,6 +9,8 @@ function note(freq: number, when = 0, length = 0.16, loud = 0.07, type: Oscillat
   o.type = type
   o.frequency.value = freq
   o.connect(g).connect(audio.destination)
+  // Fading in and out quickly avoids the click that a sound makes when it starts or stops at full volume.
+  // The fade ends just above 0 because an exponential one can't reach it.
   g.gain.setValueAtTime(0, at)
   g.gain.linearRampToValueAtTime(loud, at + 0.012)
   g.gain.exponentialRampToValueAtTime(0.0001, at + length)
@@ -17,6 +19,7 @@ function note(freq: number, when = 0, length = 0.16, loud = 0.07, type: Oscillat
 }
 
 const chime = (list: number[]) => list.forEach((f, i) => note(f, i * 0.075, 0.3))
+// The tune, in hertz. 0 is a rest.
 const LINE = [262, 330, 392, 494, 440, 392, 330, 0, 220, 262, 330, 440, 392, 330, 294, 0]
 
 function play() {
@@ -26,6 +29,7 @@ function play() {
     if (document.hidden || audio?.state !== 'running') return
     const f = LINE[i % LINE.length]
     if (f) note(f, 0, 0.55, 0.025, 'sine')
+    // A low note under every eighth one, going back and forth between two
     if (i % 8 === 0) note(i % 16 ? 110 : 131, 0, 1.6, 0.035, 'sine')
     i++
   }, 330)
@@ -62,6 +66,7 @@ export function startSound(changed: (value: boolean) => void) {
   const target = (e: Event) => (e.target as Element).closest?.('a, button')
   const over = (e: PointerEvent) => {
     const el = target(e)
+    // Moving between the icon and the words inside one button shouldn't make the sound again
     if (el && !el.contains(e.relatedTarget as Node | null)) note(880, 0, 0.06, 0.02)
   }
   const click = (e: Event) => { if (target(e) && !(e.target as Element).closest('#sound')) chime([523, 659]) }

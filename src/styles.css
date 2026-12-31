@@ -1,6 +1,8 @@
+/* Every accent is one hue at a fixed lightness: 28% on the light page and 76% on the dark one. That's why any cover stays readable. */
 :root {
   --base: #fbfbf2; --text: #1a1a16; --muted: #5f5f56; --line: #dfded2;
   --accent: hsl(var(--h, 44) var(--s, 45%) 28%);   /* --h and --s come from the album cover */
+  /* A little of the accent is mixed into the background, so the whole page leans toward the cover */
   --bg: color-mix(in srgb, var(--base) 95%, var(--accent));
   --wash: color-mix(in srgb, var(--base) 88%, var(--accent));
   color-scheme: light;
@@ -11,6 +13,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+/* Always leaves room for the scroll bar, so the page doesn't jump sideways between short and long pages */
 html { scrollbar-gutter: stable; background: var(--bg); }
 body {
   margin: 0; background: var(--bg); color: var(--text);
@@ -97,6 +100,7 @@ p { margin: 0 0 16px; text-wrap: pretty; }
 .roles summary { position: absolute; top: 0; right: 0; padding: 11px 0 11px 16px; list-style: none; cursor: pointer; color: var(--muted); font-size: 15px; transition: color .15s; }
 .roles summary::-webkit-details-marker { display: none; }
 .roles summary:hover, .roles [open] summary { color: var(--accent); }
+/* An opened job uses the full width again, under its "more" button */
 .roles [open] { margin: 4px -64px 0 0; }
 .roles summary::after { content: "more"; }
 .roles [open] summary::after { content: "less"; }
@@ -121,6 +125,7 @@ dt { color: var(--muted); } dd { margin: 0; }
 .row .when { align-self: center; font-size: 15px; }
 .row:hover, .row[aria-expanded="true"] { color: var(--text); }
 .row:hover b, .row[aria-expanded="true"] b { color: var(--accent); }
+/* CSS can't animate to a height it doesn't know. A grid row growing from 0fr to 1fr can, without measuring anything. */
 .more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .4s cubic-bezier(.4, 0, .2, 1), visibility .4s; }
 .open .more { grid-template-rows: 1fr; visibility: visible; }
 .more > div { overflow: hidden; }
@@ -146,6 +151,7 @@ footer { margin-top: 72px; text-align: center; color: var(--muted); font-size: 1
 @view-transition { navigation: auto; }
 dialog { border: 0; padding: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: #0b1030; color: #f0efe0; }
 dialog[open] { display: grid; place-items: center; text-align: center; animation: dive .7s cubic-bezier(.4, 0, .2, 1); }
+/* A circle grows from the button that was clicked. Games.tsx puts its position in --x and --y. */
 @keyframes dive { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(150% at var(--x) var(--y)); } }
 dialog.closing { animation: surface .7s cubic-bezier(.4, 0, .2, 1) forwards; }
 @keyframes surface { from { clip-path: circle(150% at var(--x) var(--y)); } to { clip-path: circle(0 at var(--x) var(--y)); } }
@@ -155,6 +161,7 @@ dialog::backdrop { background: none; }
 #play:hover svg { transform: rotate(-9deg) translateY(-3px); }
 [data-handheld] { --shell: hsl(var(--h) var(--s) 56%); shape-rendering: crispEdges; }
 .console[hidden] { display: none; }
+/* The zoom grows from the middle of the gamepad's screen, which is 28.33% of the way down */
 .console { position: relative; width: min(340px, 80vw, 40dvh); aspect-ratio: 20 / 30; transform-origin: 50% 28.33%; transition: transform .55s cubic-bezier(.6, 0, .3, 1); }
 .zoomed .screen, .zoomed .history { opacity: 0; pointer-events: none; transition: opacity .2s; }
 .shelf { display: grid; justify-items: center; gap: 20px; padding: 56px 20px 20px; }
@@ -176,6 +183,7 @@ dialog::backdrop { background: none; }
   dl > div { grid-template-columns: 104px 1fr; }
 }
 @media (max-width: 350px) { nav { gap: 8px; } .icons { gap: 5px; } }
+/* For visitors who ask their device for less motion */
 @media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
 
 .waiting { height: 66px; }

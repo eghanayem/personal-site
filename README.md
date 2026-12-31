@@ -1,25 +1,27 @@
 # elias ghanayem
 
-**My personal website: who I am, what I've built and my interests, in and outside of computer science. Live at https://me.eghan.workers.dev.**
+**A personal website that opens on a Wii-style menu and takes its colors from the last song I played.**
 
-It's a few short pages, with a Wii-style menu and two playable games for anyone who wants to look around. It changes with me: the colors come from the last song I played or film I watched.
+I'm a computer science student at UIUC, and this is where I keep my experience, projects and interests.
+
+**[Visit the site](https://me.eghan.workers.dev)** · [see my projects](https://me.eghan.workers.dev/projects) · [play a game](https://me.eghan.workers.dev/games/tengen/index.html) · [read how it works](#how-it-works)
 
 [![The home page at night: a pixel art Chicago skyline above the last song I played](docs/images/home.png)](https://me.eghan.workers.dev/home)
 
-**Who it's for**
+It's for recruiters, people who want to work together and anyone who likes to look around. Built with TypeScript, React and TanStack Start on Cloudflare Workers, with a D1 (SQLite) database.
 
-- **Recruiters and people who want to work together:** start with [the site](https://me.eghan.workers.dev/home), then [my projects](https://me.eghan.workers.dev/projects)
-- **Developers curious how it's made:** start with [how it works](#how-it-works)
-- **Anyone else:** start with [the channel menu](https://me.eghan.workers.dev/menu/) and play something
+## The hard parts
 
-**What's worth a look**
+| Problem | What the site does | Result |
+| --- | --- | --- |
+| **Games run in the visitor's browser, so any score can be faked** | The server keeps its own record of every game and only accepts [a score that record allows](src/server/scores.ts) | A made up score of 99,999 is refused |
+| **Random levels can be impossible** | tengen draws [a secret way through](public/games/tengen/level.js) first, then adds only the walls that leave it open | 200 of 200 levels can be finished, up from 182 |
+| **Starting a game cost more with every game saved** | An [index](migrations/0003_cleanup.sql) finds the old games without reading the rest | 2 rows read instead of 5,000 |
+| **Four outside services, and any of them can go down** | Every answer is [saved](src/server/store.ts), and the last good one is shown until the service is back | The cards stay up when a service is down |
+| **The 404 falls apart and has to find its way back** | Every square is matched to a place with [the Hungarian algorithm](src/lib/life.ts) | 7% less walking than sending each to the nearest spot |
+| **Any album cover has to give readable colors, day or night** | The page takes [one hue](src/lib/hue.ts) from the cover and sets how light or dark each color is itself | One number colors the whole site |
 
-- Pixel art of Chicago and the UIUC main quad, drawn in code, with windows that play Conway's Game of Life
-- Live data from Spotify, Letterboxd, Monkeytype and Retro Rewind that keeps showing the last answer when a service is down
-- Two games from high school, with leaderboards that check every score on the server
-- A 404 page that falls apart and can be put back together
-
-Built with TypeScript, React and TanStack Start, running on Cloudflare Workers with a D1 (SQLite) database.
+And one for fun: the skyline's windows are cells in Conway's Game of Life, and clicking the city at night turns on more lights.
 
 ## Demo
 
