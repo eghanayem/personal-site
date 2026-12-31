@@ -33,11 +33,7 @@ function Home() {
         </div>
         <div>
           <dt>interests</dt>
-          <dd>
-            in cs: {about.interests.cs}
-            <br />
-            <Link to="/outside" resetScroll={false}>outside cs</Link>: {about.interests.outside}
-          </dd>
+          <dd>{about.interests}</dd>
         </div>
       </dl>
       {previously.length > 0 && <><h2>previously</h2><Roles list={previously} /></>}

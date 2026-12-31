@@ -7,14 +7,19 @@ const PLAYER = `${API}/leaderboard/player/3526-5399-9859`
 const RACES = `${API}/racestats/player/466681587?pageSize=1`
 const FRESH = 900_000
 
-type Finish = { trackName: string; finishPos: number; playerCount: number; finishTimeDisplay: string; timestamp: string }
+type Finish = { trackName: string; finishPos: number; playerCount: number; finishTimeDisplay: string; timestamp: string; roomId: string; raceNumber: number; isPublic: boolean }
 
 async function lastRace(): Promise<Race | null> {
   const response = await fetch(RACES, { headers: { 'User-Agent': 'personal-site' } })
   if (!response.ok) throw new Error(`races answered ${response.status}`)
   const race = ((await response.json()) as { recentRaces: Finish[] }).recentRaces[0]
-  // Some tracks have two names, like "Wii DK Summit / Tour DK Summit"
-  return race ? { track: race.trackName.split(' / ')[0], place: race.finishPos, players: race.playerCount, time: race.finishTimeDisplay, when: race.timestamp } : null
+  if (!race) return null
+  return {
+    track: race.trackName.split(' / ')[0], // some tracks have two names, like "Wii DK Summit / Tour DK Summit"
+    place: race.finishPos, players: race.playerCount, time: race.finishTimeDisplay, when: race.timestamp,
+    // Races with friends in a private room aren't linked. The card links to my profile instead.
+    link: race.isPublic && race.roomId ? `https://rwfc.net/races?roomId=${encodeURIComponent(race.roomId)}&raceNumber=${race.raceNumber}` : undefined,
+  }
 }
 
 /** My rating and last race. Checked at most every 15 minutes. If Retro Rewind can't be reached, the last numbers we saw. */

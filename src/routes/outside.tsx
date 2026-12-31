@@ -42,12 +42,9 @@ function Outside() {
           </dd>
         </div>
         <div>
-          <dt>
-            racing
-            {wii?.mii && <img className="mii" src={`data:image/png;base64,${wii.mii}`} alt="my mii" width={72} height={72} />}
-          </dt>
+          <dt>racing</dt>
           <dd>
-            <Place place="mario kart wii" icon="/places/wii.png" /> online, with the <a href={links.retro}>retro rewind</a> mod
+            <Place place="mario kart wii" icon="/places/wii.png" link={links.wii} /> online, with the <a href={links.retro}>retro rewind</a> mod
             {wii && (
               <small>
                 {wii.vr.toLocaleString('en-US')} rating{wii.week > 0 && `, up ${wii.week.toLocaleString('en-US')} this week`}<br />

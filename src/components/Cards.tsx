@@ -39,7 +39,7 @@ async function raceCard(race: Race, mii: string): Promise<Card> {
   const img = mii ? `data:image/png;base64,${mii}` : ICONS.race
   return {
     id: 'race', kicker: `last race · ${day(race.when)}`, title: race.track.toLowerCase(),
-    detail: `${nth(race.place)} of ${race.players} in ${race.time.replace(/\.\d+$/, '')}`, link: links.wii, img, ...(await color(img)),
+    detail: `${nth(race.place)} of ${race.players} in ${race.time.replace(/\.\d+$/, '')}`, link: race.link ?? links.wii, img, ...(await color(img)),
   }
 }
 async function typingCard(typing: Typing): Promise<Card> {

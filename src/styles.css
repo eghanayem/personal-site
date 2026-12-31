@@ -104,7 +104,6 @@ p { margin: 0 0 16px; text-wrap: pretty; }
 .story summary { font-weight: 600; font-size: 17px; cursor: pointer; padding: 6px 0; transition: color .15s; }
 .story summary:hover, .story[open] summary { color: var(--accent); }
 .story p { margin: 10px 0 0; }
-.mii { display: block; margin-top: 8px; border-radius: 50%; background: color-mix(in srgb, currentColor 10%, transparent); }
 dd > small { display: block; color: var(--muted); font-size: 15px; }
 dd > .code { display: block; white-space: nowrap; }
 dl { margin: 0; }
