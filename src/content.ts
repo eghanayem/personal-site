@@ -4,7 +4,7 @@ export const about = {
   // {uiuc} becomes the school's name with its icon
   intro: "hey, i'm elias. i'm a first-gen computer science student at {uiuc}, class of 2029, from plainfield, illinois.",
   more: "i build software and the systems behind it. i care most about work that helps people, including the infrastructure nobody sees but everybody relies on. i also like to fail. i get back up, learn from the mistake and try again, even when i'm the underdog.",
-  interests: 'infrastructure, backend, agents, full stack, machine learning, robotics, embedded technology', // only cs here. everything else goes in `outside`
+  interests: 'systems, infrastructure, backend, agents, full stack, machine learning, robotics, embedded technology', // only cs here. everything else goes in `outside`
   looking: 'software engineering internships for summer 2027', // leave empty once you have one
   story: [
     "my new high school couldn't keep me on the band roster, so i took programming instead, and later became president of byte club. i lost 100 pounds between the summer before freshman year and the end of sophomore year. i was rejected from computer science here, accepted my offer to come in engineering undeclared, and then got into computer science off the waitlist.",
