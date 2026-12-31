@@ -209,6 +209,5 @@ export const links = {
   beli: 'https://beliapp.co/app/eliasghanayem',
   monkeytype: 'https://monkeytype.com/profile/eghan',
   uiuc: 'https://illinois.edu/',
-  retro: 'https://rwfc.net/',
   wii: 'https://rwfc.net/player/3526-5399-9859',
 }

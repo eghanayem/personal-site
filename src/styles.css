@@ -108,11 +108,9 @@ p { margin: 0 0 16px; text-wrap: pretty; }
 .story summary:hover, .story[open] summary { color: var(--accent); }
 .story p { margin: 10px 0 0; }
 dd > small { display: block; color: var(--muted); font-size: 15px; }
-dd > .code { display: block; white-space: nowrap; }
 dl { margin: 0; }
 dl > div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); }
 dt { color: var(--muted); } dd { margin: 0; }
-.copy { color: var(--muted); margin-left: 12px; }
 
 /* Projects: plyght's quiet rows, opening into akshith's details */
 .project + .project { border-top: 1px solid var(--line); }
