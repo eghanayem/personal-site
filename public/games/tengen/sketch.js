@@ -2,9 +2,9 @@
 // Program: tengen
 // Author: elias
 // Description: A game with 10 randomly generated levels that the player must move
-//              through as fast as they can.
+//              through. The leaderboard counts how many levels each player has completed.
 // Date Last Modified: 12/30/2026
-// Version: 1.3 - levels fit any screen, always have a way through, and have more shapes
+// Version: 1.4 - no timer, a leaderboard for levels completed
 // ======================================================================================
 
 // YOU ARE THE BLUE CIRCLE, AND YOU MUST DODGE THE RED CIRCLES TO GET TO THE WHITE CIRCLE
@@ -22,10 +22,9 @@ let level;
 let world = { w: 1280, h: 680, tall: false };
 let player;
 let state = "title"; // "title", "playing" or "done"
-let frames = 0;
 let hits = 0;
-let best = 0;
-let newBest = false;
+let completed = 0; // every level this player has ever finished
+let counting = Promise.resolve(); // levels are sent to the site one at a time
 
 function shapeWorld() {
   let shape = constrain(width / (height - BAR), 0.42, 2.4);
@@ -45,7 +44,10 @@ function worldTop() { return BAR + (height - BAR - world.h * worldScale()) / 2; 
 function setup() {
   createCanvas(windowWidth, windowHeight);
   textFont("Funnel Sans");
-  try { best = Number(localStorage.getItem("tengen-best")) || 0; } catch {}
+  Board.refresh();
+  if(savedRun()) {
+    joinRun();
+  }
   player = new Player(0, 0, 30, "skyblue", 3);
   createLevel();
 }
@@ -79,16 +81,38 @@ function createLevel() {
   level.resetPlayer();
 }
 
+// The site remembers this player's count under an id kept in their browser
+let joined = false;
+function savedRun() {
+  try { return localStorage.getItem("tengen-run"); } catch { return null; }
+}
+function joinRun() {
+  joined = true;
+  Board.run = Board.send("PUT", { run: savedRun() }).then(function(answer) {
+    completed += answer.done;
+    try { localStorage.setItem("tengen-run", answer.run); } catch {}
+    return answer.run;
+  }).catch(function() { joined = false; return null; });
+}
+
+function countLevel() {
+  completed++;
+  counting = counting.then(async function() {
+    let answer = await Board.send("PATCH", { run: await Board.run });
+    lastCount = answer.done;
+  }).catch(function() {});
+}
+let lastCount = 0;
+
 function startGame() {
   currentLevel = 0;
-  frames = 0;
+  if(!joined) {
+    joinRun();
+  }
   hits = 0;
-  newBest = false;
   createLevel();
   state = "playing";
 }
-
-function seconds(f) { return (f / 60).toFixed(1) + "s"; }
 
 function draw() {
   background("black");
@@ -101,7 +125,6 @@ function draw() {
   fill(145);
   rect(...(world.tall ? [0, world.h - SAFE, world.w, SAFE] : [0, 0, SAFE, world.h]));
   if(state == "playing") {
-    frames++;
     if(level.update()) {
       hits++;
     }
@@ -120,16 +143,23 @@ function draw() {
 }
 
 function nextLevel() {
+  countLevel();
   if(currentLevel < NUM_LEVELS - 1) {
     currentLevel++;
     createLevel();
     return;
   }
   state = "done";
-  if(best == 0 || frames < best) {
-    best = frames;
-    newBest = true;
-    try { localStorage.setItem("tengen-best", best); } catch {}
+  finishSet();
+}
+
+// After all ten, see if this player's count belongs on the board
+async function finishSet() {
+  await counting;
+  await Board.refresh();
+  completed = max(lastCount, completed);
+  if(state == "done" && lastCount > 0 && Board.qualifies(lastCount)) {
+    Board.ask(lastCount, function() {});
   }
 }
 
@@ -144,9 +174,9 @@ function drawBar() {
   textAlign(LEFT, CENTER);
   text("level " + (currentLevel + 1) + " of " + NUM_LEVELS, 14, BAR / 2);
   textAlign(CENTER, CENTER);
-  text(seconds(frames), width / 2, BAR / 2);
+  text("completed " + completed, width / 2, BAR / 2);
   textAlign(RIGHT, CENTER);
-  text("hits " + hits + (best ? "   best " + seconds(best) : ""), width - 14, BAR / 2);
+  text("hits " + hits, width - 14, BAR / 2);
 }
 
 function drawMessage() {
@@ -154,19 +184,21 @@ function drawMessage() {
   fill(0, 0, 0, 200);
   rect(0, BAR, width, height - BAR);
   let phone = matchMedia("(pointer: coarse)").matches;
+  // Five empty lines leave room for the initials
   let lines = state == "done"
-    ? [newBest ? "new best time!" : "best time: " + seconds(best), "", (phone ? "tap" : "click or press space") + " for 10 new levels."]
+    ? ["you've completed " + completed + " levels.", "", ...(Board.open ? ["", "", "", "", ""] :
+       [...Board.list.map((row, i) => (i + 1) + ".  " + row.name + "  " + row.score), "", (phone ? "tap" : "click or press space") + " for ten new levels."])]
     : ["get the blue circle to the white one.", "dodge the red ones.", "",
        phone ? "hold a finger down to move." : "move with wasd or the arrow keys.",
        phone ? "tap to start." : "click or press space to start."];
-  let size = constrain(min(width / 24, height / 18), 13, 28);
-  let title = min(width / 5, height / 4.5, 150);
+  let title = min(width / 5, height / 5, 150);
+  let size = constrain(min(width / 24, (height - BAR - title * 1.5) / (lines.length * 1.5 + 1)), 11, 28);
   let y = (height + BAR) / 2 - (title + size * 1.5 * lines.length) / 2 + title / 2;
   fill("white");
   textAlign(CENTER, CENTER);
   textStyle(BOLD);
   textSize(title);
-  text(state == "done" ? seconds(frames) : "tengen", width / 2, y);
+  text(state == "done" ? "all ten!" : "tengen", width / 2, y);
   textSize(size);
   for(let i = 0; i < lines.length; i++) {
     text(lines[i], width / 2, y + title * 0.75 + size + i * size * 1.5);
@@ -174,7 +206,7 @@ function drawMessage() {
 }
 
 function go() {
-  if(state == "playing") {
+  if(state == "playing" || Board.open) {
     return;
   }
   startGame();
@@ -185,6 +217,10 @@ function mousePressed() {
 }
 
 function keyPressed() {
+  // Typing initials should not start or steer the game
+  if(Board.open) {
+    return;
+  }
   if(key == " ") {
     go();
   }

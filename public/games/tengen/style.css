@@ -8,3 +8,4 @@ html, body {
 canvas {
   display: block;
 }
+#entry { color: white; --ink: white; --paper: black; }

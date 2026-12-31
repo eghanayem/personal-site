@@ -31,8 +31,6 @@ let player = 0;
 let lastMouse = 0;
 const PAPER = "#f6f3e8";
 const INK = "#25242c";
-let entry = document.getElementById("entry");
-let initials = document.getElementById("initials");
 
 function makeCircles() {
   // The same crowding on every screen: 577 / 10 circles on a 1280 by 680 window
@@ -69,7 +67,7 @@ function mousePressed(event) {
   if(event && event.target.closest && event.target.closest("#entry")) {
     return;
   }
-  if(!entry.hidden) {
+  if(Board.open) {
     return;
   }
   // A finger steers, so while playing only the pause button pauses
@@ -83,7 +81,7 @@ function mousePressed(event) {
 }
 
 function keyPressed() {
-  if(!entry.hidden) {
+  if(Board.open) {
     return;
   }
   if(key == " ") {
@@ -244,10 +242,10 @@ function gameOver(hit, score) {
   lastScore = score;
   noLoop();
   if(Board.qualifies(score)) {
-    entry.dataset.score = score;
-    entry.hidden = false;
-    initials.value = "";
-    initials.focus();
+    Board.ask(score, function() {
+      highScore = max(highScore, Board.best());
+      gameOverScreen();
+    });
   }
   gameOverScreen();
 }
@@ -266,7 +264,7 @@ function gameOverScreen() {
   text("you lost.", width / 2, height * 0.27);
   textSize(small());
   text("score: " + lastScore + (beatHighScore ? "   new high score!" : ""), width / 2, height * 0.45);
-  if(entry.hidden) {
+  if(!Board.open) {
     showBoard();
   }
 }
@@ -283,35 +281,6 @@ function showBoard() {
   textStyle(ITALIC);
   text("click or tap to try again.", width / 2, height * 0.55 + (list.length + 0.6) * line);
 }
-
-let ask = document.getElementById("ask");
-let saving = false;
-entry.addEventListener("submit", async function(event) {
-  event.preventDefault();
-  if(saving) {
-    return;
-  }
-  saving = true;
-  let result = await Board.add(initials.value, Number(entry.dataset.score));
-  saving = false;
-  if(result == "bad" && !entry.dataset.failed) {
-    // One more try, then move on without saving
-    entry.dataset.failed = "yes";
-    ask.textContent = "that didn't save. try once more:";
-    return;
-  }
-  delete entry.dataset.failed;
-  if(result == "name") {
-    ask.textContent = "try other initials, letters and numbers only:";
-    initials.select();
-    return;
-  }
-  ask.textContent = "you made the board. your initials:";
-  highScore = max(highScore, Board.best());
-  entry.hidden = true;
-  initials.blur();
-  gameOverScreen();
-});
 
 function windowResized() {
   resizeCanvas(windowWidth, windowHeight);

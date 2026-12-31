@@ -9,8 +9,8 @@ i already spent my time on discord, youtube and minecraft, and all of that is so
 
 i also lost 100 pounds in high school. it took from the summer before freshman year to the end of sophomore year. i found the gym, changed how i ate, and became a two-sport athlete in swim and lacrosse.
 
-my path to uiuc wasn't clear cut either. i had accepted a spot in engineering undeclared, my second choice, when i got into computer science off the waitlist. i had just got off work at the park district. i waited until family dinner that night to read the email out loud to my family.
+my path to uiuc wasn't clear cut either. i was rejected from computer science, accepted my offer to come in engineering undeclared, and then got into computer science off the waitlist.
 
-losing my spot in band led me to programming, and being waitlisted still led me here. i don't think setbacks define who i am. but i think it's important to acknowledge the past and everything that brought me here, because it empowers me to do meaningful work and care about my future.
+losing my spot in band led me to programming, and being rejected still led me here. i don't think setbacks define who i am. but i think it's important to acknowledge the past and everything that brought me here, because it empowers me to do meaningful work and care about my future.
 
 software can seem scary in the age of ai. i think we have a responsibility to make it carefully and with good intentions.

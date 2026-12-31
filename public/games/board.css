@@ -1,0 +1,33 @@
+/* Where you type your initials: three letters on three lines, like an old arcade game */
+#entry {
+  position: fixed;
+  left: 50%;
+  top: 58%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(420px, 92vw);
+  font: bold 17px "Funnel Sans", sans-serif;
+}
+#entry[hidden] { display: none; }
+#entry label { text-align: center; }
+#entry input {
+  box-sizing: content-box;
+  width: 5.4ch;
+  height: 1.2em;
+  padding: 0 0 6px;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  color: inherit;
+  /* A line 1.2 letters wide under each of the three letters */
+  background: repeating-linear-gradient(90deg, currentColor 0 1.2ch, transparent 0 1.8ch) 0 100% / 4.9ch 4px no-repeat;
+  font: bold 38px ui-monospace, Consolas, Menlo, monospace;
+  letter-spacing: .8ch;
+  text-indent: .1ch;
+  text-transform: lowercase;
+}
+#entry button { font: inherit; color: var(--paper); background: var(--ink); border: 0; padding: 8px 20px; cursor: pointer; }
+#entry button:focus-visible { outline: 3px solid #35b6e6; }
+@media (max-height: 420px) { #entry { top: 52%; gap: 6px; font-size: 15px; } #entry input { font-size: 30px; } #entry button { padding: 5px 16px; } }

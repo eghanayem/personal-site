@@ -7,7 +7,7 @@ export const about = {
   into: 'agentic ai, backend and infrastructure, health tech, robotics and embedded systems', // whatever has your attention this month
   looking: 'software engineering internships for summer 2027', // leave empty once you have one
   story: [
-    "my new high school couldn't keep me on the band roster, so i took programming instead, and later became president of byte club. i lost 100 pounds between the summer before freshman year and the end of sophomore year. i got into computer science here off the waitlist, and read the email out loud to my family at dinner.",
+    "my new high school couldn't keep me on the band roster, so i took programming instead, and later became president of byte club. i lost 100 pounds between the summer before freshman year and the end of sophomore year. i was rejected from computer science here, accepted my offer to come in engineering undeclared, and then got into computer science off the waitlist.",
     "i don't think setbacks define who i am. but i think it's important to acknowledge everything that brought me here, because it empowers me to do meaningful work and care about my future.",
   ], // folded under "how i got here"
   outside: "i go to the gym, love shopping for vintage clothes and trying new foods, and i'm always listening to music. lately i've been racing people online in mario kart wii.", // a sentence or two about you when you're not at a computer
@@ -73,7 +73,7 @@ export const previously: Role[] = [
 export const otherJobs = [
   { what: 'summer camp counselor', place: 'plainfield park district', icon: '/places/plainfield-parks.png', link: 'https://www.plfdparks.org/', note: 'summers of 2025 and 2026. reworked sign-out for 150+ parents a day and cut the wait in half.' },
   { what: 'private event server', place: "hu's assisting", icon: '/places/hus-assisting.png', link: 'http://husassisting.com/', note: '' },
-  { what: 'crew member', place: 'little caesars', icon: '/places/little-caesars.png', link: 'https://littlecaesars.com/en-us/', note: '' },
+  { what: 'crew member', place: 'little caesars', icon: '/places/little-caesars.png', link: 'https://littlecaesars.com/en-us/', note: 'my first job, april to october 2024.' },
 ]
 
 // Your recent places on Beli, newest first. Beli has no public feed, so these are typed in.
@@ -84,6 +84,21 @@ export const places: { name: string; score: string }[] = [
 
 type Project = { name: string; year: string; line: string; when: string; about: string; points: string[]; stack: string; code?: string; site?: string; event?: { name: string; is: string; link: string }; aside?: { before: string; words: string; link: string; after: string } }
 export const projects: Project[] = [
+  {
+    name: 'this website',
+    year: '2026',
+    line: 'a home on the internet that changes with what i listen to and watch',
+    when: 'started december 2026 · in progress',
+    about: 'my resume, projects and hobbies in one place, with a few things to find along the way.',
+    points: [
+      "pixel art of chicago and the main quad drawn in code, with windows that light up by conway's game of life",
+      'takes its colors from the cover of the last song i played or film i watched',
+      'pulls live data from spotify, letterboxd, monkeytype and retro rewind, and remembers the last answer in case one is down',
+      'a wii-style channel menu and two games i made in high school, each with a leaderboard',
+      'publishes itself about a minute after every push to github',
+    ],
+    stack: 'typescript · react · tanstack start · vite+ · cloudflare workers · d1 (sqlite)',
+  },
   {
     name: 'tortes',
     year: '2026',
@@ -98,21 +113,6 @@ export const projects: Project[] = [
     ],
     stack: 'typescript · react · vite · postgresql · clerk',
     code: 'https://github.com/eghanayem/tortes',
-  },
-  {
-    name: 'this website',
-    year: '2026',
-    line: 'a home on the internet that changes with what i listen to and watch',
-    when: 'started december 2026 · in progress',
-    about: 'my resume, projects and hobbies in one place, with a few things to find along the way.',
-    points: [
-      "pixel art of chicago and the main quad drawn in code, with windows that light up by conway's game of life",
-      'takes its colors from the cover of the last song i played or film i watched',
-      'pulls live data from spotify, letterboxd, monkeytype and retro rewind, and remembers the last answer in case one is down',
-      'a wii-style channel menu, two games and a leaderboard',
-      'publishes itself about a minute after every push to github',
-    ],
-    stack: 'typescript · react · tanstack start · vite · cloudflare workers · d1 (sqlite)',
   },
   {
     name: 'project lago',
@@ -134,9 +134,9 @@ export const projects: Project[] = [
   {
     name: 'professor guide',
     year: '2026',
-    line: "the daily illini's search for uiuc courses and professors",
+    line: 'a search for uiuc courses and professors, coming soon to the daily illini',
     when: 'october to november 2026 · with a team at illini media',
-    about: 'students can look up a course or professor and see grades and ratings in one place. my part is the grade data:',
+    about: 'students can look up a course or professor and see grades and ratings in one place. it will be on the daily illini website soon. my part is the grade data:',
     points: [
       'wrote the importer that turns a public grade dataset into 18,624 checked records',
       'added gpa sorting for courses, by semester',
@@ -149,17 +149,18 @@ export const projects: Project[] = [
   {
     name: 'air canvas',
     year: '2026',
-    line: 'draw in the air with your hands, using a camera',
+    line: 'draw in the air with a wand or your hands',
     when: 'spring 2026 · engineering open house · with a team from b[u]ilt',
-    about: 'a camera follows your fingers and draws where they go. my part was the live stream, which ran at the event so people could watch the drawings on youtube:',
+    about: 'modeled after the old disney channel wand that drew mickey mouse ears. visitors draw with a wand we built on an esp32, or with a finger in front of a camera, and it all lands on one screen. my part was the live stream, which ran at the event so people could watch the drawings on youtube:',
     points: [
       'added live streaming to youtube',
       'reworked it after early versions froze and skipped, so the video stays smooth',
       'added microphone sound that works across operating systems',
     ],
     event: { name: 'engineering open house', is: "uiuc's free, student-run engineering fair. thousands of visitors come each spring to try what students have built.", link: 'https://eoh.ec.illinois.edu/' },
-    stack: 'python · opencv · mediapipe · ffmpeg',
+    stack: 'python · opencv · mediapipe · esp32 · aws iot · ffmpeg',
     code: 'https://github.com/BUILT-Illinois/built-air-canvas-cv',
+    site: 'https://eoh.built-illinois.org/',
   },
   {
     name: 'study group finder',
@@ -172,6 +173,7 @@ export const projects: Project[] = [
       "course search that works however you type the course's name",
       'a button that adds a session to google calendar',
       'a campus map for finding and rating study spots, and a profile with your past sessions',
+      'presented it to 100 people at the end-of-semester demo',
     ],
     stack: 'typescript · react native · expo · firebase · google maps',
     code: 'https://github.com/CS196Illinois/FA25-Group8',
