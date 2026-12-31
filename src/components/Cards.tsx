@@ -2,10 +2,10 @@ import { useCallback, useEffect, useState } from 'react'
 import { links, places } from '../content'
 import { hueOf } from '../lib/hue'
 import { longDate } from '../lib/posts'
-import type { Film, Song } from '../lib/types'
+import type { Film, Race, Song, Typing, Wii } from '../lib/types'
 
 type Card = {
-  id: 'song' | 'film' | 'food'
+  id: 'song' | 'race' | 'typing' | 'film' | 'food'
   kicker: string
   title: string
   detail: string
@@ -17,7 +17,8 @@ type Card = {
   explicit?: boolean
 }
 
-const ICONS = { song: '/places/spotify.png', film: '/places/letterboxd.svg', food: '/places/beli.png' }
+const ORDER: Card['id'][] = ['song', 'race', 'typing', 'film', 'food']
+const ICONS = { song: '/places/spotify.png', race: '/places/wii.png', typing: '/places/monkeytype.png', film: '/places/letterboxd.svg', food: '/places/beli.png' }
 
 const plate =
   'data:image/svg+xml,' +
@@ -26,10 +27,32 @@ const plate =
 const get = <T,>(url: string): Promise<T | null> => fetch(url).then((r) => (r.ok ? (r.json() as Promise<T>) : null)).catch(() => null)
 const color = (src: string) => hueOf(src).catch(() => ({ h: 44, s: 30 }))
 
-async function songCard(song: Song): Promise<Card> {
+const note =
+  'data:image/svg+xml,' +
+  encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 66"><path fill="#8a6d3b" d="M0 0h66v66H0z"/><g fill="#fff"><circle cx="24" cy="46" r="7"/><path d="M27 16h4v30h-4zM31 16l14 8v7l-14-8z"/></g></svg>')
+
+const day = (when: string | number) => new Date(when).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toLowerCase()
+const nth = (n: number) => n + (['th', 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] ?? 'th')
+
+async function raceCard(race: Race, mii: string): Promise<Card> {
+  const img = mii ? `data:image/png;base64,${mii}` : ICONS.race
   return {
-    id: 'song', kicker: song.playing ? 'now playing on spotify' : 'last played on spotify', live: song.playing,
-    title: song.title.toLowerCase(), detail: song.artist.toLowerCase(), explicit: song.explicit, link: song.link, img: song.cover, ...(await color(song.cover)),
+    id: 'race', kicker: `last race · ${day(race.when)}`, title: race.track.toLowerCase(),
+    detail: `${nth(race.place)} of ${race.players} in ${race.time.replace(/\.\d+$/, '')}`, link: links.wii, img, ...(await color(img)),
+  }
+}
+async function typingCard(typing: Typing): Promise<Card> {
+  const test = typing.last ?? { ...typing, seconds: '15' }
+  return {
+    id: 'typing', kicker: (typing.last ? 'last typing test' : 'best typing test') + (test.when ? ` · ${day(test.when)}` : ''), title: `${test.wpm} wpm`,
+    detail: `${test.acc}% accurate${test.seconds && ` in ${test.seconds}s`}`, link: links.monkeytype, img: ICONS.typing, ...(await color(ICONS.typing)),
+  }
+}
+async function songCard(song: Song): Promise<Card> {
+  const site = song.from ?? 'spotify', img = song.cover || note
+  return {
+    id: 'song', kicker: song.playing ? `now playing on ${site}` : `last played on ${site}`, live: song.playing,
+    title: song.title.toLowerCase(), detail: song.artist.toLowerCase(), explicit: song.explicit, link: song.link, img, ...(await color(img)),
   }
 }
 async function filmCard(film: Film): Promise<Card> {
@@ -40,7 +63,7 @@ async function filmCard(film: Film): Promise<Card> {
   }
 }
 
-/** Song, film and food, one at a time. The one showing gives the site its color. */
+/** Song, race, typing test, film and food, one at a time. The one showing gives the site its color. */
 export function Cards({ onColor }: { onColor: (h: number, s: number) => void }) {
   const [cards, setCards] = useState<Card[]>(
     places[0] ? [{ id: 'food', kicker: 'last ate at', title: places[0].name, detail: `${places[0].score} on beli`, link: links.beli, img: plate, h: 166, s: 45 }] : [],
@@ -49,13 +72,14 @@ export function Cards({ onColor }: { onColor: (h: number, s: number) => void }) 
   const [turned, setTurned] = useState(0)
 
   const put = useCallback((card: Card) => {
-    const order = ['song', 'film', 'food']
-    setCards((old) => [...old.filter((c) => c.id !== card.id), card].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)))
+    setCards((old) => [...old.filter((c) => c.id !== card.id), card].sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id)))
   }, [])
 
   useEffect(() => {
     let heard = '', gone = false
     get<Film>('/api/film').then(async (film) => { if (film) { const c = await filmCard(film); if (!gone) put(c) } })
+    get<Wii>('/api/wii').then(async (wii) => { if (wii?.race) { const c = await raceCard(wii.race, wii.mii); if (!gone) put(c) } })
+    get<Typing>('/api/typing').then(async (typing) => { if (typing) { const c = await typingCard(typing); if (!gone) put(c) } })
     const listen = async () => {
       if (document.hidden) return
       const song = await get<Song>('/api/song')
@@ -86,7 +110,7 @@ export function Cards({ onColor }: { onColor: (h: number, s: number) => void }) 
   const turn = turned ? ' turn' : ''
   return (
     <div className="cards">
-      <a id="cover" key={`c${card.id}`} className={(card.id === 'song' ? 'square' : '') + turn} href={card.link} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
+      <a id="cover" key={`c${card.id}`} className={(card.id === 'film' || card.id === 'food' ? '' : `square ${card.id}`) + turn} href={card.link} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
         <img src={card.img} alt="" />
       </a>
       <div key={`n${card.id}`} className={`now${turn}`} aria-live="polite">
@@ -99,8 +123,8 @@ export function Cards({ onColor }: { onColor: (h: number, s: number) => void }) 
       </div>
       {cards.length > 1 && (
         <div className="flip">
-          <button type="button" aria-label="previous: song, film or food" onClick={() => flip(-1)}>‹</button>
-          <button type="button" aria-label="next: song, film or food" onClick={() => flip(1)}>›</button>
+          <button type="button" aria-label="previous card" onClick={() => flip(-1)}>‹</button>
+          <button type="button" aria-label="next card" onClick={() => flip(1)}>›</button>
         </div>
       )}
     </div>

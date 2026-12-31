@@ -1,5 +1,6 @@
 import { env } from 'cloudflare:workers'
 import type { Song } from '../lib/types'
+import { lastListen } from './listenbrainz'
 import { forget, read, write } from './store'
 
 const OWNER = 'cx66v13x4yy0mfvlbo0ydhjf7' // only this account can connect
@@ -61,7 +62,7 @@ const tidy = (track: Track, playing: boolean): Song => ({
   cover: (track.album.images.at(-2) ?? track.album.images[0])?.url ?? '',
 })
 
-/** The song playing now, or the last one played. If Spotify can't be reached, the last one we saw. */
+/** The song playing now, or the last one played. If Spotify can't be reached, asks ListenBrainz, then the last one we saw. */
 export async function currentSong(): Promise<Song | null> {
   const last = await read<Song>('song')
   if (last && Date.now() - last.saved < FRESH) return last.value
@@ -78,6 +79,8 @@ export async function currentSong(): Promise<Song | null> {
     if (song) await write('song', song)
     return song
   } catch (error) {
+    const backup = await lastListen()
+    if (backup) { await write('song', backup); return backup }
     // The test site isn't signed in to Spotify, so it borrows the live site's song.
     if (import.meta.env.DEV) return fetch('https://me.eghan.workers.dev/api/song').then((r) => r.json<Song | null>()).catch(() => null)
     console.warn('spotify:', (error as Error).message)

@@ -50,6 +50,11 @@ const Board = {
         this.list = answer.top;
         result = answer.result;
       } catch {}
+      if(result == "rude") {
+        // Those initials don't exist here, and now neither does this page
+        window.top.location.assign("/nice-try");
+        return;
+      }
       saving = false;
       if(result == "name") {
         label.textContent = "try other initials, letters and numbers only:";

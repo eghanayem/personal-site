@@ -194,7 +194,7 @@ export const links = {
   github: 'https://github.com/eghanayem',
   linkedin: 'https://www.linkedin.com/in/eliasghanayem',
   spotify: 'https://open.spotify.com/user/cx66v13x4yy0mfvlbo0ydhjf7',
-  letterboxd: 'https://letterboxd.com/eejaythegoat/',
+  letterboxd: 'https://letterboxd.com/eghanayem/',
   beli: 'https://beliapp.co/app/eliasghanayem',
   monkeytype: 'https://monkeytype.com/profile/eghan',
   uiuc: 'https://illinois.edu/',

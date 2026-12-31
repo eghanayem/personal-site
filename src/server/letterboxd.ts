@@ -1,7 +1,7 @@
 import type { Film } from '../lib/types'
 import { read, write } from './store'
 
-const FEED = 'https://letterboxd.com/eejaythegoat/rss/'
+const FEED = 'https://letterboxd.com/eghanayem/rss/'
 const HOUR = 3_600_000
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }

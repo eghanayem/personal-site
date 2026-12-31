@@ -26,7 +26,7 @@ function Outside() {
       {about.outside && <p>{about.outside}</p>}
       <dl>
         <div><dt>music</dt><dd><Place place="my spotify" icon="/places/spotify.png" link={links.spotify} /></dd></div>
-        <div><dt>films</dt><dd><Place place="eejaythegoat" icon="/places/letterboxd.svg" link={links.letterboxd} /> on letterboxd</dd></div>
+        <div><dt>films</dt><dd><Place place="eghanayem" icon="/places/letterboxd.svg" link={links.letterboxd} /> on letterboxd</dd></div>
         <div>
           <dt>food</dt>
           <dd>
@@ -54,7 +54,7 @@ function Outside() {
                 last online {new Date(wii.seen).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }).toLowerCase()}
               </small>
             )}
-            <small>race me:</small>
+            <small>friend code:</small>
             <span className="code">
               <a href={links.wii}>{CODE}</a>
               <button className="copy plain" type="button" onClick={copy}>{note}</button>

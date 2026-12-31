@@ -1,9 +1,9 @@
 import { env } from 'cloudflare:workers'
+import { isRude } from './initials'
 
 const SIZE = 5
 const DAY = 86_400_000
 const FASTEST_LEVEL = 1500 // no tengen level can be crossed in less time than this
-const NOT_ON_MY_SITE = ['ass', 'cum', 'fag', 'fuk', 'fuc', 'kkk', 'nig', 'tit', 'sex', 'jew', 'gay', 'cnt', 'dik', 'dic', 'cok', 'coc', 'wtf']
 
 export type Game = 'dodger' | 'tengen'
 type Input = Record<string, unknown>
@@ -40,7 +40,8 @@ export async function finishLevel({ run }: Input) {
 export async function addScore(game: Game, { run, name, score }: Input) {
   if (typeof run !== 'string' || typeof name !== 'string') return 'bad'
   const initials = name.trim().toLowerCase()
-  if (!/^[a-z0-9]{1,3}$/.test(initials) || NOT_ON_MY_SITE.includes(initials)) return 'name'
+  if (!/^[a-z0-9]{1,3}$/.test(initials)) return 'name'
+  if (isRude(initials)) return 'rude' // the game sends them to the 404 page
 
   if (game === 'tengen') {
     // One row per run, which moves up as its count grows
