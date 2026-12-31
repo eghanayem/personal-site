@@ -5,6 +5,7 @@ const GAMES = [
   { name: 'dodger!', page: '/games/dodger/index.html' },
   { name: 'tengen', page: '/games/tengen/index.html' },
 ]
+const CLOSING = 700 // matches the "surface" animation in styles.css
 
 /** Opens the console from a point on the screen */
 export const openGames = (x: number, y: number) => dispatchEvent(new CustomEvent('opengames', { detail: { x, y } }))
@@ -13,6 +14,7 @@ export function Games() {
   const dialog = useRef<HTMLDialogElement>(null)
   const [from, setFrom] = useState({ x: 0, y: 0 })
   const [page, setPage] = useState('')
+  const [closing, setClosing] = useState(false)
 
   useEffect(() => {
     const open = (e: Event) => { setFrom((e as CustomEvent).detail); setPage(''); if (!dialog.current!.open) dialog.current!.showModal() }
@@ -20,11 +22,38 @@ export function Games() {
     return () => removeEventListener('opengames', open)
   }, [])
 
+  // The way in, backwards: the page comes back around the point it opened from
+  useEffect(() => {
+    if (!closing) return
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const timer = setTimeout(() => { dialog.current?.close(); setClosing(false) }, still ? 0 : CLOSING)
+    return () => clearTimeout(timer)
+  }, [closing])
+
+  // One step at a time: a game goes back to the gamepad, and the gamepad goes back to the site
+  const back = () => {
+    if (!page) return setClosing(true)
+    setPage('')
+    requestAnimationFrame(() => dialog.current?.querySelector<HTMLElement>('.screen button')?.focus())
+  }
+
   return (
-    <dialog ref={dialog} aria-label="games" style={{ '--x': `${from.x}px`, '--y': `${from.y}px` } as CSSProperties} onClose={() => setPage('')}>
-      <form method="dialog" onSubmit={() => setPage('')}><button>back to the site</button></form>
+    <dialog
+      ref={dialog} aria-label="games" className={closing ? 'closing' : undefined}
+      style={{ '--x': `${from.x}px`, '--y': `${from.y}px` } as CSSProperties}
+      onCancel={(e) => { e.preventDefault(); back() }}
+      onClose={() => { setPage(''); setClosing(false) }}
+    >
+      <button className="leave" type="button" onClick={back}>{page ? 'back to the gamepad' : 'back to the site'}</button>
       {page ? (
-        <iframe id="frame" title="game" src={page} onLoad={(e) => e.currentTarget.contentWindow?.focus()} />
+        <iframe
+          id="frame" title="game" src={page}
+          onLoad={(e) => {
+            const game = e.currentTarget.contentWindow
+            game?.focus()
+            game?.addEventListener('keydown', (key) => { if (key.key === 'Escape') back() })
+          }}
+        />
       ) : (
         <div className="console">
           <Handheld />

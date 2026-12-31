@@ -1,6 +1,7 @@
 import { HeadContent, Link, Outlet, Scripts, createRootRoute, useRouterState } from '@tanstack/react-router'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Footer } from '../components/Footer'
+import { Lost } from '../components/Lost'
 import { Picture } from '../components/Picture'
 import { SoundButton } from '../components/SoundButton'
 import { ThemeButton } from '../components/ThemeButton'
@@ -38,7 +39,7 @@ export const Route = createRootRoute({
   }),
   shellComponent: Shell,
   component: Site,
-  notFoundComponent: () => <p>there's nothing at this address.</p>,
+  notFoundComponent: Lost,
 })
 
 function Shell({ children }: { children: ReactNode }) {

@@ -117,8 +117,10 @@ footer { margin-top: 72px; text-align: center; color: var(--muted); font-size: 1
 dialog { border: 0; padding: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: #0b1030; color: #f0efe0; }
 dialog[open] { display: grid; place-items: center; text-align: center; animation: dive .7s cubic-bezier(.4, 0, .2, 1); }
 @keyframes dive { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(150% at var(--x) var(--y)); } }
-dialog form { position: absolute; z-index: 1; top: 16px; right: 20px; }
-dialog form button { padding: 10px; }
+dialog.closing { animation: surface .7s cubic-bezier(.4, 0, .2, 1) forwards; }
+@keyframes surface { from { clip-path: circle(150% at var(--x) var(--y)); } to { clip-path: circle(0 at var(--x) var(--y)); } }
+dialog::backdrop { background: none; }
+.leave { position: absolute; z-index: 1; top: 16px; right: 20px; padding: 10px; }
 #play { margin: 4px 0 12px; padding: 6px; }
 #play svg { display: block; width: 28px; height: 42px; transition: transform .2s steps(3); }
 #play:hover svg { transform: rotate(-9deg) translateY(-3px); }
@@ -143,6 +145,11 @@ dialog form button { padding: 10px; }
 @media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
 
 .waiting { height: 66px; }
+
+/* The 404 page shows its own picture in place of the skyline */
+.page:has(.lost) :is(#city, .under, .cards) { display: none; }
+.lost canvas { display: block; width: 100%; height: auto; color: var(--accent); cursor: crosshair; touch-action: pan-y; margin-bottom: 20px; }
+.lost button { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .post-row { text-decoration: none; }
 .feed { margin-top: 28px; }
 .post-title { font-size: 26px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; margin-top: 0; }
