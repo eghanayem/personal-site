@@ -15,16 +15,51 @@ function spell() {
   return cells
 }
 
-type Flight = { from: number; to: number }[]
+type Move = { x: number; y: number; dx: number; dy: number; steps: number }
 
-/** Pairs every live square with a square of the 404, so each one has somewhere to fly. */
-function pair(now: Uint8Array): Flight {
-  const list = (cells: Uint8Array) => [...cells.keys()].filter((i) => cells[i]).sort((a, b) => (a % W) - (b % W) || a - b)
-  const to = list(spell())
-  let from = list(now)
-  if (!from.length) from = [Math.floor(H / 2) * W + W / 2]
-  const n = Math.max(from.length, to.length)
-  return Array.from({ length: n }, (_, i) => ({ from: from[Math.floor((i * from.length) / n)], to: to[Math.floor((i * to.length) / n)] }))
+const apart = (a: number, b: number) => ((a % W) - (b % W)) ** 2 + (Math.floor(a / W) - Math.floor(b / W)) ** 2
+
+/** Gives each of `few` its own place among `many`, keeping the total travel as short as it can be (the Hungarian algorithm). */
+function match(few: number[], many: number[]) {
+  const n = few.length, m = many.length
+  const u = new Float64Array(n + 1), v = new Float64Array(m + 1), owner = new Int32Array(m + 1), way = new Int32Array(m + 1)
+  for (let i = 1; i <= n; i++) {
+    const least = new Float64Array(m + 1).fill(Infinity), used = new Uint8Array(m + 1)
+    let j = 0
+    owner[0] = i
+    do {
+      used[j] = 1
+      const row = owner[j]
+      let delta = Infinity, to = 0
+      for (let k = 1; k <= m; k++) {
+        if (used[k]) continue
+        const cost = apart(few[row - 1], many[k - 1]) - u[row] - v[k]
+        if (cost < least[k]) { least[k] = cost; way[k] = j }
+        if (least[k] < delta) { delta = least[k]; to = k }
+      }
+      for (let k = 0; k <= m; k++) if (used[k]) { u[owner[k]] += delta; v[k] -= delta } else least[k] -= delta
+      j = to
+    } while (owner[j])
+    do { const back = way[j]; owner[j] = owner[back]; j = back } while (j)
+  }
+  return owner // owner[k + 1] is which of `few` (from 1) got many[k], or 0
+}
+
+/** The shortest way for the squares alive now to spell 404. When there are too few, the nearest ones split. */
+function plan(now: Uint8Array): Move[] {
+  const alive = (cells: Uint8Array) => [...cells.keys()].filter((i) => cells[i])
+  const goals = alive(spell()), here = alive(now)
+  if (!here.length) here.push(Math.floor(H / 2) * W + W / 2)
+  const nearest = (to: number, from: number[]) => from.reduce((best, i) => (apart(i, to) < apart(best, to) ? i : best))
+  const short = here.length <= goals.length
+  const [few, many] = short ? [here, goals] : [goals, here]
+  const owner = match(few, many)
+  return many.map((cell, k) => {
+    const partner = owner[k + 1] ? few[owner[k + 1] - 1] : nearest(cell, few)
+    const [from, to] = short ? [partner, cell] : [cell, partner]
+    const x = from % W, y = Math.floor(from / W), dx = (to % W) - x, dy = Math.floor(to / W) - y
+    return { x, y, dx, dy, steps: Math.max(Math.abs(dx), Math.abs(dy)) }
+  })
 }
 
 /** One turn of Conway's Game of Life. The edges wrap around. */
@@ -54,27 +89,30 @@ export function Lost() {
   }
   const land = () => { flying.current = 0; cells.current = spell(); startAt.current = Date.now() + HOLD; draw() }
 
-  /** The squares fly back into place and spell 404 again */
+  /** The squares walk back into place, one square of the grid at a time, and spell 404 again */
   const gather = () => {
     if (flying.current) return
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return land()
-    const flight = pair(cells.current), began = performance.now()
-    const fly = (time: number) => {
-      const c = canvas.current
-      if (!c) return
-      const t = Math.min(1, Math.max(0, (time - began) / MORPH))
-      if (t === 1) return land()
-      const ease = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2
-      const g = c.getContext('2d')!, k = c.width / W
-      g.clearRect(0, 0, c.width, c.height)
-      g.fillStyle = getComputedStyle(c).color
-      for (const { from, to } of flight) {
-        const x = from % W, y = Math.floor(from / W)
-        g.fillRect((x + ((to % W) - x) * ease) * k, (y + (Math.floor(to / W) - y) * ease) * k, k - 1, k - 1)
+    const moves = plan(cells.current)
+    const far = Math.max(...moves.map((m) => m.steps)), tick = Math.min(70, Math.max(28, MORPH / Math.max(1, far)))
+    let began = 0, shown = -1
+    const walk = (time: number) => {
+      began ||= time
+      const step = Math.floor((time - began) / tick)
+      if (step > far) return land()
+      if (step !== shown) {
+        shown = step
+        const grid = new Uint8Array(W * H)
+        for (const { x, y, dx, dy, steps } of moves) {
+          const t = steps ? Math.min(1, step / steps) : 1
+          grid[Math.round(y + dy * t) * W + Math.round(x + dx * t)] = 1
+        }
+        cells.current = grid
+        draw()
       }
-      flying.current = requestAnimationFrame(fly)
+      flying.current = requestAnimationFrame(walk)
     }
-    flying.current = requestAnimationFrame(fly)
+    flying.current = requestAnimationFrame(walk)
   }
 
   useEffect(() => {

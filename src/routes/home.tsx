@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { about, currently, links, previously, projects } from '../content'
-import { Email } from '../components/Footer'
+import type { MouseEvent } from 'react'
+import { Place } from '../components/Place'
 
 export const Route = createFileRoute('/home')({ component: Home })
 
@@ -23,7 +24,7 @@ function Home() {
         <div>
           <dt>freelance</dt>
           <dd>
-            websites for people and small businesses, like <a href={projects.at(-1)!.code}>scarlett rivera hair</a>. want one? <Email label="email me" />
+            websites for people and small businesses, like <a href={projects.at(-1)!.code}>scarlett rivera hair</a>. want one? <a href="#contact" onClick={toFooter}>get in touch</a>
           </dd>
         </div>
         {about.into && (
@@ -42,9 +43,15 @@ function Home() {
   )
 }
 
-const Place = ({ place, icon, link }: { place: string; icon: string; link?: string }) => {
-  const inside = <><img src={icon} alt="" width={18} height={18} />{place}</>
-  return link ? <a href={link}>{inside}</a> : <span className="place">{inside}</span>
+/** Glides down to the footer, then lifts its links so they're easy to spot */
+function toFooter(e: MouseEvent) {
+  const icons = document.querySelector('#contact')
+  if (!icons) return
+  e.preventDefault()
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  icons.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' })
+  icons.classList.remove('hello')
+  setTimeout(() => icons.classList.add('hello'), still ? 0 : 450)
 }
 
 const Roles = ({ list }: { list: typeof currently }) => (

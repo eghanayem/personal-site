@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
+import { Place } from '../components/Place'
 import { about, links, otherJobs, places } from '../content'
 import type { Typing, Wii } from '../lib/types'
 
@@ -24,33 +25,46 @@ function Outside() {
     <>
       {about.outside && <p>{about.outside}</p>}
       <dl>
-        <div><dt>music</dt><dd><a href={links.spotify}>my spotify</a></dd></div>
-        <div><dt>films</dt><dd><a href={links.letterboxd}>eejaythegoat</a> on letterboxd</dd></div>
-        <div><dt>food</dt><dd><a href={links.beli}>eliasghanayem</a> on beli{places.length > 0 && <ul className="places">{places.map((p) => <li key={p.name}>{p.name} <small>{p.score}</small></li>)}</ul>}</dd></div>
-        <div><dt>typing</dt><dd><a href={links.monkeytype}>{typing ? `${typing.wpm} wpm` : 'eghan'}</a> on monkeytype{typing && `, ${typing.acc}% accurate over 15 seconds`}</dd></div>
+        <div><dt>music</dt><dd><Place place="my spotify" icon="/places/spotify.png" link={links.spotify} /></dd></div>
+        <div><dt>films</dt><dd><Place place="eejaythegoat" icon="/places/letterboxd.svg" link={links.letterboxd} /> on letterboxd</dd></div>
         <div>
-          <dt>mario kart wii</dt>
-          <dd className="wii">
-            {wii?.mii && <img src={`data:image/png;base64,${wii.mii}`} alt="my mii" width={72} height={72} />}
-            {wii && (
-              <span>
-                {wii.vr.toLocaleString('en-US')} vr{wii.week > 0 && `, up ${wii.week.toLocaleString('en-US')} this week`}
-                <small>last online {new Date(wii.seen).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }).toLowerCase()}</small>
-              </span>
-            )}
+          <dt>food</dt>
+          <dd>
+            <Place place="eliasghanayem" icon="/places/beli.png" link={links.beli} /> on beli
+            {places.length > 0 && <ul className="places">{places.map((p) => <li key={p.name}>{p.name} <small>{p.score}</small></li>)}</ul>}
           </dd>
         </div>
         <div>
-          <dt>friend code</dt>
+          <dt>typing</dt>
           <dd>
-            <a href={links.wii}>{CODE}</a>
-            <button className="copy plain" type="button" onClick={copy}>{note}</button>
+            <Place place={typing ? `${typing.wpm} wpm` : 'eghan'} icon="/places/monkeytype.png" link={links.monkeytype} /> on monkeytype
+            {typing && <small>best 15 seconds, {typing.acc}% accurate</small>}
+          </dd>
+        </div>
+        <div>
+          <dt>
+            racing
+            {wii?.mii && <img className="mii" src={`data:image/png;base64,${wii.mii}`} alt="my mii" width={72} height={72} />}
+          </dt>
+          <dd>
+            <Place place="mario kart wii" icon="/places/wii.png" /> online, with the <a href={links.retro}>retro rewind</a> mod
+            {wii && (
+              <small>
+                {wii.vr.toLocaleString('en-US')} rating{wii.week > 0 && `, up ${wii.week.toLocaleString('en-US')} this week`}<br />
+                last online {new Date(wii.seen).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }).toLowerCase()}
+              </small>
+            )}
+            <small>race me:</small>
+            <span className="code">
+              <a href={links.wii}>{CODE}</a>
+              <button className="copy plain" type="button" onClick={copy}>{note}</button>
+            </span>
           </dd>
         </div>
       </dl>
       <h2>other jobs</h2>
       <ul className="roles">
-        {otherJobs.map((job) => <li key={job.place}>{job.what} @ {job.link ? <a href={job.link}><img src={job.icon} alt="" width={18} height={18} />{job.place}</a> : job.place}{job.note && <span>{job.note}</span>}</li>)}
+        {otherJobs.map((job) => <li key={job.place}>{job.what} @ <Place {...job} />{job.note && <span>{job.note}</span>}</li>)}
       </ul>
     </>
   )

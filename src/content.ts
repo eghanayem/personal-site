@@ -5,14 +5,14 @@ export const about = {
   intro: "hey, i'm elias. i'm a first-gen computer science student at {uiuc}, class of 2029, from plainfield, illinois.",
   more: "i build software and the systems behind it. i care most about work that helps people, including the infrastructure nobody sees but everybody relies on. i also like to fail. i get back up, learn from the mistake and try again, even when i'm the underdog.",
   into: 'agentic ai, backend and infrastructure, health tech, robotics and embedded systems', // whatever has your attention this month
-  looking: 'software engineering internships for summer 2027', // leave empty once you have one
+  looking: 'software engineering internships for summer 2027, in any industry', // leave empty once you have one
   story: [
-    "i played saxophone all through middle school and even won a jazz award. then i moved to a new high school that couldn't keep me on the band roster. programming met at the same time as band, so i took that instead and loved it. i joined byte club, the school's programming club, and ended up running it for two years.",
+    "i played saxophone all through middle school and even won a jazz award. then i moved to a new high school that couldn't keep me on the band roster. programming met at the same time as band, so i took that instead and loved it. i joined byte club, the school's programming club, and went straight from member to president my junior year.",
     "i already spent my time on discord, youtube and minecraft, and all of that is software. i knew then that software would change the world, and it's even clearer now.",
     "my path to uiuc wasn't clear cut. i had accepted a spot in engineering undeclared, my second choice, before i got into computer science off the waitlist. that's an honor i don't want to waste.",
     "software can seem scary in the age of ai. i think we have a responsibility to make it carefully and with good intentions.",
   ], // folded under "how i got here"
-  outside: "i go to the gym, i'm always listening to music, and i like trying new foods. lately i've been into mario kart wii, playing online through retro rewind.", // a sentence or two about you when you're not at a computer
+  outside: "i go to the gym, love shopping for vintage clothes and trying new foods, and i'm always listening to music. lately i've been racing people online in mario kart wii.", // a sentence or two about you when you're not at a computer
 }
 
 // Where you work and have worked. `is` explains the place, `points` say what you did there.
@@ -32,8 +32,9 @@ export const currently: Role[] = [
     what: 'undergraduate researcher', place: 'saint lab', icon: '/places/illinois.png', link: 'https://mashfiqui-rabbi.github.io/',
     is: 'a mobile health lab at uiuc. it uses smartphones and watches to understand health behaviors and provide "the right intervention at the right time for the right person."',
     points: [
-      'training a neural network to recognize how someone is moving',
-      'working toward running it live on an apple watch',
+      'training a neural network to recognize how someone is moving from motion sensor data',
+      "the goal is a watch app that can estimate someone's general risk of falling",
+      "a first step toward the lab's project on predicting recovery after spine surgery",
       'advised by mashfiqui rabbi',
     ],
   },
@@ -47,7 +48,7 @@ export const currently: Role[] = [
     ],
   },
   {
-    what: 'tech and infrastructure committee', place: 'b[u]ilt', icon: '/places/built.png', link: 'https://built-illinois.org/',
+    what: 'tech and infrastructure committee member', place: 'b[u]ilt', icon: '/places/built.png', link: 'https://built-illinois.org/',
     is: "black, indigenous and latinx in tech, uiuc's chapter of colorstack, a national community for black and latinx computer science students. i'm a member of both.",
     points: [
       'helped map mexico city sinking from nasa radar data in one weekend, on a team of five at nasa space apps',
@@ -60,11 +61,12 @@ export const previously: Role[] = [
     what: 'president', place: 'byte club', icon: '/places/byte-club.png', at: { place: 'plainfield north', icon: '/places/plainfield-north.png' },
     is: "my high school's programming club.",
     points: [
-      'president for two years, leading 12 officers',
+      'went straight from member to president my junior year, without being an officer first',
+      'led the club for two years with a team of 12 officers',
       'doubled the club to 70+ members',
       'ran its first ever fundraiser, a bake sale that raised more than $1,000',
       'that money helped pay for student-built arduino rovers, and later an arcade machine that plays games members made',
-      'taught 10+ workshops in c++ and python, and got seven rovers built and running',
+      'taught 10+ workshops in c++, java and python, and got seven rovers built and running',
       'started its instagram and got the club on the school news, seen by 2,400+ students',
       'still advise the club today',
     ],
@@ -74,7 +76,7 @@ export const previously: Role[] = [
 // Jobs outside of tech, shown under "outside cs"
 export const otherJobs = [
   { what: 'summer camp counselor', place: 'plainfield park district', icon: '/places/plainfield-parks.png', link: 'https://www.plfdparks.org/', note: 'summers of 2025 and 2026. reworked sign-out for 150+ parents a day and cut the wait in half.' },
-  { what: 'private event server', place: "hu's assisting", icon: '', link: '', note: '' },
+  { what: 'private event server', place: "hu's assisting", icon: '/places/hus-assisting.png', link: 'http://husassisting.com/', note: '' },
   { what: 'crew member', place: 'little caesars', icon: '/places/little-caesars.png', link: 'https://littlecaesars.com/en-us/', note: '' },
 ]
 
@@ -197,5 +199,6 @@ export const links = {
   beli: 'https://beliapp.co/app/eliasghanayem',
   monkeytype: 'https://monkeytype.com/profile/eghan',
   uiuc: 'https://illinois.edu/',
+  retro: 'https://rwfc.net/',
   wii: 'https://rwfc.net/player/3526-5399-9859',
 }
