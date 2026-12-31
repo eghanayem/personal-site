@@ -14,19 +14,52 @@ I also wanted it to feel like mine, so it opens on a Wii-style menu, has two gam
 | --- | --- | --- |
 | [![A Wii-style menu with two channels](docs/images/menu.png)](https://me.eghan.workers.dev/menu/) | [![The title screen of tengen](docs/images/tengen.png)](https://me.eghan.workers.dev/games/tengen/index.html) | [![The number 404 falling apart in the Game of Life](docs/images/404.png)](https://me.eghan.workers.dev/nope) |
 
-## What was hard
+## What it does, and the proof
 
-- **Fake scores.** Games run in the visitor's browser, so the server keeps its own record and refuses scores that couldn't have happened.
-- **Impossible levels.** tengen's levels are random, so each one starts from a secret path that always stays open.
-- **Services going down.** Songs, films and races come from other sites. The last good answer is saved and shown until they're back.
+| It says | The code | The proof |
+| --- | --- | --- |
+| Takes its colors from the last song I played | [hue.ts](src/lib/hue.ts) | [Test](tests/skyline.test.ts): a new color changes the city's lights |
+| Refuses fake scores | [scores.ts](src/server/scores.ts) | [Test](tests/scores.test.ts): 500 points in 10 seconds is turned away |
+| Only makes levels you can finish | [level.js](public/games/tengen/level.js) | [Test](tests/tengen.test.ts): 160 random levels, all finished |
+| Keeps showing films, races and typing scores when a service is down | [server](src/server) | [Tests](tests/services.test.ts): each service is switched off |
+| Can always put the 404 back together | [life.ts](src/lib/life.ts) | [Test](tests/life.test.ts): even after every square has died |
 
-There are more, with results, in the [design notes](docs/design.md#the-hard-parts).
+Why these were hard is in the [design notes](docs/design.md#the-hard-parts).
+
+## Results
+
+A few of the 36 tests, from `npm test -- --reporter=verbose`:
+
+```
+✓ a dodger! score higher than the seconds played is refused
+✓ one game can only be scored once
+✓ letterboxd is asked once, then remembered, then kept when the service is down
+✓ nobody else's account can be connected
+✓ every tengen level can be finished on a phone
+  Tests  36 passed (36)
+```
+
+What the live site answers:
+
+```
+$ curl https://me.eghan.workers.dev/api/typing
+{"wpm":146,"acc":100,"when":1772077291702,"last":null}
+```
+
+How fast it is, from `npm run speed` and `npm run bench`:
+
+| | |
+| --- | --- |
+| The home page answers in | 30 ms |
+| 50 requests at a time | 546 a second, none failed |
+| One frame of the skyline | 0.6 ms |
+| Levels that can be finished, with the secret path and without | 200 of 200, and 182 of 200 |
+
+The tests reach [91% of the server code](docs/testing.md). How this was measured is in [performance](docs/performance.md) and [benchmarks](docs/benchmarks.md).
 
 ## Built with
 
 TypeScript, React and TanStack Start, on Cloudflare Workers with a D1 (SQLite) database.
-
-All 36 tests pass and reach [91% of the server code](docs/testing.md). The home page [answers in about 30 ms](docs/performance.md).
 
 ## Learn more
 
