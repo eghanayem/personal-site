@@ -1,7 +1,10 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { posts } from '../lib/posts'
+import { Link, createFileRoute } from '@tanstack/react-router'
 import { about, currently, links, previously, projects } from '../content'
 import type { MouseEvent } from 'react'
 import { Place } from '../components/Place'
+
+const STORY = 'how-i-got-here' // the link shows up once posts/how-i-got-here.md is published
 
 export const Route = createFileRoute('/home')({ component: Home })
 
@@ -38,6 +41,7 @@ function Home() {
       <details className="story">
         <summary>how i got here</summary>
         {about.story.map((part) => <p key={part}>{part}</p>)}
+        {posts.some((p) => p.slug === STORY) && <p><Link to="/writing/$slug" params={{ slug: STORY }}>read the whole story</Link></p>}
       </details>
     </>
   )

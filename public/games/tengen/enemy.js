@@ -43,7 +43,8 @@ class Enemy {
     }
   }
 
-  // Turn around at the edges, so no enemy spends the level off screen
+  // Turn around at the edges, so no enemy spends the level off screen,
+  // and at the starting strip, so no one gets hit before they move
   bounce() {
     let r = this.size / 2;
     if(this.movePattern == 1) {
@@ -52,14 +53,14 @@ class Enemy {
         this.counter = 0;
       }
     }
-    else if(this.x < r || this.x > WORLD_W - r || (this.movePattern == 3 && this.y > WORLD_H - r)) {
+    else if(this.x < SAFE + r || this.x > WORLD_W - r || (this.movePattern == 3 && this.y > WORLD_H - r)) {
       this.speed *= -1;
       this.counter = 0;
       if(this.movePattern == 3) {
         this.x = min(this.x, 60 * Math.log2((WORLD_H - r) / 2));
       }
     }
-    this.x = constrain(this.x, r, WORLD_W - r);
+    this.x = constrain(this.x, SAFE + r, WORLD_W - r);
     this.y = constrain(this.y, r, WORLD_H - r);
   }
 

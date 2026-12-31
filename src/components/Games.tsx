@@ -5,6 +5,7 @@ const GAMES = [
   { name: 'dodger!', page: '/games/dodger/index.html' },
   { name: 'tengen', page: '/games/tengen/index.html' },
 ]
+const ZOOMING = 550 // matches the .console transition in styles.css
 const CLOSING = 700 // matches the "surface" animation in styles.css
 
 /** Opens the console from a point on the screen */
@@ -15,12 +16,23 @@ export function Games() {
   const [from, setFrom] = useState({ x: 0, y: 0 })
   const [page, setPage] = useState('')
   const [closing, setClosing] = useState(false)
+  const [zoom, setZoom] = useState('')
 
   useEffect(() => {
     const open = (e: Event) => { setFrom((e as CustomEvent).detail); setPage(''); if (!dialog.current!.open) dialog.current!.showModal() }
     addEventListener('opengames', open)
     return () => removeEventListener('opengames', open)
   }, [])
+
+  // The gamepad's screen grows until it fills the window, then the game starts
+  const play = (next: string) => {
+    if (zoom) return
+    const s = dialog.current!.querySelector('.screen')!.getBoundingClientRect()
+    const scale = Math.max(innerWidth / s.width, innerHeight / s.height) * 1.05
+    setZoom(`translate(${innerWidth / 2 - s.left - s.width / 2}px, ${innerHeight / 2 - s.top - s.height / 2}px) scale(${scale})`)
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    setTimeout(() => { if (dialog.current?.open) setPage(next); setZoom('') }, still ? 0 : ZOOMING)
+  }
 
   // The way in, backwards: the page comes back around the point it opened from
   useEffect(() => {
@@ -55,11 +67,11 @@ export function Games() {
           }}
         />
       ) : (
-        <div className="shelf"><div className="console">
+        <div className={zoom ? 'shelf zoomed' : 'shelf'}><div className="console" style={zoom ? { transform: zoom } : undefined}>
           <Handheld />
           <div className="screen">
             <p>pick a game</p>
-            {GAMES.map((g) => <button key={g.name} type="button" onClick={() => setPage(g.page)}>{g.name}</button>)}
+            {GAMES.map((g) => <button key={g.name} type="button" onClick={() => play(g.page)}>{g.name}</button>)}
           </div>
         </div>
         <p className="history">

@@ -19,11 +19,11 @@ function fitName() {
 }
 document.fonts.ready.then(fitName); addEventListener('resize', fitName);
 
-let busy = false, opened = $('channel'), game = '';
+let busy = false, opened = $('channel'), kind = '';
 async function openChannel(icon) {
   if (busy) return; busy = true;
-  opened = icon; game = icon.dataset.game || '';
-  splash.className = `splash-screen art ${game}`; $('bigname').textContent = icon.querySelector('.name').textContent; fitName();
+  opened = icon; kind = icon.dataset.kind || '';
+  splash.className = `splash-screen art ${kind}`; $('bigname').textContent = icon.querySelector('.name').textContent; fitName();
   const r = icon.getBoundingClientRect(), origin = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`;
   menu.style.transformOrigin = origin; splash.style.transformOrigin = origin;
   sounds.zip(); body.classList.add('channel-splash');
@@ -38,24 +38,49 @@ async function start() {
   if (busy) return; busy = true;
   sounds.start(); music(false); body.classList.add('starting');
   await wait(500);
-  if (!game) return void (location.href = HOME + '#arrive');
-  const frame = document.createElement('iframe');
-  frame.title = game; frame.src = `/games/${game}/index.html`;
-  frame.onload = () => { frame.contentWindow.focus(); frame.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape') quit(); }); };
-  $('play').append(frame); $('play').hidden = false; busy = false;
+  if (!kind) return void (location.href = HOME + '#arrive');
+  $('play').hidden = false; busy = false; pick().focus();
 }
-// Leaving a game goes back to its channel's splash screen, then out to the menu
+
+// The gamepad: its screen grows until it fills the window, then the game starts
+let picked = '';
+const pick = () => $('console').querySelector(`[data-game="${picked || 'dodger'}"]`);
+async function playGame(name) {
+  if (busy) return; busy = true; picked = name;
+  const con = $('console'), s = con.querySelector('.screen').getBoundingClientRect();
+  const zoom = Math.max(innerWidth / s.width, innerHeight / s.height) * 1.05;
+  con.style.transform = `translate(${innerWidth / 2 - s.left - s.width / 2}px, ${innerHeight / 2 - s.top - s.height / 2}px) scale(${zoom})`;
+  $('shelf').classList.add('zoomed'); sounds.zip();
+  await wait(550);
+  const frame = document.createElement('iframe');
+  frame.title = name; frame.src = `/games/${name}/index.html`;
+  frame.onload = () => { frame.contentWindow.focus(); frame.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape') quit(); }); };
+  $('play').append(frame); $('quit').textContent = 'back to the gamepad'; busy = false;
+}
+// One step at a time: a game goes back to the gamepad, and the gamepad goes back to the menu
 async function quit() {
   if ($('play').hidden || busy) return;
-  $('play').hidden = true; $('play').querySelector('iframe').remove();
+  const frame = $('play').querySelector('iframe');
+  if (frame) {
+    busy = true; putBack(); sounds.back();
+    await wait(550); busy = false; pick().focus();
+    return;
+  }
+  $('play').hidden = true;
   body.classList.remove('starting'); music(true);
   await closeChannel();
 }
+function putBack() {
+  $('play').querySelector('iframe')?.remove();
+  $('console').style.transform = ''; $('shelf').classList.remove('zoomed'); $('quit').textContent = 'back to the menu';
+}
+$('console').querySelectorAll('[data-game]').forEach(b => b.addEventListener('click', () => playGame(b.dataset.game)));
+splash.addEventListener('click', () => { if (kind) start(); });
 $('quit').addEventListener('click', quit);
 document.querySelectorAll('.occupied').forEach(icon => icon.addEventListener('click', () => openChannel(icon))); $('back').addEventListener('click', closeChannel); $('start').addEventListener('click', start);
 addEventListener('keydown', e => { if (e.key === 'Escape') $('play').hidden ? closeChannel() : quit(); });
 // Coming here with the browser's back button can restore the page mid-transition
-addEventListener('pageshow', e => { if (e.persisted) { body.className = ''; busy = false; $('play').hidden = true; $('play').querySelector('iframe')?.remove(); } });
+addEventListener('pageshow', e => { if (e.persisted) { body.className = ''; busy = false; $('play').hidden = true; putBack(); } });
 
 // The visitor's own time and date
 function tick() {

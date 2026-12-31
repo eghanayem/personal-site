@@ -74,13 +74,25 @@ html, button, a { cursor: url(cursor.svg) 12 4, pointer; }
 }
 .starting .splash-screen::after { opacity: 0; }
 
-/* The two games */
-.art.dodger { background-image: url(dodger.svg); image-rendering: auto; }
-.art.dodger .name { color: #111; text-shadow: 0 0 10px #fff, 0 0 4px #fff; }
-.art.tengen { background-image: url(tengen.svg); image-rendering: auto; }
-.play { position: absolute; inset: 0; z-index: 2; background: #0b1030; animation: appear 400ms ease; }
+/* The gamepad channel */
+.art.gamepad { background: #0b1030 url(gamepad.svg) 50% 24% / auto 62% no-repeat; }
+.art.gamepad .name { align-self: end; padding-bottom: .3em; }
+.splash-screen.gamepad .name { font-size: min(13vh, 15vw) !important; }
+.shelf { height: 100%; display: grid; align-content: center; justify-items: center; gap: 20px; padding: 56px 20px 20px; }
+.console { position: relative; width: min(340px, 80vw, 40vh); aspect-ratio: 20 / 30; transform-origin: 50% 28.33%; transition: transform 550ms cubic-bezier(.6, 0, .3, 1); }
+.console img { display: block; width: 100%; height: 100%; }
+.screen { position: absolute; left: 20%; top: 13.33%; width: 60%; height: 30%; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 6px; text-align: center; color: #1c3a20; font-size: 16px; line-height: 1.35; transition: color 200ms; }
+.screen p { margin: 0; }
+.play .screen button { position: static; padding: 3px 6px; color: inherit; font-size: inherit; }
+.play .screen button:hover, .play .screen button:focus-visible { background: #1c3a20; color: #b9d07a; text-decoration: none; }
+.history { max-width: 460px; margin: 0; text-align: center; font-size: 15px; line-height: 1.5; color: #c9cbd8; text-wrap: balance; transition: opacity 200ms; }
+.zoomed .screen { color: transparent; pointer-events: none; }
+.zoomed .screen button { visibility: hidden; }
+.zoomed .history { opacity: 0; }
+.play:has(.zoomed) #quit { color: #1c3a20; }
+.play { position: absolute; inset: 0; overflow: hidden; z-index: 2; background: #0b1030; animation: appear 400ms ease; }
 .play[hidden] { display: none; }
 .play iframe { position: absolute; inset: 56px 0 0; width: 100%; height: calc(100% - 56px); border: 0; }
-.play button { position: absolute; top: 8px; right: 14px; padding: 9px 12px; color: #f0efe0; background: none; font-size: 17px; }
+.play button { position: absolute; z-index: 1; top: 8px; right: 14px; padding: 9px 12px; color: #f0efe0; background: none; font-size: 17px; }
 .play button:hover, .play button:focus-visible { text-decoration: underline; outline: 0; }
 @keyframes appear { from { opacity: 0; } }

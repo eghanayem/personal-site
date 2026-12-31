@@ -77,7 +77,7 @@ class Level {
     if(keyIsDown(83) || keyIsDown(DOWN_ARROW)) dy += 1;
     // On a phone, hold a finger down and the player heads toward it
     if(touches.length > 0) {
-      let toX = touches[0].x / worldScale() - this.player.x;
+      let toX = (touches[0].x - worldLeft()) / worldScale() - this.player.x;
       let toY = (touches[0].y - worldTop()) / worldScale() - this.player.y;
       if(abs(toX) > this.player.speed) dx = Math.sign(toX);
       if(abs(toY) > this.player.speed) dy = Math.sign(toY);

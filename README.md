@@ -8,7 +8,7 @@ the last song I played, film I watched or place I ate at.
 ## Changing things
 
 - **Words, projects and links:** `src/content.ts`
-- **Blog posts:** one Markdown file each in `posts/` (see `posts/_example.md`)
+- **Blog posts:** one Markdown file each in `posts/`. Unfinished ones go in `posts/drafts/`, which never reaches the site
 - **Pixel art:** `src/lib/scenes.ts`
 - **Games:** `public/games/`
 

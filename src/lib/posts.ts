@@ -1,6 +1,6 @@
 import { marked } from 'marked'
 
-// Every .md file in /posts is a post. The top of each file looks like this:
+// Every .md file in /posts is a post. Files in /posts/drafts are never sent to visitors. The top of each file looks like this:
 // ---
 // title: my first post
 // date: 2027-01-15

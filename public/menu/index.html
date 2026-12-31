@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Based on Wii.JS by andrewplus (https://github.com/andrewplus/Wii.JS), GPL-3.0.
-     Changed December 30, 2026: three channels, new art and sounds, working Start button, phone layout, no jQuery.
+     Changed December 30, 2026: two channels, new art and sounds, working Start button, phone layout, no jQuery.
      This folder is GPL-3.0. The full text is in the LICENSE file next to this one. -->
 <html lang="en">
   <head>
@@ -23,8 +23,7 @@
     <div class="main-menu">
       <div class="top-section"><div class="channels" id="channels">
         <button type="button" class="channel-icon occupied" id="channel" aria-label="open the elias ghanayem channel"><span class="art"><span class="name">elias ghanayem</span></span></button>
-        <button type="button" class="channel-icon occupied" data-game="dodger" aria-label="open the dodger channel"><span class="art dodger"><span class="name">dodger!</span></span></button>
-        <button type="button" class="channel-icon occupied" data-game="tengen" aria-label="open the tengen channel"><span class="art tengen"><span class="name">tengen</span></span></button>
+        <button type="button" class="channel-icon occupied" data-kind="gamepad" aria-label="open the gamepad channel"><span class="art gamepad"><span class="name">gamepad</span></span></button>
       </div></div>
       <div class="bottom-section">
         <svg class="wave" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14H250C330 14 330 74 420 74H780C870 74 870 14 950 14H1200V220H0Z"/></svg>
@@ -39,7 +38,20 @@
       <button type="button" class="btn" id="back">menu</button>
       <button type="button" class="btn" id="start">start</button>
     </div></div>
-    <div class="play" id="play" hidden><button type="button" id="quit">back to the menu</button></div>
+    <div class="play" id="play" hidden>
+      <button type="button" id="quit">back to the menu</button>
+      <div class="shelf" id="shelf">
+        <div class="console" id="console">
+          <img src="gamepad.svg" alt="">
+          <div class="screen">
+            <p>pick a game</p>
+            <button type="button" data-game="dodger">dodger!</button>
+            <button type="button" data-game="tengen">tengen</button>
+          </div>
+        </div>
+        <p class="history">talk about retro. i made these my sophomore year of high school, 2022 to 2023, while taking ap computer science principles. they were my first personal projects. dodger! got so popular in my apush class that i got in trouble, because everyone was playing it instead of learning history. whoops!</p>
+      </div>
+    </div>
     <script src="menu.js"></script>
   </body>
 </html>

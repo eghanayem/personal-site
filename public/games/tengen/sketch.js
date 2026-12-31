@@ -4,7 +4,7 @@
 // Description: A game with 10 randomly generated levels that the player must move
 //              through as fast as they can.
 // Date Last Modified: 12/30/2026
-// Version: 1.1 - timer and best time, every level can be finished, same size for everyone
+// Version: 1.2 - safe starting strip, readable on phones, centered, new colors
 // ======================================================================================
 
 // YOU ARE THE BLUE CIRCLE, AND YOU MUST DODGE THE RED CIRCLES TO GET TO THE WHITE CIRCLE
@@ -13,7 +13,8 @@
 // Every level is this size and gets scaled to fit the window, so times are fair to compare
 const WORLD_W = 1280;
 const WORLD_H = 680;
-const BAR = 48;
+const BAR = 44; // height of the bar on top, in screen pixels
+const SAFE = 60; // red circles stay out of this strip on the left, where every level starts
 const NUM_LEVELS = 10;
 
 let currentLevel = 0;
@@ -25,11 +26,13 @@ let hits = 0;
 let best = 0;
 let newBest = false;
 
-function worldScale() { return min(width / WORLD_W, height / (WORLD_H + BAR)); }
-function worldTop() { return BAR * worldScale(); }
+function worldScale() { return min(width / WORLD_W, (height - BAR) / WORLD_H); }
+function worldLeft() { return (width - WORLD_W * worldScale()) / 2; }
+function worldTop() { return BAR + (height - BAR - WORLD_H * worldScale()) / 2; }
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
+  textFont("Funnel Sans");
   try { best = Number(localStorage.getItem("tengen-best")) || 0; } catch {}
   player = new Player(30, WORLD_H / 2, 30, "skyblue", 3);
   createLevels();
@@ -61,7 +64,7 @@ function createLevel() {
     let yClamp = max(y, min(goalY, y + h));
     // Leave some room around the goal
     if(dist(xClamp, yClamp, goalX, goalY) >= goalSize) {
-      level.addBarrier(x, y, w, h, color(random(0, 100)));
+      level.addBarrier(x, y, w, h, color(random(18, 62), random(20, 64), random(40, 92)));
     }
   }
   let numEnemies = random(4, 17);
@@ -84,10 +87,15 @@ function startGame() {
 function seconds(f) { return (f / 60).toFixed(1) + "s"; }
 
 function draw() {
-  background("gray");
+  background("#0b1030");
+  push();
+  translate(worldLeft(), worldTop());
   scale(worldScale());
-  drawBar();
-  translate(0, BAR);
+  noStroke();
+  fill("#8b8d9c");
+  rect(0, 0, WORLD_W, WORLD_H);
+  fill("#9d9fad");
+  rect(0, 0, SAFE, WORLD_H);
   if(state == "playing") {
     frames++;
     if(levels[currentLevel].update()) {
@@ -99,6 +107,10 @@ function draw() {
   }
   else {
     levels[currentLevel].show();
+  }
+  pop();
+  drawBar();
+  if(state != "playing") {
     drawMessage();
   }
 }
@@ -117,42 +129,46 @@ function nextLevel() {
   }
 }
 
+// The bar and messages use screen pixels, so they stay readable on phones
 function drawBar() {
   noStroke();
-  fill(40);
-  rect(0, 0, WORLD_W, BAR);
-  fill("white");
+  fill("#0b1030");
+  rect(0, 0, width, BAR);
+  fill("#f0efe0");
   textStyle(BOLD);
-  textSize(24);
+  textSize(constrain(width / 30, 13, 20));
   textAlign(LEFT, CENTER);
-  text("level " + (currentLevel + 1) + " of " + NUM_LEVELS, 20, BAR / 2);
+  text("level " + (currentLevel + 1) + " of " + NUM_LEVELS, 14, BAR / 2);
   textAlign(CENTER, CENTER);
-  text(seconds(frames), WORLD_W / 2, BAR / 2);
+  text(seconds(frames), width / 2, BAR / 2);
   textAlign(RIGHT, CENTER);
-  text("hits " + hits + (best ? "     best " + seconds(best) : ""), WORLD_W - 20, BAR / 2);
+  text("hits " + hits + (best ? "   best " + seconds(best) : ""), width - 14, BAR / 2);
 }
 
 function drawMessage() {
   noStroke();
-  fill(0, 0, 0, 190);
-  rect(0, 0, WORLD_W, WORLD_H);
-  fill("white");
+  fill(11, 16, 48, 215);
+  rect(0, BAR, width, height - BAR);
+  let phone = matchMedia("(pointer: coarse)").matches;
+  let lines = state == "done"
+    ? [newBest ? "new best time!" : "best time: " + seconds(best), "", (phone ? "tap" : "click or press space") + " for 10 new levels."]
+    : ["get the blue circle to the white one.", "dodge the red ones.", "",
+       phone ? "hold a finger down to move." : "move with wasd or the arrow keys.",
+       phone ? "tap to start." : "click or press space to start."];
+  if(phone && height > width) {
+    lines.push("", "turn your phone sideways for a bigger screen.");
+  }
+  let size = constrain(min(width / 24, height / 18), 13, 28);
+  let title = min(width / 5, height / 4.5, 150);
+  let y = (height + BAR) / 2 - (title + size * 1.5 * lines.length) / 2 + title / 2;
+  fill("#f0efe0");
   textAlign(CENTER, CENTER);
   textStyle(BOLD);
-  textSize(150);
-  text(state == "done" ? seconds(frames) : "tengen", WORLD_W / 2, WORLD_H * 0.36);
-  textSize(34);
-  if(state == "done") {
-    text(newBest ? "new best time!" : "best time: " + seconds(best), WORLD_W / 2, WORLD_H * 0.56);
-    text("click or press space for 10 new levels.", WORLD_W / 2, WORLD_H * 0.7);
-  }
-  else {
-    text("get the blue circle to the white one. dodge the red ones.", WORLD_W / 2, WORLD_H * 0.56);
-    text("wasd, arrow keys, or hold a finger down to move.", WORLD_W / 2, WORLD_H * 0.64);
-    text("click or press space to start.", WORLD_W / 2, WORLD_H * 0.76);
-    if(height > width) {
-      text("on a phone, turn it sideways for a bigger screen.", WORLD_W / 2, WORLD_H * 0.86);
-    }
+  textSize(title);
+  text(state == "done" ? seconds(frames) : "tengen", width / 2, y);
+  textSize(size);
+  for(let i = 0; i < lines.length; i++) {
+    text(lines[i], width / 2, y + title * 0.75 + size + i * size * 1.5);
   }
 }
 
