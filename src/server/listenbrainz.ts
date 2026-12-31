@@ -1,8 +1,8 @@
 import type { Song } from '../lib/types'
 
 // The backup for when Spotify stops answering, for example without Premium. ListenBrainz is free and can
-// record songs from many players. To turn it on, make an account at listenbrainz.org and put its name here.
-const USER = ''
+// record songs from many players. This is my name on listenbrainz.org, where anyone can see my listens.
+const USER = 'eghan'
 
 type Listen = {
   track_metadata: {
@@ -30,9 +30,8 @@ async function first(path: string, user: string) {
   return ((await response.json()) as { payload: { listens: Listen[] } }).payload.listens[0]
 }
 
-/** The song playing now, or the last one played. Nothing until there's an account to ask about. */
+/** The song playing now, or the last one played. Nothing if there are no listens yet. */
 export async function lastListen(user = USER): Promise<Song | null> {
-  if (!user) return null
   try {
     const now = await first('playing-now', user)
     if (now) return tidyListen(now, true, user)
