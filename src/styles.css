@@ -132,12 +132,14 @@ dt { color: var(--muted); } dd { margin: 0; }
 .links { display: flex; gap: 20px; margin: 0; font-size: 16px; }
 
 footer { margin-top: 72px; text-align: center; color: var(--muted); font-size: 14px; }
+.contact { max-width: 34em; margin: 0 auto 14px; font-size: 16px; line-height: 1.5; text-wrap: balance; }
 .icons { display: flex; justify-content: center; align-items: center; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
 .icons > a, .icons > button, .icons > span { display: flex; align-items: center; gap: 6px; min-height: 40px; color: var(--muted); text-decoration: none; font-size: 16px; transition: color .15s; }
 .icons > a:hover, .icons > button:hover { color: var(--accent); }
 .hello > * { animation: hello .6s cubic-bezier(.4, 0, .2, 1) both; }
 .hello > :nth-child(3) { animation-delay: .12s; }
 .hello > :nth-child(5) { animation-delay: .24s; }
+.hello > :nth-child(n + 6) { animation: none; }
 @keyframes hello { 45% { transform: translateY(-9px); color: var(--accent); } }
 .icons svg { width: 22px; height: 22px; }
 .icons .icon { width: 17px; height: 17px; }
@@ -150,8 +152,7 @@ dialog.closing { animation: surface .7s cubic-bezier(.4, 0, .2, 1) forwards; }
 @keyframes surface { from { clip-path: circle(150% at var(--x) var(--y)); } to { clip-path: circle(0 at var(--x) var(--y)); } }
 dialog::backdrop { background: none; }
 .leave { position: absolute; z-index: 1; top: 16px; right: 20px; padding: 10px; }
-#play { margin: 4px 0 12px; padding: 6px; }
-#play svg { display: block; width: 28px; height: 42px; transition: transform .2s steps(3); }
+#play svg { display: block; width: 20px; height: 30px; transition: transform .2s steps(3); }
 #play:hover svg { transform: rotate(-9deg) translateY(-3px); }
 [data-handheld] { --shell: hsl(var(--h) var(--s) 56%); shape-rendering: crispEdges; }
 .console[hidden] { display: none; }
@@ -172,8 +173,10 @@ dialog::backdrop { background: none; }
   h1 { font-size: 34px; }
   nav { gap: 11px; } #theme, #sound { flex: none; } nav a { font-size: 16px; }
   .cards { gap: 12px; }
+  .icons { gap: 11px; }
   dl > div { grid-template-columns: 104px 1fr; }
 }
+@media (max-width: 350px) { nav { gap: 8px; } .icons { gap: 5px; } }
 @media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
 
 .waiting { height: 66px; }

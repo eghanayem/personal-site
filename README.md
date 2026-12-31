@@ -29,7 +29,7 @@ Open http://127.0.0.1:3000. To connect Spotify, visit `/connect`. Sign-ins last 
 
 ## Publishing
 
-Every push to `main` is built and published by Cloudflare. New files in `migrations/` also need `npm run db:live`.
+Every push to `main` is built and published by Cloudflare, which also sets the "last updated" date. `npm run live` says whether the live site has the newest commit. New files in `migrations/` also need `npm run db:live`.
 
 ## License
 

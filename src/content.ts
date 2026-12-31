@@ -11,6 +11,8 @@ export const about = {
     "i don't think setbacks define who i am. but i think it's important to acknowledge everything that brought me here, because it empowers me to do meaningful work and care about my future.",
   ], // folded under "how i got here"
   outside: "i go to the gym, love shopping for vintage clothes and trying new foods, and i'm always listening to music. lately i've been racing people online in mario kart wii.", // a sentence or two about you when you're not at a computer
+  // at the bottom of every page, above the email button
+  contact: "i love meeting new people and hearing new ideas. if you want to collaborate, have an opportunity, or just want someone to chat with about software, ai and where technology is going, say hi.",
 }
 
 // Where you work and have worked. `is` explains the place, `points` say what you did there.
@@ -42,6 +44,14 @@ export const currently: Role[] = [
       'teach java and object-oriented programming in office hours every week',
       'mentored 61 students one on one as they designed and built their own software with ai coding agents',
       'promoted after one semester as a course assistant, helping students across 60+ lessons and 14 quizzes',
+    ],
+  },
+  {
+    what: 'peer mentor', place: 'peer mentoring center', icon: '/places/illinois.png', link: 'https://siebelschool.illinois.edu/peermentoringcenter/elias-ghanayem',
+    is: "a place in uiuc's computer science building where students can talk with other students about classes, clubs, internships and finding their way.",
+    points: [
+      'volunteer every week, helping students feel supported in and out of class',
+      'come chat in person: tuesdays from 6 to 8 pm on the first floor of siebel, room 1214, when the center is open',
     ],
   },
   {
@@ -193,7 +203,7 @@ export const projects: Project[] = [
 export const links = {
   github: 'https://github.com/eghanayem',
   linkedin: 'https://www.linkedin.com/in/eliasghanayem',
-  spotify: 'https://open.spotify.com/user/cx66v13x4yy0mfvlbo0ydhjf7',
+  listenbrainz: 'https://listenbrainz.org/user/eghan/',
   letterboxd: 'https://letterboxd.com/eghanayem/',
   beli: 'https://beliapp.co/app/eliasghanayem',
   monkeytype: 'https://monkeytype.com/profile/eghan',

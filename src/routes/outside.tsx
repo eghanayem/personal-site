@@ -25,7 +25,7 @@ function Outside() {
     <>
       {about.outside && <p>{about.outside}</p>}
       <dl>
-        <div><dt>music</dt><dd><Place place="my spotify" icon="/places/spotify.png" link={links.spotify} /></dd></div>
+        <div><dt>music</dt><dd><Place place="eghan" icon="/places/listenbrainz.svg" link={links.listenbrainz} /> on listenbrainz</dd></div>
         <div><dt>films</dt><dd><Place place="eghanayem" icon="/places/letterboxd.svg" link={links.letterboxd} /> on letterboxd</dd></div>
         <div>
           <dt>food</dt>

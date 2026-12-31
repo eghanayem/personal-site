@@ -76,8 +76,8 @@ export function Games() {
         </div>
         <p className="history">
           talk about retro. i made these my sophomore year of high school, 2022 to 2023, while taking ap computer science principles.
-          they were my first personal projects. 'dodger!' got so popular in my apush class that i got in trouble, because
-          everyone was playing it instead of learning history. whoops!
+          they were my first personal projects. 'dodger!' got so popular in my ap us history class that i got in trouble, because
+          everyone was playing it instead of learning. whoops!
         </p>
         </div>
       )}
