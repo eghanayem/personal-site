@@ -1,8 +1,10 @@
-/* Based on assets/css/menu.css from Wii.JS by andrewplus, GPL-3.0. Changed December 30, 2026:
+/* Based on assets/css/menu.css from Wii.JS by andrewplus, GPL-3.0. Changed December 31, 2026:
    its images, except the four border corners, are replaced with CSS and SVG drawings, and the layout fits phones. */
 @view-transition { navigation: auto; }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; overflow: hidden; background: #000; user-select: none; font-family: "Funnel Sans", sans-serif; }
+html, body { margin: 0; height: 100%; height: 100dvh; overflow: hidden; background: #000; user-select: none; font-family: "Funnel Sans", sans-serif; }
+/* Clips what's zoomed past the edges. Without this, phones think the page is wider than the screen. */
+body { position: relative; }
 button, a { font: inherit; color: inherit; border: 0; text-decoration: none; }
 
 .art { background: url(chicago-day.png) 50% 100% / cover; image-rendering: pixelated; }
@@ -44,14 +46,15 @@ button, a { font: inherit; color: inherit; border: 0; text-decoration: none; }
 .corner-button.left { left: 5vw; } .corner-button.right { right: 5vw; }
 .corner-button:hover, .corner-button:focus-visible { transform: scale(1.1); outline: 0; }
 
-/* channel splash screen */
-.splash-screen { position: absolute; inset: 0 0 auto; height: 80vh; display: grid; place-items: center; opacity: 0; visibility: hidden; transform: scale(.3); transition: opacity 500ms ease, transform 500ms ease, visibility 500ms, height 450ms cubic-bezier(.5, 0, .2, 1); }
+/* channel splash screen: the picture gets 80% of the height and the bar gets 20%. These are shares of the page, not vh,
+   which on phones also counts the part behind the browser's own toolbar and would make the two overlap. */
+.splash-screen { position: absolute; inset: 0 0 auto; height: 80%; display: grid; place-items: center; opacity: 0; visibility: hidden; transform: scale(.3); transition: opacity 500ms ease, transform 500ms ease, visibility 500ms, height 450ms cubic-bezier(.5, 0, .2, 1); }
 .channel-splash .splash-screen { opacity: 1; visibility: visible; transform: scale(1); }
-.splash-bar { position: absolute; inset: auto 0 -20vh; height: 20vh; display: grid; place-items: center; opacity: 0; visibility: hidden; background: linear-gradient(#f3f4f6, #cfd4d9); border-top: 2px solid #000; transition: bottom 500ms ease, opacity 500ms ease, visibility 500ms; }
+.splash-bar { position: absolute; inset: auto 0 -20%; height: 20%; display: grid; place-items: center; opacity: 0; visibility: hidden; background: linear-gradient(#f3f4f6, #cfd4d9); border-top: 2px solid #000; transition: bottom 500ms ease, opacity 500ms ease, visibility 500ms; }
 .channel-splash .splash-bar { bottom: 0; opacity: 1; visibility: visible; }
 /* Start: the picture grows to fill the window while the bar slides away, which is where the site's own animation begins */
-.starting .splash-screen { height: 100vh; }
-.starting .splash-bar { bottom: -20vh; }
+.starting .splash-screen { height: 100%; }
+.starting .splash-bar { bottom: -20%; opacity: 0; visibility: hidden; }
 .splash-buttons { display: flex; gap: clamp(16px, 5vw, 90px); }
 .btn { width: clamp(130px, 19vw, 320px); height: clamp(52px, 10vh, 90px); border-radius: 99px; color: #474747; font-size: clamp(20px, 2.2vw, 34px); font-weight: 500; background: linear-gradient(#fff, #e6e9ec); box-shadow: 0 0 0 3px #35b6e6, 0 3px 6px #0002; transition: 150ms ease; }
 .btn:hover, .btn:focus-visible { transform: scale(1.08); outline: 0; box-shadow: 0 0 0 5px #35b6e6; }
@@ -83,7 +86,7 @@ html, button, a { cursor: url(cursor.png) 12 7, pointer; }
 .art.gamepad .name { align-self: end; padding-bottom: .3em; }
 .splash-screen.gamepad .name { font-size: min(13vh, 15vw) !important; }
 .shelf { height: 100%; display: grid; align-content: center; justify-items: center; gap: 20px; padding: 56px 20px 20px; }
-.console { position: relative; width: min(340px, 80vw, 40vh); aspect-ratio: 20 / 30; transform-origin: 50% 28.33%; transition: transform 550ms cubic-bezier(.6, 0, .3, 1); }
+.console { position: relative; width: min(340px, 80vw, 40dvh, (100dvh - 250px) / 1.5); aspect-ratio: 20 / 30; transform-origin: 50% 28.33%; transition: transform 550ms cubic-bezier(.6, 0, .3, 1); }
 .console img { display: block; width: 100%; height: 100%; }
 .screen { position: absolute; left: 20%; top: 13.33%; width: 60%; height: 30%; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 6px; text-align: center; color: #1c3a20; font-size: 16px; line-height: 1.35; transition: color 200ms; }
 .screen p { margin: 0; }
@@ -94,11 +97,21 @@ html, button, a { cursor: url(cursor.png) 12 7, pointer; }
 .zoomed .screen button { visibility: hidden; }
 .zoomed .history { opacity: 0; }
 .play:has(.zoomed) #quit { color: #1c3a20; }
+/* Once the gamepad has faded in, nothing behind it is left to peek out around a phone's toolbar */
+.playing > :is(.main-menu, .splash-screen, .splash-bar, .tv) { visibility: hidden; transition: visibility 0s 400ms; }
+html:has(.playing), .playing { background: #0b1030; }
 .play { position: absolute; inset: 0; overflow: hidden; z-index: 2; background: #0b1030; animation: appear 400ms ease; }
 .play[hidden] { display: none; }
 .play iframe { position: absolute; inset: 56px 0 0; width: 100%; height: calc(100% - 56px); border: 0; }
 .play button { position: absolute; z-index: 1; top: 8px; right: 14px; padding: 9px 12px; color: #f0efe0; background: none; font-size: 17px; }
+.play #hush { right: auto; left: 14px; }
+.play:has(.zoomed) #hush { color: #1c3a20; }
 .play button:hover, .play button:focus-visible { text-decoration: underline; outline: 0; }
+/* A phone held sideways: the words go beside the gamepad, so it can use the whole height */
+@media (max-height: 500px) and (orientation: landscape) {
+  .shelf { grid-template-columns: auto minmax(0, 420px); justify-content: center; align-items: center; gap: 36px; padding: 52px 20px 12px; }
+  .console { width: calc((100dvh - 70px) / 1.5); }
+}
 @keyframes appear { from { opacity: 0; } }
 
 /* The home menu, modeled on the settings page of Wii.JS and redrawn in CSS */

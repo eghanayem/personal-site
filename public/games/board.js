@@ -68,6 +68,7 @@ const Board = {
         return;
       }
       if(result == "ok") {
+        Sound.play("save");
         try { localStorage.setItem("initials", input.value.trim().toLowerCase()); } catch {}
       }
       form.hidden = true;
@@ -87,3 +88,10 @@ document.body.insertAdjacentHTML("beforeend", `
 const form = document.getElementById("entry");
 const label = form.querySelector("label");
 const input = form.querySelector("input");
+
+// M turns the sound off and on, unless it's one of your initials
+addEventListener("keydown", function(event) {
+  if(event.key.toLowerCase() == "m" && !event.repeat && !event.ctrlKey && !event.metaKey && !Board.open) {
+    Sound.set(!Sound.on);
+  }
+});

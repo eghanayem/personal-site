@@ -12,7 +12,7 @@ class Barrier {
     if(kind == "triangle") {
       for(let i = 0; i < 3; i++) {
         let angle = TWO_PI * (i + random(-0.2, 0.2)) / 3;
-        points.push([cos(angle) * max(w, 50) / 2, sin(angle) * max(h, 50) / 2]);
+        points.push([cos(angle) * w / 2, sin(angle) * h / 2]);
       }
     }
     else if(kind == "oval") {

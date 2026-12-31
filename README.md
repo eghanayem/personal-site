@@ -30,7 +30,7 @@ Why these were hard is in the [design notes](docs/design.md#the-hard-parts).
 
 ## Results
 
-GitHub [runs all 36 tests](https://github.com/eghanayem/site/actions/workflows/tests.yml) on every push. A few of them:
+GitHub [runs all 37 tests](https://github.com/eghanayem/site/actions/workflows/tests.yml) on every push. A few of them:
 
 ```
 ✓ a dodger! score higher than the seconds played is refused
@@ -38,7 +38,7 @@ GitHub [runs all 36 tests](https://github.com/eghanayem/site/actions/workflows/t
 ✓ letterboxd is asked once, then remembered, then kept when the service is down
 ✓ nobody else's account can be connected
 ✓ every tengen level can be finished on a phone
-  Tests  36 passed (36)
+  Tests  37 passed (37)
 ```
 
 What the live site answers:
@@ -55,7 +55,7 @@ How fast it is, from `npm run speed` and `npm run bench`:
 | The home page answers in | 30 ms |
 | 50 requests at a time | 546 a second, none failed |
 | One frame of the skyline | 0.6 ms |
-| Levels that can be finished, with the secret path and without | 200 of 200, and 182 of 200 |
+| Levels that can be finished, with the secret path and without | 200 of 200, and 62 of 200 |
 
 The tests reach [91% of the server code](docs/testing.md). How this was measured is in [performance](docs/performance.md) and [benchmarks](docs/benchmarks.md).
 

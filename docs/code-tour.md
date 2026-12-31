@@ -57,7 +57,11 @@ this.path.some(([x, y]) => barrier.distanceTo(x, y) < room)
 
 Walls can be rectangles, tilted rectangles, triangles or ovals. Writing a check for each shape would be a lot of code, so every wall is a list of corners, and `distanceTo()` works for any of them. An oval is a shape with 24 corners.
 
-The [tests](../tests/tengen.test.ts) don't trust the path. They search each level from the start without knowing it exists.
+Enemies can be any size too, and they move, so an open path isn't enough. `wayThrough()` plays the level ahead of time. Turn by turn, it keeps every point on the path where a player could be standing: ahead, back or waiting, minus the ones an enemy touches. If that reaches the goal, the level can be won. If it doesn't, the enemy most in the way gets a new, smaller size, and it tries again.
+
+It works out where each enemy will be only once, and again only for the one that changed. That's what keeps it short enough to do between levels.
+
+The [tests](../tests/tengen.test.ts) check this two ways. One searches each level's walls without knowing the path exists. The other is a robot that presses the same keys a player would and plays to the end.
 
 ## 4. A score gets saved, or doesn't
 

@@ -1,4 +1,4 @@
-// Based on assets/js/main.js from Wii.JS by andrewplus, GPL-3.0. Changed December 30, 2026:
+// Based on assets/js/main.js from Wii.JS by andrewplus, GPL-3.0. Changed December 31, 2026:
 // no jQuery, original sounds, a Start button that opens the site, a live clock.
 const $ = id => document.getElementById(id);
 const body = document.body, menu = document.querySelector('.main-menu'), splash = document.querySelector('.splash-screen');
@@ -41,7 +41,7 @@ async function start() {
   sounds.start(); music(false); body.classList.add('starting');
   await wait(500);
   if (!kind) return void (location.href = HOME + '#arrive');
-  $('play').hidden = false; busy = false; pick().focus();
+  $('play').hidden = false; body.classList.add('playing'); Sound.tune('gamepad'); busy = false; pick().focus();
 }
 
 // The gamepad: its screen grows until it fills the window, then the game starts
@@ -53,7 +53,7 @@ async function playGame(name) {
   // 5% bigger than needed, so the screen's rounded corners end up outside the window
   const zoom = Math.max(innerWidth / s.width, innerHeight / s.height) * 1.05;
   con.style.transform = `translate(${innerWidth / 2 - s.left - s.width / 2}px, ${innerHeight / 2 - s.top - s.height / 2}px) scale(${zoom})`;
-  $('shelf').classList.add('zoomed'); sounds.zip();
+  $('shelf').classList.add('zoomed'); Sound.play('pick'); Sound.tune(null); // the game has its own
   await wait(550);
   const frame = document.createElement('iframe');
   frame.title = name; frame.src = `/games/${name}/index.html`;
@@ -66,11 +66,11 @@ async function quit() {
   if ($('play').hidden || busy) return;
   const frame = $('play').querySelector('iframe');
   if (frame) {
-    busy = true; putBack(); sounds.back();
+    busy = true; putBack(); Sound.play('back'); Sound.tune('gamepad');
     await wait(550); busy = false; pick().focus();
     return;
   }
-  openHome();
+  Sound.tune(null); openHome();
 }
 function putBack() {
   $('play').querySelector('iframe')?.remove();
@@ -97,7 +97,7 @@ async function closeHome() {
     const cameFromSite = document.referrer.startsWith(location.origin) && history.length > 1;
     return void (cameFromSite ? history.back() : location.href = HOME);
   }
-  await leaveHome(); busy = false; pick().focus();
+  await leaveHome(); Sound.tune('gamepad'); busy = false; pick().focus();
 }
 async function toMainMenu() {
   if (busy) return; busy = true;
@@ -114,7 +114,7 @@ $('quit').addEventListener('click', quit);
 document.querySelectorAll('.occupied').forEach(icon => icon.addEventListener('click', () => openChannel(icon))); $('back').addEventListener('click', closeChannel); $('start').addEventListener('click', start);
 addEventListener('keydown', e => { if (e.key !== 'Escape' || home.open) return; e.preventDefault(); $('play').hidden ? closeChannel() : quit(); });
 // Coming here with the browser's back button can restore the page mid-transition
-addEventListener('pageshow', e => { if (e.persisted) { body.className = ''; busy = false; $('play').hidden = true; putBack(); home.close(); if (fromSite()) openHome(); } });
+addEventListener('pageshow', e => { if (e.persisted) { body.className = ''; busy = false; $('play').hidden = true; Sound.tune(null); putBack(); home.close(); if (fromSite()) openHome(); } });
 
 // The visitor's own time and date
 function tick() {
@@ -125,7 +125,7 @@ function tick() {
 tick(); setInterval(tick, 5000);
 
 /* Original sounds and music for the menu, made in the browser */
-let audio, out, soundOn = true, tune = 0;
+let audio, out, tune = 0;
 // A soft bell: a pure tone with a quieter, shorter overtone
 function bell(freq, at, length = 1.2, loud = .05) {
   [[1, 1, 1], [2, .35, .6], [4, .12, .25]].forEach(([times, share, last]) => {
@@ -151,7 +151,7 @@ function slide(from, to, length, loud = .05) {
   g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(loud, at + length * .3); g.gain.exponentialRampToValueAtTime(.0001, at + length);
   o.start(at); o.stop(at + length + .02);
 }
-const ready = f => () => { if (audio && soundOn) f(audio.currentTime); };
+const ready = f => () => { if (audio && Sound.on) f(audio.currentTime); };
 const sounds = {
   hover: ready(at => bell(1175, at, .12, .025)),
   zip: ready(at => { slide(220, 880, .5); bell(784, at + .1, .5); bell(1175, at + .28, .9); }),
@@ -168,7 +168,7 @@ const BARS = [
 const STEP = .36;
 function music(on) {
   clearInterval(tune); tune = 0;
-  if (!on || !soundOn || !audio) return;
+  if (!on || !Sound.on || !audio) return;
   let i = 0;
   tune = setInterval(() => {
     if (document.hidden || audio.state !== 'running') return;
@@ -185,7 +185,13 @@ function music(on) {
   audio.resume(); if (!tune && !home.open && !body.classList.contains('starting')) music(true);
 }, true));
 document.querySelectorAll('button, a').forEach(b => b.addEventListener('pointerenter', sounds.hover));
-$('sound').addEventListener('click', () => { soundOn = !soundOn; $('sound').textContent = soundOn ? 'sound on' : 'sound off'; $('sound').setAttribute('aria-pressed', soundOn); music(soundOn); });
+// Two buttons, one choice: the menu's own, and the one on the gamepad, which also reaches the game inside it (games/sound.js)
+function showSound() {
+  for (const b of [$('sound'), $('hush')]) { b.textContent = Sound.on ? 'sound on' : 'sound off'; b.setAttribute('aria-pressed', Sound.on); }
+}
+Sound.changed = showSound; showSound();
+$('sound').addEventListener('click', () => { Sound.set(!Sound.on); music(Sound.on); });
+$('hush').addEventListener('click', () => { Sound.set(!Sound.on); $('play').querySelector('iframe')?.contentWindow.focus(); });
 
 // Last, because it needs everything above
 if (fromSite()) openHome();

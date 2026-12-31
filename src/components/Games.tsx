@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { loadSound } from '../lib/sound'
 import { Handheld } from './Handheld'
 
 const GAMES = [
@@ -17,9 +18,21 @@ export function Games() {
   const [page, setPage] = useState('')
   const [closing, setClosing] = useState(false)
   const [zoom, setZoom] = useState('')
+  const [sound, setSound] = useState<boolean>() // unknown until the sounds have loaded
 
   useEffect(() => {
-    const open = (e: Event) => { setFrom((e as CustomEvent).detail); setPage(''); if (!dialog.current!.open) dialog.current!.showModal() }
+    const open = (e: Event) => {
+      setFrom((e as CustomEvent).detail)
+      setPage('')
+      if (!dialog.current!.open) dialog.current!.showModal()
+      void loadSound().then((s) => {
+        if (!s || !dialog.current?.open) return
+        setSound(s.on)
+        s.changed = setSound
+        s.play('open')
+        s.tune('gamepad')
+      })
+    }
     addEventListener('opengames', open)
     return () => removeEventListener('opengames', open)
   }, [])
@@ -27,6 +40,8 @@ export function Games() {
   // The gamepad's screen grows until it fills the window, then the game starts
   const play = (next: string) => {
     if (zoom) return
+    window.Sound?.play('pick')
+    window.Sound?.tune(null) // the game has its own
     const s = dialog.current!.querySelector('.screen')!.getBoundingClientRect()
     // 5% bigger than needed, so the screen's rounded corners end up outside the window
     const scale = Math.max(innerWidth / s.width, innerHeight / s.height) * 1.05
@@ -45,6 +60,8 @@ export function Games() {
 
   // One step at a time: a game goes back to the gamepad, and the gamepad goes back to the site
   const back = () => {
+    window.Sound?.play('back')
+    window.Sound?.tune(page ? 'gamepad' : null)
     if (!page) return setClosing(true)
     setPage('')
     requestAnimationFrame(() => dialog.current?.querySelector<HTMLElement>('.screen button')?.focus())
@@ -55,9 +72,16 @@ export function Games() {
       ref={dialog} aria-label="games" className={closing ? 'closing' : undefined}
       style={{ '--x': `${from.x}px`, '--y': `${from.y}px` } as CSSProperties}
       onCancel={(e) => { e.preventDefault(); back() }}
-      onClose={() => { setPage(''); setClosing(false) }}
+      onClose={() => { window.Sound?.tune(null); setPage(''); setClosing(false) }}
     >
       <button className="leave" type="button" onClick={back}>{page ? 'back to the gamepad' : 'back to the site'}</button>
+      {sound !== undefined && (
+        <button
+          className="hush" type="button" aria-pressed={sound}
+          // Hands the keyboard back to the game, if there is one
+          onClick={() => { window.Sound?.set(!sound); dialog.current?.querySelector('iframe')?.contentWindow?.focus() }}
+        >{sound ? 'sound on' : 'sound off'}</button>
+      )}
       {page ? (
         <iframe
           id="frame" title="game" src={page}

@@ -24,10 +24,10 @@ flowchart LR
 | `src/content.ts` | Nearly all the words: jobs, projects, links |
 | `src/routes/` | One file per page. `src/routes/api/` has one file per question the page can ask |
 | `src/components/` | The parts of the pages |
-| `src/lib/` | Code that runs in the browser: pixel art, the Game of Life, sounds, colors |
+| `src/lib/` | Code that runs in the browser: pixel art, the Game of Life, colors |
 | `src/server/` | Code that only runs on the worker: the outside services, scores, the database |
 | `public/menu/` | The channel menu. Plain HTML, CSS and JavaScript, and [separately licensed](../public/menu/LICENSE) |
-| `public/games/` | dodger! and tengen, in p5.js. `board.js` is the leaderboard they share |
+| `public/games/` | dodger! and tengen, in p5.js. They share `board.js`, the leaderboard, and `sound.js`, which the gamepad and menu use too |
 | `migrations/` | Changes to the database, in order |
 
 ## Loading a page

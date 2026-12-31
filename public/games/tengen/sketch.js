@@ -3,8 +3,8 @@
 // Author: elias
 // Description: A game with 10 randomly generated levels that the player must move
 //              through. The leaderboard counts how many levels each player has completed.
-// Date Last Modified: 12/30/2026
-// Version: 1.4 - no timer, a leaderboard for levels completed
+// Date Last Modified: 12/31/2026
+// Version: 1.5 - enemies and walls of any size, sounds. 1.4 - no timer, a leaderboard for levels completed
 // ======================================================================================
 
 // YOU ARE THE BLUE CIRCLE, AND YOU MUST DODGE THE RED CIRCLES TO GET TO THE WHITE CIRCLE
@@ -41,6 +41,9 @@ function worldScale() { return min(width / world.w, (height - BAR) / world.h); }
 function worldLeft() { return (width - world.w * worldScale()) / 2; }
 function worldTop() { return BAR + (height - BAR - world.h * worldScale()) / 2; }
 
+// Any size from low to high, with small ones more common, so a level isn't just a few giants
+function anySize(low, high) { return low + (high - low) * random() ** 2.5; }
+
 function setup() {
   createCanvas(windowWidth, windowHeight);
   textFont("Funnel Sans");
@@ -66,8 +69,8 @@ function createLevel() {
     // A few tries each, because some spots would block the path
     for(let tries = 0; tries < 15; tries++) {
       let [x, y] = place(random(100, along()), random(across()));
-      let long = random(12, along() / 5);
-      let short = random(12, across() / 6);
+      let long = anySize(6, along() * 0.8);
+      let short = anySize(6, across() * 0.8);
       if(level.addBarrier(Barrier.random(x, y, world.tall ? short : long, world.tall ? long : short, gray))) {
         break;
       }
@@ -75,10 +78,20 @@ function createLevel() {
   }
   let numEnemies = random(4, 17);
   for(let i = 0; i < numEnemies; i++) {
-    level.addEnemy(...place(random(200, along()), random(across())), player.size * 1.5,
-                   color(random(130, 256), 0, 0), random(1, 10), floor(random(4)));
+    let size = anySize(10, across() / 2);
+    // The bigger it is, the slower it goes
+    let speed = random(1, 10) * constrain(45 / size, 0.3, 1);
+    level.addEnemy(...place(random(200, along()), random(across())), size,
+                   color(random(130, 256), 0, 0), speed, floor(random(4)));
   }
-  level.resetPlayer();
+  // If there's no way past the enemies, the one most in the way gets a new, smaller size until there is
+  while(!level.wayThrough()) {
+    level.blocker.size = anySize(8, level.blocker.size);
+    if(level.blocker.size < 10) {
+      level.enemies.splice(level.enemies.indexOf(level.blocker), 1);
+    }
+  }
+  level.startOver();
 }
 
 // The site remembers this player's count under an id kept in their browser
@@ -114,6 +127,8 @@ function startGame() {
   hits = 0;
   createLevel();
   state = "playing";
+  Sound.play("start");
+  Sound.tune("tengen");
 }
 
 function draw() {
@@ -121,6 +136,10 @@ function draw() {
   push();
   translate(worldLeft(), worldTop());
   scale(worldScale());
+  // A big wall can reach past the edge of the level. This keeps it from being drawn out there.
+  drawingContext.beginPath();
+  drawingContext.rect(0, 0, world.w, world.h);
+  drawingContext.clip();
   noStroke();
   fill("gray");
   rect(0, 0, world.w, world.h);
@@ -129,6 +148,7 @@ function draw() {
   if(state == "playing") {
     if(level.update()) {
       hits++;
+      Sound.play("hit");
     }
     if(level.reachGoal()) {
       nextLevel();
@@ -148,10 +168,13 @@ function nextLevel() {
   countLevel();
   if(currentLevel < NUM_LEVELS - 1) {
     currentLevel++;
+    Sound.play("level");
     createLevel();
     return;
   }
   state = "done";
+  Sound.play("best");
+  Sound.tune(null);
   finishSet();
 }
 

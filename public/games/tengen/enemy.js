@@ -1,12 +1,17 @@
 class Enemy {
   constructor(x, y, size, color, speed, movePattern) {
-    this.x = x;
-    this.y = y;
-    this.startY = y;
     this.size = size;
     this.color = color;
-    this.speed = speed;
     this.movePattern = movePattern;
+    this.first = { x, y, speed };
+    this.startY = y;
+    this.startOver();
+  }
+
+  startOver() {
+    this.x = this.first.x;
+    this.y = this.first.y;
+    this.speed = this.first.speed;
     this.counter = 0;
   }
 

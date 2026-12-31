@@ -1,4 +1,4 @@
-// Measures the parts of the site that do real work. Run it with: npm run bench (takes about 20 seconds)
+// Measures the parts of the site that do real work. Run it with: npm run bench (takes under a minute)
 // The results in docs/benchmarks.md came from this script.
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { registerHooks } from 'node:module'

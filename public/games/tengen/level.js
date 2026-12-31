@@ -49,18 +49,100 @@ class Level {
     this.enemies.push(new Enemy(x, y, size, color, speed, movePattern));
   }
 
-  resetPlayer() {
+  // Plays the level ahead of time, to be sure the enemies can be beaten and not just the walls.
+  // Every 2 frames is a turn, long enough to move one point along the secret path, and each turn keeps every point
+  // a player could be standing on: ahead, back or waiting, minus the ones an enemy touches.
+  // A hit puts the enemies back where they began too, so every new try is the one that was checked here.
+  // Returns the way through, as the point to be at on each turn.
+  // If there isn't one it returns null, and this.blocker is the enemy that got in the way the most.
+  wayThrough() {
+    let points = this.path.length;
+    let longest = points + 225; // enough turns to walk the whole path, plus 7.5 seconds of waiting and backing up
+    let shadows = this.enemies.map(enemy => this.shadow(enemy, longest));
+    let hits = shadows.map(() => 0);
+    let turns = [new Uint8Array(points)];
+    turns[0][0] = 1;
+    for(let turn = 1; turn < longest; turn++) {
+      let last = turns[turn - 1];
+      let next = new Uint8Array(points);
+      for(let i = 0; i < points; i++) {
+        if(last[i] || last[i - 1] || last[i + 1]) {
+          let hit = shadows.findIndex(shadow => shadow[turn * points + i]);
+          if(hit == -1) {
+            next[i] = 1;
+          }
+          else {
+            hits[hit]++;
+          }
+        }
+      }
+      turns.push(next);
+      if(next[points - 1]) {
+        return this.trace(turns);
+      }
+    }
+    this.blocker = this.enemies[hits.indexOf(max(...hits))];
+    return null;
+  }
+
+  // Every point on the path that an enemy will touch, turn by turn. It's kept until the enemy changes size,
+  // so trying a new size for one enemy doesn't mean working out all the others again.
+  shadow(enemy, longest) {
+    if(enemy.shadowSize == enemy.size) {
+      return enemy.shadow;
+    }
+    const ROOM = 10; // how much closer than touching still counts as a hit, so it never takes a perfect dodge
+    // Squared distances and plain lists of numbers, because this runs a million times or so
+    let touching = ((this.player.size + enemy.size) / 2 + ROOM) ** 2;
+    let points = this.path.length;
+    let xs = Float64Array.from(this.path, point => point[0]);
+    let ys = Float64Array.from(this.path, point => point[1]);
+    let shadow = new Uint8Array(longest * points);
+    let ghost = Object.assign(Object.create(Enemy.prototype), enemy);
+    for(let frame = 2; frame < longest * 2; frame++) {
+      ghost.moveEnemy();
+      let { x, y } = ghost;
+      let row = floor(frame / 2) * points;
+      for(let i = 0; i < points; i++) {
+        let dx = xs[i] - x;
+        let dy = ys[i] - y;
+        if(dx * dx + dy * dy <= touching) {
+          shadow[row + i] = 1;
+        }
+      }
+    }
+    enemy.shadowSize = enemy.size;
+    enemy.shadow = shadow;
+    return shadow;
+  }
+
+  // Walks back from the goal through the points that led to it
+  trace(turns) {
+    let at = this.path.length - 1;
+    let way = [at];
+    for(let turn = turns.length - 2; turn >= 0; turn--) {
+      at = [at - 1, at, at + 1].find(i => turns[turn][i]);
+      way.unshift(at);
+    }
+    return way;
+  }
+
+  // Back to how the level began, which is known to be winnable
+  startOver() {
     this.player.x = this.startingX;
     this.player.y = this.startingY;
+    for(let enemy of this.enemies) {
+      enemy.startOver();
+    }
   }
 
   enemyCollision() {
-    // If the Player is touching any Enemy, send them back to the starting point.
+    // If the Player is touching any Enemy, everyone goes back to where they started.
     for(let i = 0; i < this.enemies.length; i++) {
       let distance = dist(this.player.x, this.player.y, this.enemies[i].x, this.enemies[i].y);
       // Touching means the distance is no more than both radii added together
       if(distance <= this.player.size / 2 + this.enemies[i].size / 2) {
-        this.resetPlayer();
+        this.startOver();
         return true;
       }
     }

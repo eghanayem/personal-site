@@ -32,15 +32,14 @@ main a:hover, .plain:hover { color: var(--accent); text-decoration-color: curren
 
 h1 { font-weight: 800; font-size: 38px; line-height: 1.1; letter-spacing: -.02em; margin: 0; text-align: center; }
 nav { display: flex; justify-content: center; align-items: center; gap: 26px; margin: 18px 0 24px; }
-nav a, #theme, #sound { position: relative; color: var(--muted); text-decoration: none; padding: 8px 0; transition: color .3s; white-space: nowrap; }
+nav a, #theme { position: relative; color: var(--muted); text-decoration: none; padding: 8px 0; transition: color .3s; white-space: nowrap; }
 nav a::after {
   content: ""; position: absolute; inset: auto 0 4px; height: 2px; background: var(--accent);
   transform: scaleX(0); opacity: 0; transition: transform .3s ease-in-out, opacity .3s ease-in-out;
 }
-nav a:hover, nav a[aria-current], #theme:hover, #sound:hover { color: var(--text); }
+nav a:hover, nav a[aria-current], #theme:hover { color: var(--text); }
 nav a:hover::after, nav a[aria-current]::after { transform: scaleX(1); opacity: 1; }
-#theme, #sound { display: grid; place-items: center; width: 32px; height: 40px; }
-#sound svg { width: 20px; height: 20px; }
+#theme { display: grid; place-items: center; width: 32px; height: 40px; }
 #theme svg { grid-area: 1 / 1; width: 20px; height: 20px; transition: transform .3s ease, opacity .3s ease; }
 [data-theme="day"] .sun, [data-theme="night"] .moon { opacity: 0; transform: rotate(-60deg) scale(.6); }
 .icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -156,13 +155,14 @@ dialog[open] { display: grid; place-items: center; text-align: center; animation
 dialog.closing { animation: surface .7s cubic-bezier(.4, 0, .2, 1) forwards; }
 @keyframes surface { from { clip-path: circle(150% at var(--x) var(--y)); } to { clip-path: circle(0 at var(--x) var(--y)); } }
 dialog::backdrop { background: none; }
-.leave { position: absolute; z-index: 1; top: 16px; right: 20px; padding: 10px; }
+.leave, .hush { position: absolute; z-index: 1; top: 16px; right: 20px; padding: 10px; }
+.hush { right: auto; left: 20px; }
 #play svg { display: block; width: 20px; height: 30px; transition: transform .2s steps(3); }
 #play:hover svg { transform: rotate(-9deg) translateY(-3px); }
 [data-handheld] { --shell: hsl(var(--h) var(--s) 56%); shape-rendering: crispEdges; }
 .console[hidden] { display: none; }
 /* The zoom grows from the middle of the gamepad's screen, which is 28.33% of the way down */
-.console { position: relative; width: min(340px, 80vw, 40dvh); aspect-ratio: 20 / 30; transform-origin: 50% 28.33%; transition: transform .55s cubic-bezier(.6, 0, .3, 1); }
+.console { position: relative; width: min(340px, 80vw, 40dvh, (100dvh - 250px) / 1.5); aspect-ratio: 20 / 30; transform-origin: 50% 28.33%; transition: transform .55s cubic-bezier(.6, 0, .3, 1); }
 .zoomed .screen, .zoomed .history { opacity: 0; pointer-events: none; transition: opacity .2s; }
 .shelf { display: grid; justify-items: center; gap: 20px; padding: 56px 20px 20px; }
 .history { max-width: 460px; margin: 0; font-size: 15px; line-height: 1.5; color: #c9cbd8; text-wrap: balance; }
@@ -177,7 +177,7 @@ dialog::backdrop { background: none; }
 @media (max-width: 480px) {
   .page { padding-top: 36px; }
   h1 { font-size: 34px; }
-  nav { gap: 11px; } #theme, #sound { flex: none; } nav a { font-size: 16px; }
+  nav { gap: 11px; } #theme { flex: none; } nav a { font-size: 16px; }
   .cards { gap: 12px; }
   .icons { gap: 11px; }
   dl > div { grid-template-columns: 104px 1fr; }
@@ -212,3 +212,9 @@ dialog::backdrop { background: none; }
 .arrival .back { inset: 0; background: var(--bg); }
 .arrival canvas { object-fit: cover; object-position: 50% 100%; image-rendering: pixelated; }
 .arrival span { font-weight: 800; letter-spacing: -.02em; line-height: 1.1; white-space: nowrap; transform-origin: 0 0; }
+
+/* A phone held sideways: the words go beside the gamepad, so it can use the whole height */
+@media (max-height: 500px) and (orientation: landscape) {
+  .shelf { grid-template-columns: auto minmax(0, 420px); justify-content: center; align-items: center; gap: 36px; padding: 52px 20px 12px; }
+  .console { width: calc((100dvh - 70px) / 1.5); }
+}

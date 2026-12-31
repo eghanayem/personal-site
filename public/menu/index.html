@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Based on Wii.JS by andrewplus (https://github.com/andrewplus/Wii.JS), GPL-3.0.
-     Changed December 30, 2026: two channels, new art and sounds, working Start button, phone layout, no jQuery.
+     Changed December 31, 2026: two channels, new art and sounds, working Start button, phone layout, no jQuery.
      This folder is GPL-3.0. The full text is in the LICENSE file next to this one. -->
 <html lang="en">
   <head>
@@ -41,6 +41,7 @@
     </div></div>
     <div class="tv" aria-hidden="true"></div>
     <div class="play" id="play" hidden>
+      <button type="button" id="hush" aria-pressed="true">sound on</button>
       <button type="button" id="quit">back to the menu</button>
       <div class="shelf" id="shelf">
         <div class="console" id="console">
@@ -62,6 +63,7 @@
       <div class="home-middle"><button type="button" class="home-pill" id="homego">main menu</button></div>
       <div class="home-bottom"></div>
     </dialog>
+    <script src="/games/sound.js"></script>
     <script src="menu.js"></script>
   </body>
 </html>

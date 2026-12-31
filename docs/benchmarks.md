@@ -8,7 +8,9 @@ Measured December 31, 2026 on a laptop (Intel Core Ultra 7 155H, Node 26.15.1) w
 | One frame of the main quad at night | 0.57 ms | 0.98 ms |
 | One turn of the 404's Game of Life | 0.20 ms | 0.34 ms |
 | Planning the walk back to 404 | 11.78 ms | 20.58 ms |
-| Making a random tengen level | 2.08 ms | 4.76 ms |
+| Making a random tengen level | 21.45 ms | 101.85 ms |
+
+A tengen level takes longest because the game plays it ahead of time to be sure it can be won. That happens once, between levels.
 
 The skyline draws about 24 times a second, which leaves 40 ms for each frame. These times don't include the browser putting the finished picture on screen.
 
@@ -16,7 +18,7 @@ The skyline draws about 24 times a second, which leaves 40 ms for each frame. Th
 
 | | With it | Without it |
 | --- | --- | --- |
-| tengen levels that can be finished, with a secret path | 200 of 200 | 182 of 200 |
+| tengen levels that can be finished, with a secret path | 200 of 200 | 62 of 200 |
 | Total walking to bring back the 404, planned instead of nearest spot first | 492 squares | 529 squares |
 | Longest single walk, same comparison | 7.9 squares | 9.0 squares |
 

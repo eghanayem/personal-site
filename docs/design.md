@@ -9,7 +9,7 @@ There are two sides to the site, on purpose. The main pages are minimal: one col
 | Problem | What the site does | Result |
 | --- | --- | --- |
 | **Games run in the visitor's browser, so any score can be faked** | The server keeps its own record of every game and only accepts [a score that record allows](../src/server/scores.ts) | A made up score of 99,999 is refused |
-| **Random levels can be impossible** | tengen draws [a secret way through](../public/games/tengen/level.js) first, then adds only the walls that leave it open | 200 of 200 levels can be finished, up from 182 |
+| **Random levels can be impossible** | tengen draws [a secret way through](../public/games/tengen/level.js) first, then adds only the walls and enemies that leave it winnable | 200 of 200 levels can be finished, up from 62 |
 | **Starting a game cost more with every game saved** | An [index](../migrations/0003_cleanup.sql) finds the old games without reading the rest | 2 rows read instead of 5,000 |
 | **Four outside services, and any of them can go down** | Every answer is [saved](../src/server/store.ts), and the last good one is shown until the service is back | The cards stay up when a service is down |
 | **The 404 falls apart and has to find its way back** | Every square is matched to a place with [the Hungarian algorithm](../src/lib/life.ts) | 7% less walking than sending each to the nearest spot |
@@ -33,9 +33,11 @@ Both drawings are built from rectangles in `src/lib/scenes.ts`. That's what lets
 *Was it worth it?* A little. Over 60 pictures it cut the total walking by about 7%, and the longest walk from 9.0 squares to 7.9. It costs about 12 ms, once, on a click.
 
 ### tengen draws the way through first
-Random walls can close a level off. The game picks a secret path from start to goal, then only adds walls that leave it open, so every level can be finished without having to test it.
+Random walls can close a level off. The game picks a secret path from start to goal, then only adds walls that leave it open, so walls and enemies can be any size.
 
-*Was it worth it?* Yes. Without the path, about 1 level in 10 can't be finished. The tests search each level without knowing the path, so they'd notice if this broke.
+Enemies move, so an open path isn't enough. The game also plays the level ahead of time, and if there's no way past the enemies, the one most in the way gets smaller until there is. Getting hit puts the enemies back where they began, so every try is the one that was checked.
+
+*Was it worth it?* Yes. Without the path, only about 1 level in 3 can be finished. *Cost:* about 20 ms before each level, and up to 100 for a tricky one.
 
 ### Levels fit the screen, but stay the same size
 A level takes the shape of the window and always covers the same area. A tall phone and a wide laptop get different levels that are about equally hard, which matters because they share a leaderboard.
@@ -53,7 +55,10 @@ The channel menu and games don't use React. The games came first, in high school
 It's stored scrambled and put together on a click. That's not security, only enough to skip the bots that collect addresses from pages.
 
 ### Movement is optional
-If your device asks for less motion, animations are skipped, the skyline holds still and the 404 snaps into place. Sounds on the main pages are off until you turn them on.
+If your device asks for less motion, animations are skipped, the skyline holds still and the 404 snaps into place.
+
+### Sound stays with the games
+The main pages are silent. The channel menu, the gamepad and its games make sound, and one button turns it off for all of them.
 
 ## Maybe later
 

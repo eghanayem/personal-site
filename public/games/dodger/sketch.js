@@ -2,8 +2,8 @@
 // Program: dodger!
 // Author: elias
 // Description: dodge the circles!
-// Date Last Modified: 12/30/2026
-// Version: 1.3 - circles cover the whole screen, arrow keys, tapping no longer pauses, new colors
+// Date Last Modified: 12/31/2026
+// Version: 1.4 - sounds. 1.3 - circles cover the whole screen, arrow keys, tapping no longer pauses, new colors
 
 // =============================================================================
 // Global Setup
@@ -106,14 +106,20 @@ function press() {
     beatHighScore = false;
     gameStartFrame = frameCount;
     Board.begin();
+    Sound.play("start");
+    Sound.tune("dodger");
     loop();
   }
   else if(stopped) {
     stopped = false;
+    Sound.play(started ? "resume" : "start");
+    Sound.tune("dodger");
     loop();
   }
   else {
     stopped = true;
+    Sound.play("pause");
+    Sound.tune(null);
     // Draw once more so the play button shows, then hold still
     redraw();
     noLoop();
@@ -214,6 +220,10 @@ function draw() {
 
   let score = Math.floor((frameCount - gameStartFrame) / 60);
   if(score > highScore) {
+    // Once a game, and not for beating an empty board
+    if(!beatHighScore && highScore > 0) {
+      Sound.play("best");
+    }
     highScore = score;
     beatHighScore = true;
   }
@@ -242,6 +252,8 @@ function gameOver(hit, score) {
   lostAt = millis();
   lastHit = hit;
   lastScore = score;
+  Sound.play("hit");
+  Sound.tune(null);
   noLoop();
   if(Board.qualifies(score)) {
     Board.ask(score, function() {
