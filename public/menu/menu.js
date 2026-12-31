@@ -66,21 +66,51 @@ async function quit() {
     await wait(550); busy = false; pick().focus();
     return;
   }
-  $('play').hidden = true;
-  body.classList.remove('starting'); music(true);
-  await closeChannel();
+  openHome();
 }
 function putBack() {
   $('play').querySelector('iframe')?.remove();
   $('console').style.transform = ''; $('shelf').classList.remove('zoomed'); $('quit').textContent = 'back to the menu';
 }
+
+// The home menu, on the way from a channel back to the main menu.
+// The site opens it with /menu/#home, so closing it there goes back to the site.
+const home = $('homemenu');
+const fromSite = () => location.hash === '#home';
+function openHome() {
+  if (home.open) return;
+  home.classList.remove('leaving'); home.showModal(); $('homego').focus(); sounds.zip();
+}
+async function leaveHome() {
+  home.classList.add('leaving'); await wait(300);
+  home.close(); home.classList.remove('leaving');
+}
+async function closeHome() {
+  if (busy) return; busy = true;
+  sounds.back();
+  if (fromSite()) {
+    home.classList.add('leaving'); await wait(300); busy = false;
+    const cameFromSite = document.referrer.startsWith(location.origin) && history.length > 1;
+    return void (cameFromSite ? history.back() : location.href = HOME);
+  }
+  await leaveHome(); busy = false; pick().focus();
+}
+async function toMainMenu() {
+  if (busy) return; busy = true;
+  sounds.start(); $('play').hidden = true; putBack(); body.className = '';
+  document.documentElement.classList.remove('at-home');
+  if (fromSite()) history.replaceState(null, '', location.pathname);
+  await leaveHome(); music(true); busy = false; opened.focus();
+}
+$('homeclose').addEventListener('click', closeHome); $('homego').addEventListener('click', toMainMenu);
+home.addEventListener('cancel', e => { e.preventDefault(); closeHome(); });
 $('console').querySelectorAll('[data-game]').forEach(b => b.addEventListener('click', () => playGame(b.dataset.game)));
 splash.addEventListener('click', () => { if (kind) start(); });
 $('quit').addEventListener('click', quit);
 document.querySelectorAll('.occupied').forEach(icon => icon.addEventListener('click', () => openChannel(icon))); $('back').addEventListener('click', closeChannel); $('start').addEventListener('click', start);
-addEventListener('keydown', e => { if (e.key === 'Escape') $('play').hidden ? closeChannel() : quit(); });
+addEventListener('keydown', e => { if (e.key !== 'Escape' || home.open) return; e.preventDefault(); $('play').hidden ? closeChannel() : quit(); });
 // Coming here with the browser's back button can restore the page mid-transition
-addEventListener('pageshow', e => { if (e.persisted) { body.className = ''; busy = false; $('play').hidden = true; putBack(); } });
+addEventListener('pageshow', e => { if (e.persisted) { body.className = ''; busy = false; $('play').hidden = true; putBack(); home.close(); if (fromSite()) openHome(); } });
 
 // The visitor's own time and date
 function tick() {
@@ -148,7 +178,10 @@ function music(on) {
 // Browsers only allow sound after a click or key press
 ['pointerdown', 'click', 'keydown'].forEach(ev => addEventListener(ev, () => {
   if (!audio) { audio = new AudioContext(); out = audio.destination; }
-  audio.resume(); if (!tune && !body.classList.contains('starting')) music(true);
+  audio.resume(); if (!tune && !home.open && !body.classList.contains('starting')) music(true);
 }, true));
 document.querySelectorAll('button, a').forEach(b => b.addEventListener('pointerenter', sounds.hover));
 $('sound').addEventListener('click', () => { soundOn = !soundOn; $('sound').textContent = soundOn ? 'sound on' : 'sound off'; $('sound').setAttribute('aria-pressed', soundOn); music(soundOn); });
+
+// Last, because it needs everything above
+if (fromSite()) openHome();

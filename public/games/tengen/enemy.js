@@ -29,12 +29,13 @@ class Enemy {
       this.turnAfter(150);
     }
     else if(this.movePattern == 3) {
-      // Enemy moves based on some function. In this case an exponential function
+      // Enemy moves based on some function. In this case an exponential function,
+      // which climbs from one corner of the level to the other
       this.x += this.speed;
-      this.y = 2 * 2 ** (this.x / 60);
+      this.y = world.h ** (this.x / world.w);
       this.turnAfter(125);
     }
-    this.bounce();
+    this.stayInside();
   }
 
   turnAfter(frames) {
@@ -43,25 +44,22 @@ class Enemy {
     }
   }
 
-  // Turn around at the edges, so no enemy spends the level off screen,
-  // and at the starting strip, so no one gets hit before they move
-  bounce() {
+  // Turn around at the edges, and at the starting strip so no one gets hit before they move
+  stayInside() {
     let r = this.size / 2;
-    if(this.movePattern == 1) {
-      if(this.y < r || this.y > WORLD_H - r) {
-        this.speed *= -1;
-        this.counter = 0;
-      }
+    let left = world.tall ? r : SAFE + r;
+    let right = world.w - r;
+    let bottom = world.tall ? world.h - SAFE - r : world.h - r;
+    if(this.movePattern == 3) {
+      right = min(right, world.w * Math.log(bottom) / Math.log(world.h));
     }
-    else if(this.x < SAFE + r || this.x > WORLD_W - r || (this.movePattern == 3 && this.y > WORLD_H - r)) {
-      this.speed *= -1;
-      this.counter = 0;
-      if(this.movePattern == 3) {
-        this.x = min(this.x, 60 * Math.log2((WORLD_H - r) / 2));
-      }
-    }
-    this.x = constrain(this.x, SAFE + r, WORLD_W - r);
-    this.y = constrain(this.y, r, WORLD_H - r);
+    let place = this.movePattern == 1 ? this.y : this.x;
+    let low = this.movePattern == 1 ? r : left;
+    let high = this.movePattern == 1 ? bottom : right;
+    if(place < low) this.speed = abs(this.speed);
+    if(place > high) this.speed = -abs(this.speed);
+    this.x = constrain(this.x, left, right);
+    this.y = constrain(this.y, r, bottom);
   }
 
   show() {

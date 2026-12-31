@@ -17,6 +17,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@500;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="menu.css">
+    <script>if (location.hash === '#home') document.documentElement.classList.add('at-home')</script>
     <link rel="prefetch" href="/home">
   </head>
   <body>
@@ -52,6 +53,14 @@
         <p class="history">talk about retro. i made these my sophomore year of high school, 2022 to 2023, while taking ap computer science principles. they were my first personal projects. dodger! got so popular in my apush class that i got in trouble, because everyone was playing it instead of learning history. whoops!</p>
       </div>
     </div>
+    <dialog class="home-menu" id="homemenu" aria-labelledby="hometitle">
+      <div class="home-top">
+        <h1 id="hometitle">home menu</h1>
+        <button type="button" class="home-close" id="homeclose"><span class="house"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z"/></svg></span>close</button>
+      </div>
+      <div class="home-middle"><button type="button" class="home-pill" id="homego">main menu</button></div>
+      <div class="home-bottom"></div>
+    </dialog>
     <script src="menu.js"></script>
   </body>
 </html>

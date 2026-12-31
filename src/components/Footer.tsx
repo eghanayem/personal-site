@@ -45,7 +45,7 @@ export function Footer() {
       >
         <Handheld />
       </button>
-      <p><a className="plain" href="/menu/">channel menu</a></p>
+      <p><a className="plain" href="/menu/#home">channel menu</a></p>
       <p>© {updated.slice(-4)} elias ghanayem. last updated on {updated}.</p>
       <Games />
     </footer>

@@ -4,21 +4,22 @@
 // Description: A game with 10 randomly generated levels that the player must move
 //              through as fast as they can.
 // Date Last Modified: 12/30/2026
-// Version: 1.2 - safe starting strip, readable on phones, centered, new colors
+// Version: 1.3 - levels fit any screen, always have a way through, and have more shapes
 // ======================================================================================
 
 // YOU ARE THE BLUE CIRCLE, AND YOU MUST DODGE THE RED CIRCLES TO GET TO THE WHITE CIRCLE
 // GOOD LUCK
 
-// Every level is this size and gets scaled to fit the window, so times are fair to compare
-const WORLD_W = 1280;
-const WORLD_H = 680;
+// Levels take the shape of the window but always cover the same area,
+// so a tall phone and a wide laptop are equally hard
+const AREA = 1280 * 680;
 const BAR = 44; // height of the bar on top, in screen pixels
-const SAFE = 60; // red circles stay out of this strip on the left, where every level starts
+const SAFE = 60; // red circles stay out of this strip, where every level starts
 const NUM_LEVELS = 10;
 
 let currentLevel = 0;
-let levels = [];
+let level;
+let world = { w: 1280, h: 680, tall: false };
 let player;
 let state = "title"; // "title", "playing" or "done"
 let frames = 0;
@@ -26,53 +27,56 @@ let hits = 0;
 let best = 0;
 let newBest = false;
 
-function worldScale() { return min(width / WORLD_W, (height - BAR) / WORLD_H); }
-function worldLeft() { return (width - WORLD_W * worldScale()) / 2; }
-function worldTop() { return BAR + (height - BAR - WORLD_H * worldScale()) / 2; }
+function shapeWorld() {
+  let shape = constrain(width / (height - BAR), 0.42, 2.4);
+  world.w = sqrt(AREA * shape);
+  world.h = AREA / world.w;
+  world.tall = shape < 1;
+}
+// Wide levels run left to right and tall ones run bottom to top. These let the same code make both.
+function along() { return max(world.w, world.h); }
+function across() { return min(world.w, world.h); }
+function place(far, side) { return world.tall ? [side, world.h - far] : [far, side]; }
+
+function worldScale() { return min(width / world.w, (height - BAR) / world.h); }
+function worldLeft() { return (width - world.w * worldScale()) / 2; }
+function worldTop() { return BAR + (height - BAR - world.h * worldScale()) / 2; }
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
   textFont("Funnel Sans");
   try { best = Number(localStorage.getItem("tengen-best")) || 0; } catch {}
-  player = new Player(30, WORLD_H / 2, 30, "skyblue", 3);
-  createLevels();
+  player = new Player(0, 0, 30, "skyblue", 3);
+  createLevel();
 }
 
-function createLevels() {
-  levels = [];
-  while(levels.length < NUM_LEVELS) {
-    let level = createLevel();
-    if(level.canBeFinished()) {
-      levels.push(level);
-    }
-  }
-}
-
+// Everything about a level is random: the goal, the walls, the enemies, how they move and their exact colors
 function createLevel() {
-  let level = new Level(player);
+  shapeWorld();
+  level = new Level(player);
   let goalSize = 50;
-  let goalX = random(WORLD_W / 1.5, WORLD_W - goalSize);
-  let goalY = random(goalSize, WORLD_H - goalSize);
-  level.addGoal(goalX, goalY, goalSize);
+  level.goalAlong = random(along() / 1.5, along() - goalSize);
+  level.addGoal(...place(level.goalAlong, random(goalSize, across() - goalSize)), goalSize);
+  level.makePath();
   let numBarriers = random(4, 40);
   for(let i = 0; i < numBarriers; i++) {
-    let x = random(100, WORLD_W);
-    let y = random(WORLD_H);
-    let w = random(WORLD_W / 5);
-    let h = random(WORLD_H / 6);
-    let xClamp = max(x, min(goalX, x + w));
-    let yClamp = max(y, min(goalY, y + h));
-    // Leave some room around the goal
-    if(dist(xClamp, yClamp, goalX, goalY) >= goalSize) {
-      level.addBarrier(x, y, w, h, color(random(18, 62), random(20, 64), random(40, 92)));
+    let gray = color(random(0, 100));
+    // A few tries each, because some spots would block the path
+    for(let tries = 0; tries < 15; tries++) {
+      let [x, y] = place(random(100, along()), random(across()));
+      let long = random(12, along() / 5);
+      let short = random(12, across() / 6);
+      if(level.addBarrier(Barrier.random(x, y, world.tall ? short : long, world.tall ? long : short, gray))) {
+        break;
+      }
     }
   }
   let numEnemies = random(4, 17);
   for(let i = 0; i < numEnemies; i++) {
-    level.addEnemy(random(200, WORLD_W), random(WORLD_H), player.size * 1.5,
+    level.addEnemy(...place(random(200, along()), random(across())), player.size * 1.5,
                    color(random(130, 256), 0, 0), random(1, 10), floor(random(4)));
   }
-  return level;
+  level.resetPlayer();
 }
 
 function startGame() {
@@ -80,33 +84,33 @@ function startGame() {
   frames = 0;
   hits = 0;
   newBest = false;
-  levels[0].resetPlayer();
+  createLevel();
   state = "playing";
 }
 
 function seconds(f) { return (f / 60).toFixed(1) + "s"; }
 
 function draw() {
-  background("#0b1030");
+  background("black");
   push();
   translate(worldLeft(), worldTop());
   scale(worldScale());
   noStroke();
-  fill("#8b8d9c");
-  rect(0, 0, WORLD_W, WORLD_H);
-  fill("#9d9fad");
-  rect(0, 0, SAFE, WORLD_H);
+  fill("gray");
+  rect(0, 0, world.w, world.h);
+  fill(145);
+  rect(...(world.tall ? [0, world.h - SAFE, world.w, SAFE] : [0, 0, SAFE, world.h]));
   if(state == "playing") {
     frames++;
-    if(levels[currentLevel].update()) {
+    if(level.update()) {
       hits++;
     }
-    if(levels[currentLevel].reachGoal()) {
+    if(level.reachGoal()) {
       nextLevel();
     }
   }
   else {
-    levels[currentLevel].show();
+    level.show();
   }
   pop();
   drawBar();
@@ -116,9 +120,9 @@ function draw() {
 }
 
 function nextLevel() {
-  if(currentLevel < levels.length - 1) {
+  if(currentLevel < NUM_LEVELS - 1) {
     currentLevel++;
-    levels[currentLevel].resetPlayer();
+    createLevel();
     return;
   }
   state = "done";
@@ -132,9 +136,9 @@ function nextLevel() {
 // The bar and messages use screen pixels, so they stay readable on phones
 function drawBar() {
   noStroke();
-  fill("#0b1030");
+  fill("black");
   rect(0, 0, width, BAR);
-  fill("#f0efe0");
+  fill("white");
   textStyle(BOLD);
   textSize(constrain(width / 30, 13, 20));
   textAlign(LEFT, CENTER);
@@ -147,7 +151,7 @@ function drawBar() {
 
 function drawMessage() {
   noStroke();
-  fill(11, 16, 48, 215);
+  fill(0, 0, 0, 200);
   rect(0, BAR, width, height - BAR);
   let phone = matchMedia("(pointer: coarse)").matches;
   let lines = state == "done"
@@ -155,13 +159,10 @@ function drawMessage() {
     : ["get the blue circle to the white one.", "dodge the red ones.", "",
        phone ? "hold a finger down to move." : "move with wasd or the arrow keys.",
        phone ? "tap to start." : "click or press space to start."];
-  if(phone && height > width) {
-    lines.push("", "turn your phone sideways for a bigger screen.");
-  }
   let size = constrain(min(width / 24, height / 18), 13, 28);
   let title = min(width / 5, height / 4.5, 150);
   let y = (height + BAR) / 2 - (title + size * 1.5 * lines.length) / 2 + title / 2;
-  fill("#f0efe0");
+  fill("white");
   textAlign(CENTER, CENTER);
   textStyle(BOLD);
   textSize(title);
@@ -175,9 +176,6 @@ function drawMessage() {
 function go() {
   if(state == "playing") {
     return;
-  }
-  if(state == "done") {
-    createLevels();
   }
   startGame();
 }
@@ -201,5 +199,12 @@ function touchMoved() {
 }
 
 function windowResized() {
+  let before = width / height;
   resizeCanvas(windowWidth, windowHeight);
+  textFont("Funnel Sans");
+  // Turning a phone or reshaping the window makes a new level that fits. Small changes only rescale it.
+  let change = (width / height) / before;
+  if(state != "playing" || change > 1.25 || change < 0.8) {
+    createLevel();
+  }
 }

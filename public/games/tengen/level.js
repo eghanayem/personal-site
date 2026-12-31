@@ -3,8 +3,8 @@ class Level {
     this.barriers = [];
     this.enemies = [];
     this.player = player;
-    this.startingX = this.player.size;
-    this.startingY = WORLD_H / 2;
+    [this.startingX, this.startingY] = place(this.player.size, across() / 2);
+    this.path = [];
     this.goal = null;
   }
 
@@ -12,9 +12,36 @@ class Level {
     this.goal = new Goal(x, y, size, color);
   }
 
-  addBarrier(x, y, width, height, color="black") {
-    // Adds a Barrier to the Level
-    this.barriers.push(new Barrier(x, y, width, height, color));
+  // A secret way through: from the start to the goal with a few random turns.
+  // Walls are only added where they leave it open, so every level can be finished.
+  makePath() {
+    let turns = floor(random(2, 5));
+    let corners = [[this.startingX, this.startingY]];
+    for(let i = 1; i <= turns; i++) {
+      corners.push(place(100 + (this.goalAlong - 100) * i / (turns + 1), random(40, across() - 40)));
+    }
+    corners.push([this.goal.x, this.goal.y]);
+    this.path = [];
+    for(let i = 1; i < corners.length; i++) {
+      let [ax, ay] = corners[i - 1];
+      let [bx, by] = corners[i];
+      let steps = ceil(dist(ax, ay, bx, by) / 6);
+      for(let j = 0; j <= steps; j++) {
+        this.path.push([lerp(ax, bx, j / steps), lerp(ay, by, j / steps)]);
+      }
+    }
+  }
+
+  // Adds a wall unless it would block the path, crowd the goal or cover the starting strip
+  addBarrier(barrier) {
+    let room = this.player.size / 2 + 8;
+    if(barrier.points.some(([x, y]) => (world.tall ? world.h - y : x) < SAFE + 10)
+      || barrier.distanceTo(this.goal.x, this.goal.y) < this.goal.size
+      || this.path.some(([x, y]) => barrier.distanceTo(x, y) < room)) {
+      return false;
+    }
+    this.barriers.push(barrier);
+    return true;
   }
 
   addEnemy(x, y, size, color, speed, movePattern) {
@@ -25,29 +52,6 @@ class Level {
   resetPlayer() {
     this.player.x = this.startingX;
     this.player.y = this.startingY;
-  }
-
-  // Is there a way through? Walk outward from the start in small steps and see if the
-  // goal is ever reached. Used to throw away levels that can't be finished.
-  canBeFinished() {
-    let step = 10;
-    let radius = this.player.size / 2 + 2;
-    let queue = [[this.startingX, this.startingY]];
-    let seen = new Set([this.startingX + "," + this.startingY]);
-    for(let i = 0; i < queue.length; i++) {
-      let [x, y] = queue[i];
-      if(dist(x, y, this.goal.x, this.goal.y) <= this.goal.size / 2) {
-        return true;
-      }
-      for(let [nx, ny] of [[x + step, y], [x - step, y], [x, y + step], [x, y - step]]) {
-        let key = nx + "," + ny;
-        if(!seen.has(key) && this.canMove(nx, ny, radius)) {
-          seen.add(key);
-          queue.push([nx, ny]);
-        }
-      }
-    }
-    return false;
   }
 
   enemyCollision() {
@@ -95,16 +99,12 @@ class Level {
 
   canMove(x, y, radius) {
     // Determines if the player is attempting to go off the screen
-    if(x - radius < 0 || x + radius > WORLD_W || y - radius < 0 || y + radius > WORLD_H) {
+    if(x - radius < 0 || x + radius > world.w || y - radius < 0 || y + radius > world.h) {
       return false;
     }
     // Determine if the player is attempting to go through a barrier
     for(let i = 0; i < this.barriers.length; i++) {
-      let b = this.barriers[i];
-      // The point (xClamp, yClamp) is the closest point of the barrier to the player
-      let xClamp = max(b.x, min(x, b.x + b.width));
-      let yClamp = max(b.y, min(y, b.y + b.height));
-      if(dist(xClamp, yClamp, x, y) <= radius) {
+      if(this.barriers[i].distanceTo(x, y) <= radius) {
         return false;
       }
     }
