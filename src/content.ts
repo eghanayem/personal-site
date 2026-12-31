@@ -1,11 +1,13 @@
 // The words on the site that you'll want to change by hand. Anything left empty is not shown.
 
 export const about = {
-  intro: "i'm a first-gen computer science student at the university of illinois urbana-champaign, class of 2029, from plainfield, illinois.",
-  more: "i love how software connects to every other field. i want to build meaningful things that help people, whether that's full stack, backend, machine learning or infrastructure.", // one or two sentences: what you like building, and what you're looking for
-  into: "ai agents and alignment, which i'm still learning about", // whatever has your attention this month
+  // {uiuc} becomes the school's name with its icon
+  intro: "i'm a first-gen computer science student at {uiuc}, class of 2029, from plainfield, illinois.",
+  more: "i build backend systems, infrastructure and full stack apps, and i care most about software that helps people. i also like to fail. i get back up, learn from the mistake and try again, even when i'm the underdog.",
+  into: 'agentic ai, health tech, systems and startups', // whatever has your attention this month
+  looking: 'software engineering internships for summer 2027', // leave empty once you have one
   story: [
-    "i played saxophone all through middle school and even won a jazz award. then i moved to a new high school that couldn't keep me on the band roster. programming met at the same time as band, so i took that instead and loved it. i joined byte club, the school's programming club, and later became its president.",
+    "i played saxophone all through middle school and even won a jazz award. then i moved to a new high school that couldn't keep me on the band roster. programming met at the same time as band, so i took that instead and loved it. i joined byte club, the school's programming club, and ended up running it for two years.",
     "i already spent my time on discord, youtube and minecraft, and all of that is software. i knew then that software would change the world, and it's even clearer now.",
     "my path to uiuc wasn't clear cut. i had accepted a spot in engineering undeclared, my second choice, before i got into computer science off the waitlist. that's an honor i don't want to waste.",
     "software can seem scary in the age of ai. i think we have a responsibility to make it carefully and with good intentions.",
@@ -13,49 +15,73 @@ export const about = {
   outside: "i go to the gym, i'm always listening to music, and i like trying new foods. lately i've been into mario kart wii, playing online through retro rewind.", // a sentence or two about you when you're not at a computer
 }
 
-// Where you work and have worked. `is` explains the place, `line` says what you do there.
+// Where you work and have worked. `is` explains the place, `points` say what you did there.
 // Icons are small square pictures in public/places.
-type Role = { what: string; place: string; icon: string; link?: string; at?: { place: string; icon: string }; is: string; line: string }
+type Role = { what: string; place: string; icon: string; link?: string; at?: { place: string; icon: string }; is: string; points: string[] }
 export const currently: Role[] = [
   {
     what: 'software engineering intern', place: 'illini media', icon: '/places/illini-media.png', link: 'https://illinimedia.org/',
     is: "uiuc's student-run media company, home of the daily illini newspaper, wpgu 107.1 fm and the illio yearbook.",
-    line: 'i work on software projects across the company, including professor guide.',
+    points: [
+      'build tools in six-week sprints on a team of four, for websites with 2 million page views a year',
+      "worked on professor guide, a course and professor search made for uiuc's 60,000+ students",
+      'take on projects across the whole company, not just the newspaper',
+    ],
   },
   {
     what: 'undergraduate researcher', place: 'saint lab', icon: '/places/illinois.png', link: 'https://mashfiqui-rabbi.github.io/',
     is: 'a mobile health lab at uiuc. it uses smartphones and watches to understand health behaviors and provide "the right intervention at the right time for the right person."',
-    line: "i'm working on activity recognition: training a neural network to tell how someone is moving, then getting it to run on an apple watch. advised by mashfiqui rabbi.",
+    points: [
+      'training a neural network to recognize how someone is moving',
+      'working toward running it live on an apple watch',
+      'advised by mashfiqui rabbi',
+    ],
   },
   {
     what: 'course associate', place: 'cs 124', icon: '/places/cs124.png', link: 'https://www.cs124.org/',
     is: "uiuc's intro to computer science class, with more than 1,000 students.",
-    line: 'i hold office hours and mentor students one on one through projects they design themselves. promoted from course assistant.',
+    points: [
+      'teach java and object-oriented programming in office hours every week',
+      'mentored 61 students one on one through full stack projects they designed themselves',
+      'promoted after one semester as a course assistant, helping students across 60+ lessons and 14 quizzes',
+    ],
   },
   {
     what: 'tech and infrastructure committee', place: 'b[u]ilt', icon: '/places/built.png', link: 'https://built-illinois.org/',
     is: "black, indigenous and latinx in tech, uiuc's chapter of colorstack. it supports underrepresented students in computing.",
-    line: 'we made project lago at nasa space apps and air canvas for engineering open house.',
+    points: [
+      'helped map mexico city sinking from nasa radar data in one weekend, on a team of five at nasa space apps',
+      'put live drawings on youtube for air canvas, our exhibit at engineering open house',
+    ],
   },
 ]
 export const previously: Role[] = [
   {
     what: 'president', place: 'byte club', icon: '/places/byte-club.png', at: { place: 'plainfield north', icon: '/places/plainfield-north.png' },
     is: "my high school's programming club.",
-    line: 'with a team of 12 officers, i doubled membership to more than 70, ran c++ and python workshops, and helped members build seven arduino rovers. i still advise the club.',
+    points: [
+      'president for two years, leading 12 officers',
+      'doubled the club to 70+ members',
+      'ran its first ever fundraiser and raised more than $1,000',
+      'taught 10+ workshops in c++ and python, and got seven arduino rovers built and running',
+      'started its instagram and got the club on the school news, seen by 2,400+ students',
+      'still advise the club today',
+    ],
   },
 ]
 
 // Jobs outside of tech, shown under "outside cs"
 export const otherJobs = [
-  { what: 'summer camp counselor', place: 'plainfield park district', icon: '/places/plainfield-parks.png', link: 'https://www.plfdparks.org/', note: 'summers of 2025 and 2026' },
+  { what: 'summer camp counselor', place: 'plainfield park district', icon: '/places/plainfield-parks.png', link: 'https://www.plfdparks.org/', note: 'summers of 2025 and 2026. reworked sign-out for 150+ parents a day and cut the wait in half.' },
   { what: 'private event server', place: "hu's assisting", icon: '', link: '', note: '' },
   { what: 'crew member', place: 'little caesars', icon: '/places/little-caesars.png', link: 'https://littlecaesars.com/en-us/', note: '' },
 ]
 
-// Your latest place on Beli. Beli has no public feed, so this one is typed in.
-// Example: { name: 'a restaurant', score: '8.7' }
-export const lastPlace: { name: string; score: string } | null = null
+// Your recent places on Beli, newest first. Beli has no public feed, so these are typed in.
+// The first one joins the song and film at the top; all of them show under "outside cs".
+// Example: { name: 'a restaurant', score: '8.7' },
+export const places: { name: string; score: string }[] = [
+]
 
 type Project = { name: string; year: string; line: string; when: string; about: string; points: string[]; stack: string; code: string; site?: string; event?: { name: string; is: string; link: string } }
 export const projects: Project[] = [
@@ -138,5 +164,7 @@ export const links = {
   spotify: 'https://open.spotify.com/user/cx66v13x4yy0mfvlbo0ydhjf7',
   letterboxd: 'https://letterboxd.com/eejaythegoat/',
   beli: 'https://beliapp.co/app/eliasghanayem',
+  monkeytype: 'https://monkeytype.com/profile/eghan',
+  uiuc: 'https://illinois.edu/',
   wii: 'https://rwfc.net/player/3526-5399-9859',
 }

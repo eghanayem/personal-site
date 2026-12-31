@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
-import { about, links, otherJobs } from '../content'
-import type { Wii } from '../lib/types'
+import { about, links, otherJobs, places } from '../content'
+import type { Typing, Wii } from '../lib/types'
 
 export const Route = createFileRoute('/outside')({
   head: () => ({ meta: [{ title: 'outside cs · elias ghanayem' }] }),
@@ -13,6 +13,8 @@ const CODE = '3526-5399-9859'
 function Outside() {
   const [wii, setWii] = useState<Wii | null>(null)
   useEffect(() => { fetch('/api/wii').then((r) => (r.ok ? r.json() : null)).then((w) => setWii(w as Wii | null), () => {}) }, [])
+  const [typing, setTyping] = useState<Typing | null>(null)
+  useEffect(() => { fetch('/api/typing').then((r) => (r.ok ? r.json() : null)).then((t) => setTyping(t as Typing | null), () => {}) }, [])
   const [note, setNote] = useState('copy')
   const copy = async () => {
     setNote(await navigator.clipboard.writeText(CODE).then(() => 'copied', () => 'select it to copy'))
@@ -24,7 +26,8 @@ function Outside() {
       <dl>
         <div><dt>music</dt><dd><a href={links.spotify}>my spotify</a></dd></div>
         <div><dt>films</dt><dd><a href={links.letterboxd}>eejaythegoat</a> on letterboxd</dd></div>
-        <div><dt>food</dt><dd><a href={links.beli}>eliasghanayem</a> on beli</dd></div>
+        <div><dt>food</dt><dd><a href={links.beli}>eliasghanayem</a> on beli{places.length > 0 && <ul className="places">{places.map((p) => <li key={p.name}>{p.name} <small>{p.score}</small></li>)}</ul>}</dd></div>
+        <div><dt>typing</dt><dd><a href={links.monkeytype}>{typing ? `${typing.wpm} wpm` : 'eghan'}</a> on monkeytype{typing && `, ${typing.acc}% accurate over 15 seconds`}</dd></div>
         <div>
           <dt>mario kart wii</dt>
           <dd className="wii">

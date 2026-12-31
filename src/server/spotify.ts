@@ -78,6 +78,8 @@ export async function currentSong(): Promise<Song | null> {
     if (song) await write('song', song)
     return song
   } catch (error) {
+    // The test site isn't signed in to Spotify, so it borrows the live site's song.
+    if (import.meta.env.DEV) return fetch('https://me.eghan.workers.dev/api/song').then((r) => r.json<Song | null>()).catch(() => null)
     console.warn('spotify:', (error as Error).message)
     return last ? { ...last.value, playing: false } : null
   }

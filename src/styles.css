@@ -83,12 +83,14 @@ p { margin: 0 0 16px; text-wrap: pretty; }
 .lead { font-size: 20px; line-height: 1.5; }
 .todo { color: var(--muted); font-style: italic; }
 .roles { list-style: none; margin: 0; padding: 0; }
-.roles li { padding: 9px 0; border-top: 1px solid var(--line); }
-.roles a, .place { white-space: nowrap; }
-.roles img { border-radius: 4px; margin: 0 5px 0 1px; vertical-align: -3px; }
+.roles > li { padding: 9px 0; border-top: 1px solid var(--line); }
+.roles a, .lead a, .place { white-space: nowrap; }
+:is(.roles, .lead) img { border-radius: 4px; margin: 0 5px 0 1px; vertical-align: -3px; }
 .roles span:not(.place) { display: block; color: var(--muted); font-size: 16px; }
-.roles p { margin: 4px 0 0; font-size: 16px; }
-.roles li:has(details) { position: relative; padding-right: 64px; }
+.roles ul { margin: 6px 0 4px; padding-left: 18px; font-size: 16px; }
+.places { list-style: none; margin: 4px 0 0; padding: 0; }
+.places small { color: var(--muted); }
+.roles > li:has(details) { position: relative; padding-right: 64px; }
 .roles summary { position: absolute; top: 0; right: 0; padding: 11px 0 11px 16px; list-style: none; cursor: pointer; color: var(--muted); font-size: 15px; transition: color .15s; }
 .roles summary::-webkit-details-marker { display: none; }
 .roles summary:hover, .roles [open] summary { color: var(--accent); }

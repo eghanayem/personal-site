@@ -1,13 +1,15 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { about, currently, previously, projects } from '../content'
+import { about, currently, links, previously, projects } from '../content'
 
 export const Route = createFileRoute('/home')({ component: Home })
 
 function Home() {
+  const [before, after] = about.intro.split('{uiuc}')
   return (
     <>
-      <p className="lead">{about.intro}</p>
+      <p className="lead">{before}<Place place="the university of illinois" icon="/places/illinois.png" link={links.uiuc} />{after}</p>
       {about.more && <p>{about.more}</p>}
+      {about.looking && <p><strong>looking for {about.looking}.</strong></p>}
       <h2>currently</h2>
       <Roles list={currently} />
       <dl>
@@ -15,6 +17,12 @@ function Home() {
           <dt>building</dt>
           <dd>
             <a href={projects[0].code}>tortes</a>, a time and habit tracker
+          </dd>
+        </div>
+        <div>
+          <dt>freelance</dt>
+          <dd>
+            websites for people and small businesses, like <a href={projects.at(-1)!.code}>scarlett rivera hair</a>
           </dd>
         </div>
         {about.into && (
@@ -46,7 +54,7 @@ const Roles = ({ list }: { list: typeof currently }) => (
         <details>
           <summary aria-label={`about ${r.place}`} />
           <span>{r.is}</span>
-          <p>{r.line}</p>
+          <ul>{r.points.map((point) => <li key={point}>{point}</li>)}</ul>
         </details>
       </li>
     ))}

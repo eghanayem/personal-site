@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { lastPlace, links } from '../content'
+import { links, places } from '../content'
 import { hueOf } from '../lib/hue'
 import { longDate } from '../lib/posts'
 import type { Film, Song } from '../lib/types'
@@ -41,7 +41,7 @@ async function filmCard(film: Film): Promise<Card> {
 /** Song, film and food, one at a time. The one showing gives the site its color. */
 export function Cards({ onColor }: { onColor: (h: number, s: number) => void }) {
   const [cards, setCards] = useState<Card[]>(
-    lastPlace ? [{ id: 'food', kicker: 'last ate at', title: lastPlace.name, detail: `${lastPlace.score} on beli`, link: links.beli, img: plate, h: 166, s: 45 }] : [],
+    places[0] ? [{ id: 'food', kicker: 'last ate at', title: places[0].name, detail: `${places[0].score} on beli`, link: links.beli, img: plate, h: 166, s: 45 }] : [],
   )
   const [id, setId] = useState<Card['id']>('song')
   const [turned, setTurned] = useState(0)
