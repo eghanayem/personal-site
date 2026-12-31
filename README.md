@@ -1,8 +1,8 @@
 # elias ghanayem
 
-**My personal website: who I am, what I've built and what I'm into, in one place. Live at https://me.eghan.workers.dev.**
+**My personal website: who I am, what I've built and my interests, in and outside of computer science. Live at https://me.eghan.workers.dev.**
 
-It's my experience, projects and hobbies on a few short pages, with a Wii-style menu and two playable games for anyone who wants to look around. It changes with me: the colors come from the last song I played or film I watched.
+It's a few short pages, with a Wii-style menu and two playable games for anyone who wants to look around. It changes with me: the colors come from the last song I played or film I watched.
 
 **Who it's for**
 

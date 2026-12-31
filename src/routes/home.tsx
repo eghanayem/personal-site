@@ -31,12 +31,14 @@ function Home() {
             websites for people and small businesses, like <a href={codeOf('scarlett rivera hair')}>scarlett rivera hair</a>. want one? <a href="#contact" onClick={toFooter}>get in touch</a>
           </dd>
         </div>
-        {about.into && (
-          <div>
-            <dt>into</dt>
-            <dd>{about.into}</dd>
-          </div>
-        )}
+        <div>
+          <dt>interests</dt>
+          <dd>
+            in cs: {about.interests.cs}
+            <br />
+            <Link to="/outside" resetScroll={false}>outside cs</Link>: {about.interests.outside}
+          </dd>
+        </div>
       </dl>
       {previously.length > 0 && <><h2>previously</h2><Roles list={previously} /></>}
       <details className="story">

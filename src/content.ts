@@ -4,7 +4,11 @@ export const about = {
   // {uiuc} becomes the school's name with its icon
   intro: "hey, i'm elias. i'm a first-gen computer science student at {uiuc}, class of 2029, from plainfield, illinois.",
   more: "i build software and the systems behind it. i care most about work that helps people, including the infrastructure nobody sees but everybody relies on. i also like to fail. i get back up, learn from the mistake and try again, even when i'm the underdog.",
-  into: 'agentic ai, backend and infrastructure, health tech, robotics and embedded systems', // whatever has your attention this month
+  // whatever has your attention this month. the longer version of the second one is `outside`, below
+  interests: {
+    cs: 'agentic ai, backend and infrastructure, health tech, robotics and embedded systems',
+    outside: 'the gym, vintage clothes, trying new foods, music and mario kart wii',
+  },
   looking: 'software engineering internships for summer 2027', // leave empty once you have one
   story: [
     "my new high school couldn't keep me on the band roster, so i took programming instead, and later became president of byte club. i lost 100 pounds between the summer before freshman year and the end of sophomore year. i was rejected from computer science here, accepted my offer to come in engineering undeclared, and then got into computer science off the waitlist.",
@@ -108,7 +112,7 @@ export const projects: Project[] = [
       'publishes itself about a minute after every push to github',
     ],
     stack: 'typescript · react · tanstack start · vite+ · cloudflare workers · d1 (sqlite)',
-    code: 'https://github.com/eghanayem/personal-site',
+    code: 'https://github.com/eghanayem/site',
   },
   {
     name: 'tortes',
