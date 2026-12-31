@@ -47,19 +47,19 @@ export const currently: Role[] = [
     ],
   },
   {
-    what: 'peer mentor', place: 'peer mentoring center', icon: '/places/illinois.png', link: 'https://siebelschool.illinois.edu/peermentoringcenter/elias-ghanayem',
-    is: "a place in uiuc's computer science building where students can talk with other students about classes, clubs, internships and finding their way.",
-    points: [
-      'volunteer every week, helping students feel supported in and out of class',
-      'come chat in person: tuesdays from 6 to 8 pm on the first floor of siebel, room 1214, when the center is open',
-    ],
-  },
-  {
     what: 'tech and infrastructure committee member', place: 'b[u]ilt', icon: '/places/built.png', link: 'https://built-illinois.org/',
     is: "black, indigenous and latinx in tech, uiuc's chapter of colorstack, a national community for black and latinx computer science students. i'm a member of both.",
     points: [
       'helped map mexico city sinking from nasa radar data in one weekend, on a team of five at nasa space apps',
       'put live drawings on youtube for air canvas, our exhibit at engineering open house',
+    ],
+  },
+  {
+    what: 'peer mentor', place: 'peer mentoring center', icon: '/places/illinois.png', link: 'https://siebelschool.illinois.edu/peermentoringcenter/elias-ghanayem',
+    is: "a place in uiuc's computer science building where students can talk with other students about classes, clubs, internships and finding their way.",
+    points: [
+      'volunteer every week, helping students feel supported in and out of class',
+      'come chat in person: tuesdays from 6 to 8 pm on the first floor of siebel, room 1214, when the center is open',
     ],
   },
 ]
