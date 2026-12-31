@@ -5,10 +5,16 @@ My personal site, live at https://me.eghan.workers.dev. TanStack Start, React an
 The pixel drawings at the top are drawn in code. Their lit windows are Conway's Game of Life, and their color comes from
 the last song I played, film I watched or place I ate at.
 
+## How it works
+
+- [Architecture](docs/architecture.md): the parts, how live data and leaderboards work, how it's published
+- [Design notes](docs/design.md): why it's built this way, and what each choice cost
+- [Benchmarks](docs/benchmarks.md): how fast it is, and whether the clever parts helped
+
 ## Changing things
 
 - **Words, projects and links:** `src/content.ts`
-- **Blog posts:** one Markdown file each in `posts/`. Unfinished ones go in `posts/drafts/`, which never reaches the site
+- **Blog posts:** one Markdown file each in `posts/`. Unfinished ones go in `posts/drafts/`, which never reaches the site but can be read here on GitHub
 - **Pixel art:** `src/lib/scenes.ts`
 - **Games:** `public/games/`
 
@@ -21,7 +27,7 @@ npm install
 npm run dev
 ```
 
-It's built with [Vite+](https://viteplus.dev). `npm run check` looks for mistakes in the code, and `npm test` makes sure every tengen level can be finished and bad initials are caught.
+It's built with [Vite+](https://viteplus.dev). `npm run check` looks for mistakes in the code, and `npm test` makes sure every tengen level can be finished, bad initials are caught and the 404 can always be put back together. `npm run bench` measures the parts that do real work.
 
 `MONKEYTYPE_KEY=` is optional and shows my newest typing test instead of my best. If Spotify stops working, `src/server/listenbrainz.ts` can take over.
 

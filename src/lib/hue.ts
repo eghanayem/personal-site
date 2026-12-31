@@ -1,4 +1,9 @@
-/** The average color of an image, as a hue and saturation. Stronger colors count more. */
+/**
+ * The average color of an image, as a hue and saturation. Stronger colors count more.
+ *
+ * Hue is an angle, so averaging the numbers doesn't work: 350 and 10 are both red, but their middle, 180, isn't.
+ * Each pixel is treated as an arrow pointing at its hue instead, and the sum of the arrows points at the average.
+ */
 export async function hueOf(src: string) {
   const img = new Image()
   img.crossOrigin = 'anonymous'
@@ -13,7 +18,7 @@ export async function hueOf(src: string) {
   for (let i = 0; i < d.length; i += 4) {
     const [r, gr, b] = [d[i], d[i + 1], d[i + 2]]
     const max = Math.max(r, gr, b), k = max - Math.min(r, gr, b)
-    if (!k) continue
+    if (!k) continue // grays have no hue
     const h = ((max === r ? (gr - b) / k : max === gr ? 2 + (b - r) / k : 4 + (r - gr) / k) * Math.PI) / 3
     x += Math.cos(h) * k
     y += Math.sin(h) * k

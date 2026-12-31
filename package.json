@@ -8,6 +8,7 @@
     "preview": "vp preview",
     "check": "tsc --noEmit && vp lint src tests",
     "test": "vp test run",
+    "bench": "node scripts/bench.mjs",
     "live": "node scripts/live.mjs",
     "types": "wrangler types",
     "db:local": "wrangler d1 migrations apply DB --local",

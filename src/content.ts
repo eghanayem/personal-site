@@ -108,6 +108,7 @@ export const projects: Project[] = [
       'publishes itself about a minute after every push to github',
     ],
     stack: 'typescript · react · tanstack start · vite+ · cloudflare workers · d1 (sqlite)',
+    code: 'https://github.com/eghanayem/personal-site',
   },
   {
     name: 'tortes',

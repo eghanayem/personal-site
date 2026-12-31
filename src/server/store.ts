@@ -1,5 +1,8 @@
 import { env } from 'cloudflare:workers'
 
+// Small values that outlive a visit, each saved with the time. The callers decide how old is too old,
+// and keep showing the last good value when a service is down. See docs/architecture.md.
+
 export async function read<T>(key: string): Promise<{ value: T; saved: number } | null> {
   const row = await env.DB.prepare('SELECT value, saved FROM store WHERE key = ?').bind(key).first<{ value: string; saved: number }>()
   return row && { value: JSON.parse(row.value) as T, saved: row.saved }

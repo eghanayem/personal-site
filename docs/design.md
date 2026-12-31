@@ -1,0 +1,50 @@
+# Why it's built this way
+
+## The idea
+
+There are two sides to the site, on purpose. The main pages are minimal: one column, few words, details folded away until you ask. Around them is a maximal side: a channel menu, games, a skyline that plays the Game of Life, music, day and night. You can read the whole site and never touch the second half, and nothing in it gets in the way of the first.
+
+## Decisions
+
+### One hue colors everything
+Picking colors from a cover usually gives several that clash or can't be read. The site takes a single hue and strength from the picture, and the lightness of each color is fixed in CSS. Any cover works in both day and night, because only the hue changes.
+
+Hues sit on a circle, so they can't be averaged like plain numbers: the middle of 350° and 10° is red at 0°, not blue-green at 180°. `src/lib/hue.ts` adds them up as arrows instead, and stronger colors get longer arrows.
+
+### Pixel art is code, not pictures
+Both drawings are built from rectangles in `src/lib/scenes.ts`. That's what lets one drawing fade from day to night, light single windows and reflect itself in the lake. Every window is a cell in Conway's Game of Life. Left alone, that game usually settles down, so new lights are dropped in when the city gets too dark.
+
+*Cost:* moving a building means editing numbers. *Alternative:* image files, which would need a copy for every state.
+
+### The 404 plans its walk
+"Bring back the 404" moves the living squares back into the number. Which square goes where is a matching problem, and `src/lib/life.ts` solves it exactly with the Hungarian algorithm. Letting each square grab the nearest free spot is simpler, but the last ones get whatever is left.
+
+*Was it worth it?* A little. Over 60 pictures it cut the total walking by about 7%, and the longest walk from 9.0 squares to 7.9. It costs about 12 ms, once, on a click.
+
+### tengen draws the way through first
+Random walls can close a level off. The game picks a secret path from start to goal, then only adds walls that leave it open, so every level can be finished without having to test it.
+
+*Was it worth it?* Yes. Without the path, about 1 level in 10 can't be finished. The tests search each level without knowing the path, so they'd notice if this broke.
+
+### Levels fit the screen, but stay the same size
+A level takes the shape of the window and always covers the same area. A tall phone and a wide laptop get different levels that are about equally hard, which matters because they share a leaderboard.
+
+### No accounts
+A tengen run is a random id in your browser. The count survives closing the tab, and nobody hands over an email to play a small game. *Cost:* a new device or cleared browser starts at zero.
+
+### Old answers beat empty ones
+Four outside services means one of them will be down sometimes. Each answer is saved, and the last good one is shown if a service fails. Failures are saved for the feeds too, so a service that's down gets asked again later and not by every visitor.
+
+### Plain files for the menu and games
+The channel menu and games don't use React. The games came first, in high school, and the menu is based on [Wii.JS](https://github.com/andrewplus/Wii.JS), which has its own license. Keeping both in `public/` leaves them simple and keeps the two licenses apart. *Cost:* the gamepad exists twice, once for the menu and once for the main pages.
+
+### The email address isn't in the page
+It's stored scrambled and put together on a click. That's not security, only enough to skip the bots that collect addresses from pages.
+
+### Movement is optional
+If your device asks for less motion, animations are skipped, the skyline holds still and the 404 snaps into place. Sounds on the main pages are off until you turn them on.
+
+## Maybe later
+
+- A channel for each project on the menu
+- Longer walkthroughs of the projects

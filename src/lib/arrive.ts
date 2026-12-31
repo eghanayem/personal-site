@@ -22,6 +22,7 @@ export async function arrive(city: HTMLCanvasElement, skyline: Skyline) {
 
   const range = document.createRange()
   range.selectNodeContents(title)
+  // Measure where things end up first, then animate from full screen to there
   const c = city.getBoundingClientRect(), n = range.getBoundingClientRect()
   const w = name.offsetWidth, h = name.offsetHeight, big = Math.min((innerWidth * 0.72) / w, (innerHeight * 0.5) / h), small = n.width / w
   const place = (x: number, y: number, k: number) => `translate(${x}px, ${y}px) scale(${k})`

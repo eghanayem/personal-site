@@ -1,6 +1,9 @@
 import { env } from 'cloudflare:workers'
 import { isRude } from './initials'
 
+// Games run in the visitor's browser, so nothing they send is trusted by itself.
+// Each game starts a run here first, and its score has to fit what the run says. See docs/architecture.md.
+
 const SIZE = 5
 const DAY = 86_400_000
 const FASTEST_LEVEL = 1500 // no tengen level can be crossed in less time than this
@@ -52,7 +55,8 @@ export async function addScore(game: Game, { run, name, score }: Input) {
     return saved.meta.changes ? 'ok' : 'bad'
   }
 
-  // One score per game, and never more seconds than the game lasted
+  // One score per game, and never more seconds than the game lasted. Deleting the run is what makes it count once.
+  // The 2 extra seconds are for rounding and slow connections.
   if (!Number.isInteger(score) || (score as number) < 1) return 'bad'
   const played = await env.DB.prepare("DELETE FROM runs WHERE id = ? AND game = 'dodger' RETURNING started").bind(run).first<{ started: number }>()
   if (!played || (score as number) > (Date.now() - played.started) / 1000 + 2) return 'bad'

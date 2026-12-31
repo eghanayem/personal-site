@@ -9,6 +9,8 @@ const SHADE = [null, pair('#b3cbd6', '#241f4d'), pair('#7fa3b5', '#1b1a42'), pai
   pair('#35693c', '#0d1c30'), pair('#7d3d30', '#231735'), pair('#c3b99f', '#403c72'), pair('#4fa38c', '#2b5a68'), pair('#a3bcbd', '#3f4f7d'), pair('#79a67c', '#1c2c4c')];
 const LAWN = [pair('#7fb653', '#17303c'), pair('#71a94b', '#132a38'), pair('#ddd2b6', '#38365f')];
 const WINDOW = pair('#a5c3d0', '#24234f'), LAKE = pair('#4f9fc0', '#10153a');
+// A 4 x 4 checkerboard of thresholds. Comparing each pixel with its number mixes two colors without blending them,
+// which is how old games faked a smooth sky. The same grid dissolves one picture into the other.
 const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
 const starsAt = Array.from({ length: 46 }, () => [Math.floor(rand() * W), Math.floor(rand() * 34)]);
 const clouds = [[14, 8, 17], [96, 5, 22], [140, 13, 14]];
@@ -34,6 +36,7 @@ export function createSkyline(canvas: HTMLCanvasElement) {
   /* ---------- Conway's Game of Life, one cell per window ---------- */
   const CW = W / 2, CH = 30;
   let cells = Uint8Array.from({ length: CW * CH }, () => Math.random() < .38 ? 1 : 0);
+  // Cells are only on or off. `glow` follows them a little each frame, so windows fade instead of blinking.
   const glow = Float32Array.from(cells);
   const cell = (x: number, y: number) => (Math.floor(y / 2) % CH) * CW + Math.floor(x / 2);
   function generation() {
@@ -59,6 +62,7 @@ export function createSkyline(canvas: HTMLCanvasElement) {
     for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= size) dot(x, y);
   };
   const image = ctx.createImageData(W, H)
+  // While the picture changes, `before` is a copy of the old one and `fade` goes from 0 to 1
   let fade = 1, before: Uint8ClampedArray | null = null
   function draw() {
     const sky = SKY.map(p => mix(...p, t)), shade = SHADE.map(p => (p ? mix(...p, t) : []));
@@ -121,6 +125,7 @@ export function createSkyline(canvas: HTMLCanvasElement) {
     }
     run()
   }
+  // Stops asking for frames when the picture is off screen, the tab is hidden or the visitor wants less motion
   function run() { if (!raf && visible && !document.hidden && !still.matches) raf = requestAnimationFrame(frame) }
   function snap() { t = root.dataset.theme === 'night' ? 1 : 0; glow.set(cells); fade = 1; draw() }
   const settle = () => { if (still.matches) snap() }
@@ -143,6 +148,6 @@ export function createSkyline(canvas: HTMLCanvasElement) {
     /** Drops new lights where you click */
     light(x: number, y: number) { spark(Math.floor(x / 2), Math.min(CH - 1, Math.floor(y / 2)), 4); settle() },
     copyTo(other: HTMLCanvasElement | null) { mirror = other?.getContext('2d') ?? null; draw() },
-    stop() { cancelAnimationFrame(raf); raf = -1; watcher.disconnect(); document.removeEventListener('visibilitychange', run) },
+    stop() { cancelAnimationFrame(raf); raf = -1; /* not 0, so run() can't start again */ watcher.disconnect(); document.removeEventListener('visibilitychange', run) },
   }
 }

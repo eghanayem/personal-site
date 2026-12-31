@@ -17,6 +17,7 @@ function block(x: number, w: number, h: number, s: number, windows = true) {
 }
 const mast = (x: number, from: number, to: number, s = 5) => { for (let h = from; h < to; h++) put(x, SHORE - 1 - h, s); };
 
+// Random numbers that come out the same every time, so everyone sees the same city
 let seed = 7;
 export const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 for (let x = 0; x < W;) { const w = 5 + Math.floor(rand() * 6); block(x, w, 8 + Math.floor(rand() * 13), 1); x += w; }
