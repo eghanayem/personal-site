@@ -38,7 +38,7 @@ $ curl https://me.eghan.workers.dev/api/typing
 
 ## Testing
 
-`npm test` runs 34 tests, and all of them pass. `npm run coverage` shows how much of the code they reach.
+`npm test` runs 36 tests, and all of them pass. `npm run coverage` shows how much of the code they reach.
 
 | | Lines tested |
 | --- | --- |
@@ -69,7 +69,7 @@ How these were measured, and how far the site can grow, is in [performance and s
 
 - [Architecture](docs/architecture.md): the parts, how live data and leaderboards work, how it's published
 - [Design notes](docs/design.md): why it's built this way, and what each choice cost
-- [Performance and scaling](docs/performance.md): how fast the live site is, and what would give out first
+- [Performance and scaling](docs/performance.md): how fast the live site is, and what limits it
 - [Benchmarks](docs/benchmarks.md): how fast the code is, and whether the clever parts helped
 
 ## Changing things

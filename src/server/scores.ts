@@ -25,8 +25,9 @@ export async function startRun(game: Game, { run }: Input) {
   }
   const id = crypto.randomUUID()
   // Clears out abandoned runs on the way: a day for dodger!, half a year for tengen, where the count is meant to last
+  // Both look at `last`, which for dodger! is when the game started, so one index finds the old ones without reading the rest.
   await env.DB.batch([
-    env.DB.prepare("DELETE FROM runs WHERE (game = 'dodger' AND started < ?) OR (game = 'tengen' AND last < ?)").bind(now - DAY, now - 180 * DAY),
+    env.DB.prepare("DELETE FROM runs WHERE (game = 'dodger' AND last < ?) OR (game = 'tengen' AND last < ?)").bind(now - DAY, now - 180 * DAY),
     env.DB.prepare('INSERT INTO runs (id, started, game, last) VALUES (?, ?, ?, ?)').bind(id, now, game, now),
   ])
   return { run: id, done: 0 }

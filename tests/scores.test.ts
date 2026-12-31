@@ -74,3 +74,31 @@ test('the board shows the best five, and the two games are kept apart', async ()
   expect((await top('dodger')).map((row) => row.score)).toEqual([9, 8, 7, 5, 3])
   expect(await top('tengen')).toEqual([])
 })
+
+test('starting a game clears out abandoned ones and keeps the rest', async () => {
+  const abandoned = await startRun('dodger', {}), saved = await startRun('tengen', {})
+  later(86_400 * 2)
+  const playing = await startRun('dodger', {})
+  await startRun('dodger', {})
+  const left = env.DB.sqlite.prepare('SELECT id FROM runs').all().map((row) => row.id)
+  expect(left).not.toContain(abandoned.run)
+  expect(left).toEqual(expect.arrayContaining([saved.run, playing.run])) // tengen counts last half a year
+  later(86_400 * 181)
+  await startRun('dodger', {})
+  expect(env.DB.sqlite.prepare('SELECT id FROM runs').all()).toHaveLength(1)
+})
+
+test('nothing the games ask of the database reads a whole table', async () => {
+  const asked = new Set<string>(), prepare = env.DB.prepare
+  env.DB.prepare = (sql) => { asked.add(sql); return prepare(sql) }
+  const dodger = await startRun('dodger', {}), tengen = await startRun('tengen', {})
+  later(10)
+  await startRun('tengen', tengen); await finishLevel(tengen); await top('dodger')
+  await addScore('dodger', { ...dodger, name: 'ejg', score: 5 }); await addScore('tengen', { ...tengen, name: 'ejg' })
+  expect(asked.size).toBeGreaterThan(7)
+  for (const sql of asked) {
+    const values = Array<null>(sql.split('?').length - 1).fill(null)
+    const plan = env.DB.sqlite.prepare(`EXPLAIN QUERY PLAN ${sql}`).all(...values).map((row) => String(row.detail))
+    expect(plan.filter((step) => /^SCAN (?!CONSTANT)/.test(step)), sql).toEqual([])
+  }
+})

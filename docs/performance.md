@@ -36,4 +36,24 @@ The site runs on Cloudflare's free plan, which allows [100,000 worker requests a
 
 A visit to the home page uses 6 worker requests: the page, four cards and a film poster. It then checks the song twice a minute. A one minute visit is about 8, so the plan covers **roughly 12,000 visits a day**.
 
-**The games would reach a limit first.** Starting a game also clears out abandoned ones, and that cleanup reads every row in the `runs` table. With 2,000 games in the table, each new game reads 2,000 rows, so somewhere **around 2,000 to 3,000 games a day** would use up the day's reads. An index on the start time, or cleaning up less often, would fix it. At today's size it makes no difference.
+Going over a limit doesn't cost anything on this plan. Cloudflare returns errors until the count starts over at midnight UTC.
+
+### A bottleneck, found and fixed
+
+The games used to reach a limit long before the visitors did. Starting a game also clears out abandoned ones, and that cleanup read every row in the `runs` table. The more games in a day, the more each one cost, so about 2,200 games would have used up the day's reads.
+
+An index now takes the cleanup straight to the old rows (`migrations/0003_cleanup.sql`). Measured with D1's own row counts, with 5,000 games in the table:
+
+| Starting one game | Before | After |
+| --- | --- | --- |
+| Rows read by the cleanup | 5,000 | 2 |
+| Rows written for the new game | 2 | 3 |
+
+*What it cost:* keeping the index up to date takes one more written row per new game, and one more per tengen level. Written rows are now the first limit for the games:
+
+| | Rows written | Room for, in a day |
+| --- | --- | --- |
+| One game of dodger!, with its score saved | 7 | about 14,000 |
+| Ten levels of tengen, with the count saved | 26 | about 3,800 |
+
+A test checks that nothing the games ask of the database reads a whole table, so this can't quietly come back.
