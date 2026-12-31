@@ -1,5 +1,5 @@
 /* Based on assets/css/menu.css from Wii.JS by andrewplus, GPL-3.0. Changed December 30, 2026:
-   its images are replaced with CSS and SVG drawings, and the layout fits phones. */
+   its images, except the four border corners, are replaced with CSS and SVG drawings, and the layout fits phones. */
 @view-transition { navigation: auto; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #000; user-select: none; font-family: "Funnel Sans", sans-serif; }
@@ -65,14 +65,13 @@ button, a { font: inherit; color: inherit; border: 0; text-decoration: none; }
 /* A pointing hand while you're on the menu */
 html, button, a { cursor: url(cursor.svg) 12 4, pointer; }
 
-/* The channel looks like an old television: rounded black corners, a dark edge and faint lines */
-.splash-screen { overflow: hidden; background-color: #000; }
-.splash-screen::after {
-  content: ""; position: absolute; inset: 0; border-radius: 7vmin; pointer-events: none;
-  background: repeating-linear-gradient(#0000 0 2px, #0002 2px 4px), radial-gradient(ellipse at center, #0000 52%, #0009 100%);
-  box-shadow: 0 0 0 12vmin #000, inset 0 0 12vmin 2vmin #000c; transition: opacity 400ms ease;
+/* The channel looks like an old television: the curved black corners are the ones from Wii.JS */
+.tv {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 400ms ease, visibility 400ms; --corner: min(306px, 38vw) auto;
+  background: url(border-topleft.png) 0 0 / var(--corner) no-repeat, url(border-topright.png) 100% 0 / var(--corner) no-repeat, url(border-bottomleft.png) 0 100% / var(--corner) no-repeat, url(border-bottomright.png) 100% 100% / var(--corner) no-repeat;
 }
-.starting .splash-screen::after { opacity: 0; }
+.channel-splash .tv { opacity: 1; visibility: visible; }
+.channel-splash.starting .tv { opacity: 0; visibility: hidden; }
 
 /* The gamepad channel */
 .art.gamepad { background: #0b1030 url(gamepad.svg) 50% 24% / auto 62% no-repeat; }
