@@ -34,8 +34,11 @@ const Roles = ({ list }: { list: typeof currently }) => (
     {list.map((r) => (
       <li key={r.place}>
         {r.what} @ <a href={r.link}><img src={r.icon} alt="" width={18} height={18} />{r.place}</a>
-        <span>{r.is}</span>
-        <p>{r.line}</p>
+        <details>
+          <summary aria-label={`about ${r.place}`} />
+          <span>{r.is}</span>
+          <p>{r.line}</p>
+        </details>
       </li>
     ))}
   </ul>

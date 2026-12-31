@@ -32,7 +32,7 @@ function Outside() {
       </dl>
       <h2>other jobs</h2>
       <ul className="roles">
-        {otherJobs.map((job) => <li key={job.place}>{job.what} @ {job.place}{job.note && <span>{job.note}</span>}</li>)}
+        {otherJobs.map((job) => <li key={job.place}>{job.what} @ {job.link ? <a href={job.link}><img src={job.icon} alt="" width={18} height={18} />{job.place}</a> : job.place}{job.note && <span>{job.note}</span>}</li>)}
       </ul>
     </>
   )

@@ -18,22 +18,22 @@ export const currently: Role[] = [
   },
   {
     what: 'undergraduate researcher', place: 'saint lab', icon: '/places/illinois.png', link: 'https://mashfiqui-rabbi.github.io/',
-    is: 'a mobile health lab at uiuc that uses phones and watches to give people the right help at the right time.',
+    is: 'a mobile health lab at uiuc. it uses smartphones and watches to understand health behaviors and provide "the right intervention at the right time for the right person."',
     line: "i'm working on activity recognition: training a neural network to tell how someone is moving, then getting it to run on an apple watch. advised by mashfiqui rabbi.",
   },
   {
     what: 'tech and infrastructure committee', place: 'b[u]ilt', icon: '/places/built.png', link: 'https://built-illinois.org/',
     is: "black, indigenous and latinx in tech, uiuc's chapter of colorstack. it supports underrepresented students in computing.",
-    line: 'we made air canvas for engineering open house and project lago at nasa space apps.',
+    line: 'we made project lago at nasa space apps and air canvas for engineering open house.',
   },
 ]
 export const previously: Role[] = []
 
 // Jobs outside of tech, shown under "outside cs"
 export const otherJobs = [
-  { what: 'summer camp counselor', place: 'plainfield park district', note: 'two summers' },
-  { what: 'private event server', place: "hu's assisting", note: '' },
-  { what: 'crew member', place: 'little caesars', note: '' },
+  { what: 'summer camp counselor', place: 'plainfield park district', icon: '/places/plainfield-parks.png', link: 'https://www.plfdparks.org/', note: 'summers of 2025 and 2026' },
+  { what: 'private event server', place: "hu's assisting", icon: '', link: '', note: '' },
+  { what: 'crew member', place: 'little caesars', icon: '/places/little-caesars.png', link: 'https://littlecaesars.com/en-us/', note: '' },
 ]
 
 // Your latest place on Beli. Beli has no public feed, so this one is typed in.
@@ -93,7 +93,7 @@ export const projects: Project[] = [
     year: '2026',
     line: 'draw in the air with your hands, using a camera',
     when: 'spring 2026 · engineering open house · with a team from b[u]ilt',
-    about: 'a camera follows your fingers and draws where they go. my part was the live stream, so people could watch the drawings on youtube:',
+    about: 'a camera follows your fingers and draws where they go. my part was the live stream, which ran at the event so people could watch the drawings on youtube:',
     points: [
       'added live streaming to youtube',
       'reworked it after early versions froze and skipped, so the video stays smooth',
