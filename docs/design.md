@@ -4,6 +4,17 @@
 
 There are two sides to the site, on purpose. The main pages are minimal: one column, few words, details folded away until you ask. Around them is a maximal side: a channel menu, games, a skyline that plays the Game of Life, music, day and night. You can read the whole site and never touch the second half, and nothing in it gets in the way of the first.
 
+## The hard parts
+
+| Problem | What the site does | Result |
+| --- | --- | --- |
+| **Games run in the visitor's browser, so any score can be faked** | The server keeps its own record of every game and only accepts [a score that record allows](../src/server/scores.ts) | A made up score of 99,999 is refused |
+| **Random levels can be impossible** | tengen draws [a secret way through](../public/games/tengen/level.js) first, then adds only the walls that leave it open | 200 of 200 levels can be finished, up from 182 |
+| **Starting a game cost more with every game saved** | An [index](../migrations/0003_cleanup.sql) finds the old games without reading the rest | 2 rows read instead of 5,000 |
+| **Four outside services, and any of them can go down** | Every answer is [saved](../src/server/store.ts), and the last good one is shown until the service is back | The cards stay up when a service is down |
+| **The 404 falls apart and has to find its way back** | Every square is matched to a place with [the Hungarian algorithm](../src/lib/life.ts) | 7% less walking than sending each to the nearest spot |
+| **Any album cover has to give readable colors, day or night** | The page takes [one hue](../src/lib/hue.ts) from the cover and sets how light or dark each color is itself | One number colors the whole site |
+
 ## Decisions
 
 ### One hue colors everything
