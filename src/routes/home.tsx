@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { about, projects } from '../content'
+import { about, currently, previously, projects } from '../content'
 
 export const Route = createFileRoute('/home')({ component: Home })
 
@@ -8,7 +8,8 @@ function Home() {
     <>
       <p className="lead">{about.intro}</p>
       {about.more && <p>{about.more}</p>}
-      <h2>lately</h2>
+      <h2>currently</h2>
+      <Roles list={currently} />
       <dl>
         <div>
           <dt>building</dt>
@@ -23,6 +24,19 @@ function Home() {
           </div>
         )}
       </dl>
+      {previously.length > 0 && <><h2>previously</h2><Roles list={previously} /></>}
     </>
   )
 }
+
+const Roles = ({ list }: { list: typeof currently }) => (
+  <ul className="roles">
+    {list.map((r) => (
+      <li key={r.place}>
+        {r.what} @ <a href={r.link}><img src={r.icon} alt="" width={18} height={18} />{r.place}</a>
+        <span>{r.is}</span>
+        <p>{r.line}</p>
+      </li>
+    ))}
+  </ul>
+)

@@ -29,8 +29,10 @@ function Project(p: (typeof projects)[number]) {
                 ))}
               </ul>
             )}
+            {p.event && <p className="small"><a href={p.event.link}>{p.event.name}</a> is {p.event.is}</p>}
             <p className="small">{p.stack}</p>
             <p className="links">
+              {p.site && <a href={p.site}>see it live</a>}
               <a href={p.code}>view code</a>
             </p>
           </div>

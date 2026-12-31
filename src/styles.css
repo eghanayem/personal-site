@@ -82,6 +82,12 @@ h2 { font-size: 17px; font-weight: 600; margin: 32px 0 8px; }
 p { margin: 0 0 16px; text-wrap: pretty; }
 .lead { font-size: 20px; line-height: 1.5; }
 .todo { color: var(--muted); font-style: italic; }
+.roles { list-style: none; margin: 0; padding: 0; }
+.roles li { padding: 9px 0; border-top: 1px solid var(--line); }
+.roles a { white-space: nowrap; }
+.roles img { border-radius: 4px; margin: 0 5px 0 1px; vertical-align: -3px; }
+.roles span { display: block; color: var(--muted); font-size: 16px; }
+.roles p { margin: 4px 0 0; font-size: 16px; }
 dl { margin: 0; }
 dl > div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line); }
 dt { color: var(--muted); } dd { margin: 0; }

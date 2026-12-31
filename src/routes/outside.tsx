@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
-import { about, links } from '../content'
+import { about, links, otherJobs } from '../content'
 
 export const Route = createFileRoute('/outside')({
   head: () => ({ meta: [{ title: 'outside cs · elias ghanayem' }] }),
@@ -30,6 +30,10 @@ function Outside() {
           </dd>
         </div>
       </dl>
+      <h2>other jobs</h2>
+      <ul className="roles">
+        {otherJobs.map((job) => <li key={job.place}>{job.what} @ {job.place}{job.note && <span>{job.note}</span>}</li>)}
+      </ul>
     </>
   )
 }
