@@ -202,7 +202,8 @@ dialog::backdrop { background: none; }
 .post blockquote { margin: 0 0 16px; padding-left: 16px; border-left: 1px solid var(--line); }
 
 /* Arriving from the channel menu */
-.arriving { background: url(/menu/chicago-day.png) 50% 100% / cover; image-rendering: pixelated; }
+/* As tall as the window, so the picture is sized to that and not to the whole page */
+.arriving { height: 100dvh; overflow: hidden; background: url(/menu/chicago-day.png) 50% 100% / cover; image-rendering: pixelated; }
 .arriving[data-theme="night"] { background-image: url(/menu/chicago-night.png); }
 .arriving body { visibility: hidden; background: none; }
 .landing :is(h1, #city) { visibility: hidden; }
