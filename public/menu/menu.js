@@ -10,7 +10,7 @@ const wait = ms => new Promise(r => setTimeout(r, reduced ? 0 : ms));
 let theme; try { theme = localStorage.getItem('theme'); } catch {}
 document.documentElement.classList.toggle('night', theme ? theme === 'night' : matchMedia('(prefers-color-scheme: dark)').matches);
 
-$('channels').insertAdjacentHTML('beforeend', '<div class="channel-icon blank"></div>'.repeat(11));
+$('channels').insertAdjacentHTML('beforeend', '<div class="channel-icon blank"></div>'.repeat(9));
 
 // The big name is sized exactly like the site's own landing screen, so the hand-off lines up
 function fitName() {
@@ -19,10 +19,12 @@ function fitName() {
 }
 document.fonts.ready.then(fitName); addEventListener('resize', fitName);
 
-let busy = false;
-async function openChannel() {
+let busy = false, opened = $('channel'), game = '';
+async function openChannel(icon) {
   if (busy) return; busy = true;
-  const r = $('channel').getBoundingClientRect(), origin = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`;
+  opened = icon; game = icon.dataset.game || '';
+  splash.className = `splash-screen art ${game}`; $('bigname').textContent = icon.querySelector('.name').textContent; fitName();
+  const r = icon.getBoundingClientRect(), origin = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`;
   menu.style.transformOrigin = origin; splash.style.transformOrigin = origin;
   sounds.zip(); body.classList.add('channel-splash');
   await wait(900); busy = false; $('start').focus();
@@ -30,18 +32,30 @@ async function openChannel() {
 async function closeChannel() {
   if (busy || !body.classList.contains('channel-splash')) return; busy = true;
   sounds.back(); body.classList.remove('channel-splash');
-  await wait(900); busy = false; $('channel').focus();
+  await wait(900); busy = false; opened.focus();
 }
 async function start() {
   if (busy) return; busy = true;
   sounds.start(); music(false); body.classList.add('starting');
   await wait(500);
-  location.href = HOME + '#arrive';
+  if (!game) return void (location.href = HOME + '#arrive');
+  const frame = document.createElement('iframe');
+  frame.title = game; frame.src = `/games/${game}/index.html`;
+  frame.onload = () => { frame.contentWindow.focus(); frame.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape') quit(); }); };
+  $('play').append(frame); $('play').hidden = false; busy = false;
 }
-$('channel').addEventListener('click', openChannel); $('back').addEventListener('click', closeChannel); $('start').addEventListener('click', start);
-addEventListener('keydown', e => { if (e.key === 'Escape') closeChannel(); });
+// Leaving a game goes back to its channel's splash screen, then out to the menu
+async function quit() {
+  if ($('play').hidden || busy) return;
+  $('play').hidden = true; $('play').querySelector('iframe').remove();
+  body.classList.remove('starting'); music(true);
+  await closeChannel();
+}
+$('quit').addEventListener('click', quit);
+document.querySelectorAll('.occupied').forEach(icon => icon.addEventListener('click', () => openChannel(icon))); $('back').addEventListener('click', closeChannel); $('start').addEventListener('click', start);
+addEventListener('keydown', e => { if (e.key === 'Escape') $('play').hidden ? closeChannel() : quit(); });
 // Coming here with the browser's back button can restore the page mid-transition
-addEventListener('pageshow', e => { if (e.persisted) { body.className = ''; busy = false; } });
+addEventListener('pageshow', e => { if (e.persisted) { body.className = ''; busy = false; $('play').hidden = true; $('play').querySelector('iframe')?.remove(); } });
 
 // The visitor's own time and date
 function tick() {

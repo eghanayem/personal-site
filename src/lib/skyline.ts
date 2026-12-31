@@ -55,6 +55,9 @@ export function createSkyline(canvas: HTMLCanvasElement) {
   }
 
   let t = root.dataset.theme === 'night' ? 1 : 0, drift = 0 // t runs from 0 (day) to 1 (night)
+  const round = (r: number, size: number, dot: (x: number, y: number) => void) => {
+    for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= size) dot(x, y);
+  };
   const image = ctx.createImageData(W, H)
   let fade = 1, before: Uint8ClampedArray | null = null
   function draw() {
@@ -68,12 +71,12 @@ export function createSkyline(canvas: HTMLCanvasElement) {
     const blend = (x: number, y: number, c: RGB, a: number) => { if (x < 0 || x >= W || y < 0) return; const i = at(x, y) * 4; set(x, y, mix([px[i], px[i + 1], px[i + 2]], c, a)); };
     if (t > 0) starsAt.forEach(([x, y]) => blend(x, y, [235, 232, 255], t * .75));
     // The sun sinks as the moon comes up
-    const disc = (cx: number, cy: number, r: number, c: RGB, bite = false) => {
-      for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++)
-        if (x * x + y * y <= r * r + 1 && !(bite && (x - 3) ** 2 + (y + 2) ** 2 <= r * r) && cy + y < SHORE) set(cx + x, cy + y, c);
-    };
-    if (t < 1) disc(54, Math.round(10 + t * 60), 5, [255, 214, 92]);
-    if (t > 0) disc(136, Math.round(70 - t * 60), 5, [246, 236, 200], true);
+    if (t < 1) round(5, 26, (x, y) => { const cy = Math.round(10 + t * 60) + y; if (cy < SHORE) set(54 + x, cy, [255, 214, 92]); });
+    // A thick crescent, with the rest of the moon faintly showing so it reads as round
+    if (t > 0) round(6, 40, (x, y) => {
+      const cy = Math.round(70 - t * 60) + y;
+      if (cy < SHORE) blend(136 + x, cy, [246, 236, 200], (x - 3) ** 2 + (y + 2.5) ** 2 > 24 ? 1 : .09);
+    });
     if (t < 1) clouds.forEach(([x, y, w]) => [[3, w - 7], [1, w - 2], [0, w]].forEach(([o, len], row) => {
       for (let i = 0; i < len; i++) blend((x + o + i + Math.floor(drift)) % W, y + row, [255, 255, 255], .85 * (1 - t));
     }));

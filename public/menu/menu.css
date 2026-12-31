@@ -73,3 +73,14 @@ html, button, a { cursor: url(cursor.svg) 12 4, pointer; }
   box-shadow: 0 0 0 12vmin #000, inset 0 0 12vmin 2vmin #000c; transition: opacity 400ms ease;
 }
 .starting .splash-screen::after { opacity: 0; }
+
+/* The two games */
+.art.dodger { background-image: url(dodger.svg); image-rendering: auto; }
+.art.dodger .name { color: #111; text-shadow: 0 0 10px #fff, 0 0 4px #fff; }
+.art.tengen { background-image: url(tengen.svg); image-rendering: auto; }
+.play { position: absolute; inset: 0; z-index: 2; background: #0b1030; animation: appear 400ms ease; }
+.play[hidden] { display: none; }
+.play iframe { position: absolute; inset: 56px 0 0; width: 100%; height: calc(100% - 56px); border: 0; }
+.play button { position: absolute; top: 8px; right: 14px; padding: 9px 12px; color: #f0efe0; background: none; font-size: 17px; }
+.play button:hover, .play button:focus-visible { text-decoration: underline; outline: 0; }
+@keyframes appear { from { opacity: 0; } }
