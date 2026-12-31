@@ -1,0 +1,12 @@
+name: Something's broken
+description: A page, card or game isn't doing what it should
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened?, description: A picture helps if you have one. }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Where?, placeholder: "the projects page, tengen, the channel menu" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: What were you using?, placeholder: "iphone and safari, windows and chrome" }

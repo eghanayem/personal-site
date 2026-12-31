@@ -31,6 +31,7 @@ All 36 tests pass and reach [91% of the server code](docs/testing.md). The home 
 ## Learn more
 
 - [How it works](docs/architecture.md)
+- [A tour of the code](docs/code-tour.md)
 - [Why it's built this way](docs/design.md)
 - [Testing](docs/testing.md)
 - [Performance and scaling](docs/performance.md), and [benchmarks](docs/benchmarks.md)
@@ -38,12 +39,22 @@ All 36 tests pass and reach [91% of the server code](docs/testing.md). The home 
 
 ## Run it
 
+With [Node](https://nodejs.org) 26 ([older ones that work](docs/running.md#what-you-need)):
+
 ```
+git clone https://github.com/eghanayem/site.git
+cd site
 npm install
 npm run dev
 ```
 
-Then open http://127.0.0.1:3000. No keys needed: until Spotify is [connected](docs/running.md), it borrows the song from the live site.
+Then open http://127.0.0.1:3000. You don't need any keys or accounts. If something goes wrong, see [running and changing it](docs/running.md#if-something-goes-wrong).
+
+## Say something
+
+Found a bug, have an idea or want to know how a part works? [Open an issue](https://github.com/eghanayem/site/issues/new/choose). My email is at the bottom of [the site](https://me.eghan.workers.dev/home) if you'd rather write to me.
+
+And if you make the top five in [dodger!](https://me.eghan.workers.dev/games/dodger/index.html), your initials go on the board for everyone to see.
 
 ## License
 
