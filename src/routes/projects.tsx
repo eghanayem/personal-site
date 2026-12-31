@@ -30,6 +30,7 @@ function Project(p: (typeof projects)[number]) {
               </ul>
             )}
             {p.event && <p className="small"><a href={p.event.link}>{p.event.name}</a> is {p.event.is}</p>}
+            {p.aside && <p>{p.aside.before}<a href={p.aside.link}>{p.aside.words}</a>{p.aside.after}</p>}
             <p className="small">{p.stack}</p>
             {(p.site || p.code) && (
               <p className="links">

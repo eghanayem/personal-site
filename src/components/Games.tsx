@@ -55,12 +55,18 @@ export function Games() {
           }}
         />
       ) : (
-        <div className="console">
+        <div className="shelf"><div className="console">
           <Handheld />
           <div className="screen">
             <p>pick a game</p>
             {GAMES.map((g) => <button key={g.name} type="button" onClick={() => setPage(g.page)}>{g.name}</button>)}
           </div>
+        </div>
+        <p className="history">
+          talk about retro. i made these my sophomore year of high school, 2022 to 2023, after ap computer science principles.
+          they were my first personal projects. dodger! got so popular in my apush class that i got in trouble, because
+          everyone was playing it instead of learning history.
+        </p>
         </div>
       )}
     </dialog>

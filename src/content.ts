@@ -5,11 +5,11 @@ export const about = {
   intro: "hey, i'm elias. i'm a first-gen computer science student at {uiuc}, class of 2029, from plainfield, illinois.",
   more: "i build software and the systems behind it. i care most about work that helps people, including the infrastructure nobody sees but everybody relies on. i also like to fail. i get back up, learn from the mistake and try again, even when i'm the underdog.",
   into: 'agentic ai, backend and infrastructure, health tech, robotics and embedded systems', // whatever has your attention this month
-  looking: 'software engineering internships for summer 2027, in any industry', // leave empty once you have one
+  looking: 'software engineering internships for summer 2027', // leave empty once you have one
   story: [
-    "i played saxophone all through middle school and even won a jazz award. then i moved to a new high school that couldn't keep me on the band roster. programming met at the same time as band, so i took that instead and loved it. i joined byte club, the school's programming club, and went straight from member to president my junior year.",
-    "i already spent my time on discord, youtube and minecraft, and all of that is software. i knew then that software would change the world, and it's even clearer now.",
-    "my path to uiuc wasn't clear cut. i had accepted a spot in engineering undeclared, my second choice, before i got into computer science off the waitlist. that's an honor i don't want to waste.",
+    "i played saxophone all through middle school and even won a jazz award. then i moved to a new high school that couldn't keep me on the band roster. programming met at the same time as band, so i took that instead, and i loved it. i joined byte club, the programming club, and later became its president. that's still how i treat failure: take it as it is and adapt.",
+    "i already spent my time on discord, youtube and minecraft, and all of that is software. sophomore year i made two games, my first personal projects, and they showed me how cool programming could be. they live in the gamepad at the bottom of this page.",
+    "my path to uiuc wasn't clear cut either. i had accepted a spot in engineering undeclared, my second choice, when i got into computer science off the waitlist. i had just gotten off work at the park district. i waited until family dinner that night to read the email out loud to my family. being here is an honor i don't want to waste.",
     "software can seem scary in the age of ai. i think we have a responsibility to make it carefully and with good intentions.",
   ], // folded under "how i got here"
   outside: "i go to the gym, love shopping for vintage clothes and trying new foods, and i'm always listening to music. lately i've been racing people online in mario kart wii.", // a sentence or two about you when you're not at a computer
@@ -25,7 +25,6 @@ export const currently: Role[] = [
     points: [
       'build tools in six-week sprints on a team of four, for websites with 2 million page views a year',
       "worked on professor guide, a course and professor search made for uiuc's 60,000+ students",
-      'take on projects across the whole company, not just the newspaper',
     ],
   },
   {
@@ -61,13 +60,12 @@ export const previously: Role[] = [
     what: 'president', place: 'byte club', icon: '/places/byte-club.png', at: { place: 'plainfield north', icon: '/places/plainfield-north.png' },
     is: "my high school's programming club.",
     points: [
-      'went straight from member to president my junior year, without being an officer first',
       'led the club for two years with a team of 12 officers',
-      'doubled the club to 70+ members',
+      'started its instagram, the first social media it ever had, and got the club on the school news network, seen by 2,400+ students',
+      'that helped double the club to 70+ members',
       'ran its first ever fundraiser, a bake sale that raised more than $1,000',
       'that money helped pay for student-built arduino rovers, and later an arcade machine that plays games members made',
       'taught 10+ workshops in c++, java and python, and got seven rovers built and running',
-      'started its instagram and got the club on the school news, seen by 2,400+ students',
       'still advise the club today',
     ],
   },
@@ -86,7 +84,7 @@ export const otherJobs = [
 export const places: { name: string; score: string }[] = [
 ]
 
-type Project = { name: string; year: string; line: string; when: string; about: string; points: string[]; stack: string; code?: string; site?: string; event?: { name: string; is: string; link: string } }
+type Project = { name: string; year: string; line: string; when: string; about: string; points: string[]; stack: string; code?: string; site?: string; event?: { name: string; is: string; link: string }; aside?: { before: string; words: string; link: string; after: string } }
 export const projects: Project[] = [
   {
     name: 'tortes',
@@ -130,6 +128,7 @@ export const projects: Project[] = [
       'set up automatic tests and publishing to two hosts, azure and cloudflare',
     ],
     event: { name: 'nasa space apps', is: 'a free weekend hackathon held around the world, where teams answer challenges using open data from nasa and its partners.', link: 'https://www.spaceappschallenge.org/' },
+    aside: { before: 'the day before it started, i was there to ', words: 'ring the opening bell', link: 'https://www.instagram.com/p/DfsR3ydui8F/', after: ' at cboe global markets in chicago. it was friday the 13th. (is that good or bad luck?)' },
     stack: 'python · typescript · react · azure · cloudflare',
     code: 'https://github.com/BUILT-Illinois/built-to-last-nasa-space-apps-2026',
     site: 'https://built-to-last-6or.pages.dev',
