@@ -17,6 +17,8 @@ type Card = {
   explicit?: boolean
 }
 
+const ICONS = { song: '/places/spotify.png', film: '/places/letterboxd.svg', food: '/places/beli.png' }
+
 const plate =
   'data:image/svg+xml,' +
   encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 120"><path fill="#2f7d6b" d="M0 0h88v120H0z"/><circle cx="44" cy="60" r="30" fill="#fff"/><circle cx="44" cy="60" r="20" fill="none" stroke="#2f7d6b" stroke-width="2"/></svg>')
@@ -33,7 +35,7 @@ async function songCard(song: Song): Promise<Card> {
 async function filmCard(film: Film): Promise<Card> {
   const img = `/api/poster?for=${encodeURIComponent(film.link)}`
   return {
-    id: 'film', kicker: `last watched · ${longDate(film.watched).split(',')[0]}`, title: `${film.title.toLowerCase()} (${film.year})`,
+    id: 'film', kicker: `last watched · ${longDate(film.watched).split(',')[0].replace(/^(\w{3})\w*/, '$1')}`, title: `${film.title.toLowerCase()} (${film.year})`,
     detail: `${film.stars} on letterboxd`.trim(), link: film.link, img, ...(await color(img)),
   }
 }
@@ -88,7 +90,7 @@ export function Cards({ onColor }: { onColor: (h: number, s: number) => void }) 
         <img src={card.img} alt="" />
       </a>
       <div key={`n${card.id}`} className={`now${turn}`} aria-live="polite">
-        <span id="kicker" className={card.live ? 'live' : undefined}>{card.kicker}</span>
+        <span id="kicker" className={card.live ? 'live' : undefined}><img src={ICONS[card.id]} alt="" width={16} height={16} />{card.kicker}</span>
         <span className="name">
           <a id="title" href={card.link} target="_blank" rel="noopener">{card.title}</a>
           {card.explicit && <span id="explicit" role="img" aria-label="explicit">e</span>}
