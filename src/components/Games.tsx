@@ -28,6 +28,7 @@ export function Games() {
   const play = (next: string) => {
     if (zoom) return
     const s = dialog.current!.querySelector('.screen')!.getBoundingClientRect()
+    // 5% bigger than needed, so the screen's rounded corners end up outside the window
     const scale = Math.max(innerWidth / s.width, innerHeight / s.height) * 1.05
     setZoom(`translate(${innerWidth / 2 - s.left - s.width / 2}px, ${innerHeight / 2 - s.top - s.height / 2}px) scale(${scale})`)
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -63,6 +64,7 @@ export function Games() {
           onLoad={(e) => {
             const game = e.currentTarget.contentWindow
             game?.focus()
+            // Keys pressed inside the game don't reach this page, so listen for Escape in there too
             game?.addEventListener('keydown', (key) => { if (key.key === 'Escape') back() })
           }}
         />

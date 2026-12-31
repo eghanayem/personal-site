@@ -43,6 +43,7 @@ async function accessToken() {
   if (!signIn) throw new Error('not connected')
   try {
     const t = await askForToken({ grant_type: 'refresh_token', refresh_token: signIn.value })
+    // Counted as expired a minute early, so it can't run out halfway through a request
     await write('spotify-access', { token: t.access_token, until: Date.now() + (t.expires_in - 60) * 1000 })
     if (t.refresh_token) await write('spotify-refresh', t.refresh_token)
     return t.access_token
@@ -59,6 +60,7 @@ const tidy = (track: Track, playing: boolean): Song => ({
   artist: track.artists.map((a) => a.name).join(', '),
   explicit: track.explicit,
   link: track.external_urls.spotify,
+  // Covers are listed from biggest to smallest. The second to last is the middle size, sharp enough without being slow.
   cover: (track.album.images.at(-2) ?? track.album.images[0])?.url ?? '',
 })
 
@@ -91,6 +93,8 @@ export async function currentSong(): Promise<Song | null> {
 const COOKIE = 'spotify_state'
 
 export function startSignIn(request: Request) {
+  // A random value goes to Spotify and into a cookie. They have to match on the way back, which proves this browser
+  // started the sign-in and nobody was tricked into finishing someone else's.
   const state = crypto.randomUUID()
   const secure = new URL(request.url).protocol === 'https:' ? '; Secure' : ''
   const query = new URLSearchParams({ client_id: env.SPOTIFY_CLIENT_ID, response_type: 'code', redirect_uri: callback(request), scope: SCOPES, state })

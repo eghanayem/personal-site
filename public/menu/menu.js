@@ -34,6 +34,8 @@ async function closeChannel() {
   sounds.back(); body.classList.remove('channel-splash');
   await wait(900); busy = false; opened.focus();
 }
+// The site's own channel leaves for the site, which picks up the animation from #arrive (src/lib/arrive.ts).
+// The gamepad stays here and opens on top.
 async function start() {
   if (busy) return; busy = true;
   sounds.start(); music(false); body.classList.add('starting');
@@ -48,12 +50,14 @@ const pick = () => $('console').querySelector(`[data-game="${picked || 'dodger'}
 async function playGame(name) {
   if (busy) return; busy = true; picked = name;
   const con = $('console'), s = con.querySelector('.screen').getBoundingClientRect();
+  // 5% bigger than needed, so the screen's rounded corners end up outside the window
   const zoom = Math.max(innerWidth / s.width, innerHeight / s.height) * 1.05;
   con.style.transform = `translate(${innerWidth / 2 - s.left - s.width / 2}px, ${innerHeight / 2 - s.top - s.height / 2}px) scale(${zoom})`;
   $('shelf').classList.add('zoomed'); sounds.zip();
   await wait(550);
   const frame = document.createElement('iframe');
   frame.title = name; frame.src = `/games/${name}/index.html`;
+  // Keys pressed inside the game don't reach this page, so listen for Escape in there too
   frame.onload = () => { frame.contentWindow.focus(); frame.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape') quit(); }); };
   $('play').append(frame); $('quit').textContent = 'back to the gamepad'; busy = false;
 }

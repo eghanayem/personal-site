@@ -23,6 +23,7 @@ export async function typing(): Promise<Typing | null> {
   let now = saved?.value ?? null
   try {
     const old = now?.last
+    // The two are asked for together. If only the newest test fails, the old one is kept and the best score still updates.
     const [response, last] = await Promise.all([
       fetch(PROFILE, { headers: { 'User-Agent': 'personal-site' } }),
       lastTest().catch((error: Error) => { console.warn('monkeytype:', error.message); return old }),

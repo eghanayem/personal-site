@@ -25,6 +25,7 @@ export function Lost() {
     if (flying.current) return
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return land()
     const moves = plan(cells.current)
+    // The longest walk sets the pace: quicker ticks when it's far, but never too fast or slow to follow
     const far = Math.max(...moves.map((m) => m.steps)), tick = Math.min(70, Math.max(28, MORPH / Math.max(1, far)))
     let began = 0, shown = -1
     const walk = (time: number) => {
@@ -35,6 +36,7 @@ export function Lost() {
         shown = step
         const grid = new Uint8Array(W * H)
         for (const { x, y, dx, dy, steps } of moves) {
+          // Everyone moves one square per tick, so near squares arrive first and wait
           const t = steps ? Math.min(1, step / steps) : 1
           grid[Math.round(y + dy * t) * W + Math.round(x + dx * t)] = 1
         }

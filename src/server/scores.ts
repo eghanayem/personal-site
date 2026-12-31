@@ -24,6 +24,7 @@ export async function startRun(game: Game, { run }: Input) {
     if (old) return old
   }
   const id = crypto.randomUUID()
+  // Clears out abandoned runs on the way: a day for dodger!, half a year for tengen, where the count is meant to last
   await env.DB.batch([
     env.DB.prepare("DELETE FROM runs WHERE (game = 'dodger' AND started < ?) OR (game = 'tengen' AND last < ?)").bind(now - DAY, now - 180 * DAY),
     env.DB.prepare('INSERT INTO runs (id, started, game, last) VALUES (?, ?, ?, ?)').bind(id, now, game, now),
@@ -35,6 +36,7 @@ export async function startRun(game: Game, { run }: Input) {
 export async function finishLevel({ run }: Input) {
   if (typeof run !== 'string') return null
   const now = Date.now()
+  // The time check is inside the update itself, so sending many at once still counts only one
   await env.DB.prepare("UPDATE runs SET done = done + 1, last = ? WHERE id = ? AND game = 'tengen' AND last <= ?").bind(now, run, now - FASTEST_LEVEL).run()
   return env.DB.prepare("SELECT done FROM runs WHERE id = ? AND game = 'tengen'").bind(run).first<{ done: number }>()
 }

@@ -97,11 +97,13 @@ function joinRun() {
 
 function countLevel() {
   completed++;
+  // Each request waits for the one before it, so none are lost or out of order
   counting = counting.then(async function() {
     let answer = await Board.send("PATCH", { run: await Board.run });
     lastCount = answer.done;
   }).catch(function() {});
 }
+// The count the site has confirmed. completed goes up right away for the player, but only this one goes on the board.
 let lastCount = 0;
 
 function startGame() {

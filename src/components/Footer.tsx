@@ -9,6 +9,7 @@ declare const __COMMIT__: string
 const updated = new Date(__UPDATED__).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' }).toLowerCase()
 
 // The address is stored scrambled and only put together on a click, so bots reading the page never see it.
+// Each number is a letter's code XORed with KEY. Doing the same thing again gives the letter back.
 const MAIL = [114, 112, 127, 118, 121, 87, 126, 123, 123, 126, 121, 120, 126, 100, 57, 114, 115, 98]
 const KEY = 23
 

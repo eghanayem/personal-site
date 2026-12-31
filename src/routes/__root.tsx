@@ -9,6 +9,7 @@ import styles from '../styles.css?url'
 
 // Runs before anything is drawn: picks day or night so the page never flashes the wrong one,
 // and covers the page with the skyline when arriving from the channel menu.
+// If something goes wrong with that arrival, the page is uncovered after 4 seconds anyway.
 const FIRST = `(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('theme')}catch(e){}
 d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'night':'day');
 if(location.hash==='#arrive'){d.classList.add('arriving');setTimeout(function(){d.classList.remove('arriving')},4000)}})()`
@@ -64,6 +65,7 @@ const TABS = [
 ] as const
 
 function Site() {
+  // The page that has finished loading, not the one just clicked, so the animation waits for the new words
   const path = useRouterState({ select: (s) => s.resolvedLocation?.pathname ?? s.location.pathname })
   const first = useRef(path) // the page you land on doesn't animate, only the ones you switch to
   useEffect(() => {

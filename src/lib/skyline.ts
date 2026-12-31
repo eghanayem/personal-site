@@ -34,6 +34,7 @@ export function createSkyline(canvas: HTMLCanvasElement) {
   let LIT = hex('#ffd46b') // color of the lit windows
 
   /* ---------- Conway's Game of Life, one cell per window ---------- */
+  // Each cell covers 2 x 2 pixels, so the pattern is big enough to see
   const CW = W / 2, CH = 30;
   let cells = Uint8Array.from({ length: CW * CH }, () => Math.random() < .38 ? 1 : 0);
   // Cells are only on or off. `glow` follows them a little each frame, so windows fade instead of blinking.
@@ -86,6 +87,7 @@ export function createSkyline(canvas: HTMLCanvasElement) {
     }));
     for (let y = 0; y < SHORE; y++) for (let x = 0; x < W; x++) {
       const i = at(x, y); if (!solid[i]) continue;
+      // The auditorium has few windows, so they borrow light from a neighbor and never go fully dark
       const lit = scene === 'quad' ? Math.max(.25, glow[cell(x, y)], glow[cell((x + 2) % W, y)]) : glow[cell(x, y)];
       set(x, y, glass[i] ? mix(win, LIT, lit * t) : shade[solid[i]]);
     }
@@ -96,6 +98,8 @@ export function createSkyline(canvas: HTMLCanvasElement) {
     }
     // Lake Michigan: a rippling mirror of the rows above
     if (scene === 'chicago') for (let y = SHORE; y < H; y++) for (let x = 0; x < W; x++) {
+      // Each row of water copies the row three times as far above the shore, which squeezes the tall city into the short lake.
+      // The sine wave shifts rows sideways, more the closer they are to you.
       const d = y - SHORE, sx = Math.max(0, Math.min(W - 1, x + Math.round(Math.sin(d * 1.7 + drift * 1.5) * (d / 5))));
       const i = at(sx, SHORE - 1 - d * 3) * 4;
       set(x, y, mix(lake, [px[i], px[i + 1], px[i + 2]], .42 - d * .02));

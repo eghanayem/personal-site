@@ -32,6 +32,7 @@ const note =
   encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 66"><path fill="#8a6d3b" d="M0 0h66v66H0z"/><g fill="#fff"><circle cx="24" cy="46" r="7"/><path d="M27 16h4v30h-4zM31 16l14 8v7l-14-8z"/></g></svg>')
 
 const day = (when: string | number) => new Date(when).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toLowerCase()
+// 1st, 2nd, 3rd, 4th, but 11th, 12th and 13th
 const nth = (n: number) => n + (['th', 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] ?? 'th')
 
 async function raceCard(race: Race, mii: string): Promise<Card> {
@@ -56,6 +57,7 @@ async function songCard(song: Song): Promise<Card> {
   }
 }
 async function filmCard(film: Film): Promise<Card> {
+  // The browser keeps posters for a day. Adding the film's link to the address gives each film its own, so a new one shows right away.
   const img = `/api/poster?for=${encodeURIComponent(film.link)}`
   return {
     id: 'film', kicker: `last watched · ${longDate(film.watched).split(',')[0].replace(/^(\w{3})\w*/, '$1')}`, title: `${film.title.toLowerCase()} (${film.year})`,
@@ -83,6 +85,7 @@ export function Cards({ onColor }: { onColor: (h: number, s: number) => void }) 
     const listen = async () => {
       if (document.hidden) return
       const song = await get<Song>('/api/song')
+      // Same song as last time, so there's nothing to redraw
       if (!song || heard === song.link + song.playing) return
       heard = song.link + song.playing
       const c = await songCard(song)
@@ -98,6 +101,7 @@ export function Cards({ onColor }: { onColor: (h: number, s: number) => void }) 
   const card = cards[at]
   useEffect(() => {
     if (!card) return
+    // Every accent color in styles.css is worked out from these two numbers
     const style = document.documentElement.style
     style.setProperty('--h', String(card.h))
     style.setProperty('--s', `${card.s}%`)
@@ -107,6 +111,7 @@ export function Cards({ onColor }: { onColor: (h: number, s: number) => void }) 
   const flip = (step: number) => { setId(cards[(at + step + cards.length) % cards.length].id); setTurned(turned + 1) }
 
   if (!card) return <div className="cards" aria-hidden="true"><div className="waiting" /></div>
+  // The keys below make React replace the card instead of changing it, which plays the turning animation again
   const turn = turned ? ' turn' : ''
   return (
     <div className="cards">

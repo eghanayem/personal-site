@@ -148,7 +148,9 @@ function movePlayer() {
 function circleX(i) {
   // Each circle starts anywhere and sways from there. At an edge it turns back,
   // so there is no safe corner and none are wasted off screen.
+  // noise() gives smooth random numbers from 0 to 1, so circles drift instead of jumping
   let x = startXs[i] + (noise(xCoords[i]) - 0.5) * width * 2;
+  // Wrap into a space twice as wide as the screen, then fold the far half back over it. That fold is the turn at the edge.
   x = ((x % (width * 2)) + width * 2) % (width * 2);
   return x > width ? width * 2 - x : x;
 }

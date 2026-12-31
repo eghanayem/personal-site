@@ -1,9 +1,23 @@
 # elias ghanayem
 
-My personal site, live at https://me.eghan.workers.dev. TanStack Start, React and TypeScript, running on Cloudflare Workers.
+**My personal website: who I am, what I've built and what I'm into, in one place. Live at https://me.eghan.workers.dev.**
 
-The pixel drawings at the top are drawn in code. Their lit windows are Conway's Game of Life, and their color comes from
-the last song I played, film I watched or place I ate at.
+It's my experience, projects and hobbies on a few short pages, with a Wii-style menu and two playable games for anyone who wants to look around. It changes with me: the colors come from the last song I played or film I watched.
+
+**Who it's for**
+
+- **Recruiters and people who want to work together:** start with [the site](https://me.eghan.workers.dev/home), then [my projects](https://me.eghan.workers.dev/projects)
+- **Developers curious how it's made:** start with [how it works](#how-it-works)
+- **Anyone else:** start with [the channel menu](https://me.eghan.workers.dev/menu/) and play something
+
+**What's worth a look**
+
+- Pixel art of Chicago and the UIUC main quad, drawn in code, with windows that play Conway's Game of Life
+- Live data from Spotify, Letterboxd, Monkeytype and Retro Rewind that keeps showing the last answer when a service is down
+- Two games from high school, with leaderboards that check every score on the server
+- A 404 page that falls apart and can be put back together
+
+Built with TypeScript, React and TanStack Start, running on Cloudflare Workers with a D1 (SQLite) database.
 
 ## How it works
 
