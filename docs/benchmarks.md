@@ -32,6 +32,16 @@ The 404 numbers are averages over 60 pictures, and planning had the shorter long
 
 Fonts, pictures and the games' p5.js are extra.
 
+## The leaderboard as it grows
+
+| Scores saved | Finding the top five |
+| --- | --- |
+| 100 | 0.01 ms |
+| 10,000 | under 0.01 ms |
+| 1,000,000 | under 0.01 ms |
+
+It doesn't slow down, because an index keeps the scores in order and the site only reads the first five. This is SQLite in memory on a laptop, with the same tables and query as the real one. The live times are in [performance and scaling](performance.md).
+
 ## Examples
 
 Ask the live site what it knows:

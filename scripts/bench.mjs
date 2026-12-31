@@ -62,6 +62,18 @@ show('  making a random level', time(500, (i) => makeLevel(...SCREENS[i % 4].sli
 const tally = (path) => { let good = 0; for (let i = 0; i < 200; i++) good += makeLevel(...SCREENS[i % 4].slice(1), true, path).finishable; return good }
 console.log(`  levels that can be finished: ${tally(true)} of 200 with the secret path, ${tally(false)} of 200 without it`)
 
+/* The leaderboard as it grows, with the site's own tables and the same queries as src/server/scores.ts */
+const { fakeD1 } = await import('../tests/helpers/d1.ts')
+console.log('\nthe leaderboard as it grows (sqlite, in memory)')
+for (const rows of [100, 10_000, 1_000_000]) {
+  const { sqlite } = fakeD1()
+  const many = (count, sql) => sqlite.exec(`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < ${count}) ${sql}`)
+  many(rows, "INSERT INTO scores (name, score, made, game) SELECT 'abc', abs(random() % 300), i, 'dodger' FROM n")
+  const best = sqlite.prepare("SELECT name, score FROM scores WHERE game = 'dodger' ORDER BY score DESC, made LIMIT 5")
+  show(`  top five of ${rows.toLocaleString('en-US')} scores`, time(200, () => best.all()))
+  sqlite.close()
+}
+
 /* What a visitor downloads */
 const files = (folder) => readdirSync(folder, { recursive: true }).map((f) => join(folder, f)).filter((f) => statSync(f).isFile())
 const kb = (list) => `${(list.reduce((sum, f) => sum + gzipSync(readFileSync(f)).length, 0) / 1024).toFixed(1)} KB`
