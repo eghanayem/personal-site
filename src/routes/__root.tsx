@@ -56,7 +56,7 @@ function Shell({ children }: { children: ReactNode }) {
 }
 
 const TABS = [
-  { to: '/', name: 'home' },
+  { to: '/home', name: 'home' },
   { to: '/projects', name: 'projects' },
   { to: '/writing', name: 'writing' },
   { to: '/outside', name: 'outside cs' },
@@ -76,7 +76,7 @@ function Site() {
         <nav aria-label="main">
           <SoundButton />
           {TABS.map((tab) => (
-            <Link key={tab.to} to={tab.to} resetScroll={false} activeOptions={{ exact: tab.to === '/' }}>
+            <Link key={tab.to} to={tab.to} resetScroll={false}>
               {tab.name}
             </Link>
           ))}

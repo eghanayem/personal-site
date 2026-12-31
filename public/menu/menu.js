@@ -2,7 +2,7 @@
 // no jQuery, original sounds, a Start button that opens the site, a live clock.
 const $ = id => document.getElementById(id);
 const body = document.body, menu = document.querySelector('.main-menu'), splash = document.querySelector('.splash-screen');
-const HOME = '/';
+const HOME = '/home';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => new Promise(r => setTimeout(r, reduced ? 0 : ms));
 

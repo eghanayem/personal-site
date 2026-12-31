@@ -6,7 +6,7 @@ const EASE = 'cubic-bezier(.5, 0, .2, 1)', TIME = 1100
 export async function arrive(city: HTMLCanvasElement, skyline: Skyline) {
   const root = document.documentElement
   if (location.hash !== '#arrive') return
-  history.replaceState(history.state, '', '/')
+  history.replaceState(history.state, '', '/home')
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return root.classList.remove('arriving')
   await document.fonts.ready
   scrollTo(0, 0)

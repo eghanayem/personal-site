@@ -82,15 +82,8 @@ export function Cards({ onColor }: { onColor: (h: number, s: number) => void }) 
 
   if (!card) return <div className="cards" aria-hidden="true"><div className="waiting" /></div>
   const turn = turned ? ' turn' : ''
-  const arrow = (step: -1 | 1) =>
-    cards.length > 1 && (
-      <button className="flip" type="button" aria-label={`${step < 0 ? 'previous' : 'next'}: song, film or food`} onClick={() => flip(step)}>
-        {step < 0 ? '‹' : '›'}
-      </button>
-    )
   return (
     <div className="cards">
-      {arrow(-1)}
       <a id="cover" key={`c${card.id}`} className={(card.id === 'song' ? 'square' : '') + turn} href={card.link} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
         <img src={card.img} alt="" />
       </a>
@@ -102,7 +95,12 @@ export function Cards({ onColor }: { onColor: (h: number, s: number) => void }) 
         </span>
         <span id="detail">{card.detail}</span>
       </div>
-      {arrow(1)}
+      {cards.length > 1 && (
+        <div className="flip">
+          <button type="button" aria-label="previous: song, film or food" onClick={() => flip(-1)}>‹</button>
+          <button type="button" aria-label="next: song, film or food" onClick={() => flip(1)}>›</button>
+        </div>
+      )}
     </div>
   )
 }

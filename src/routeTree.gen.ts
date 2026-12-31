@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CallbackRouteImport } from './routes/callback'
 import { Route as ConnectRouteImport } from './routes/connect'
+import { Route as HomeRouteImport } from './routes/home'
 import { Route as OutsideRouteImport } from './routes/outside'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
@@ -35,6 +36,11 @@ const CallbackRoute = CallbackRouteImport.update({
 const ConnectRoute = ConnectRouteImport.update({
   id: '/connect',
   path: '/connect',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OutsideRoute = OutsideRouteImport.update({
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/callback': typeof CallbackRoute
   '/connect': typeof ConnectRoute
+  '/home': typeof HomeRoute
   '/outside': typeof OutsideRoute
   '/projects': typeof ProjectsRoute
   '/rss.xml': typeof RssDotxmlRoute
@@ -101,6 +108,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/callback': typeof CallbackRoute
   '/connect': typeof ConnectRoute
+  '/home': typeof HomeRoute
   '/outside': typeof OutsideRoute
   '/projects': typeof ProjectsRoute
   '/rss.xml': typeof RssDotxmlRoute
@@ -116,6 +124,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/callback': typeof CallbackRoute
   '/connect': typeof ConnectRoute
+  '/home': typeof HomeRoute
   '/outside': typeof OutsideRoute
   '/projects': typeof ProjectsRoute
   '/rss.xml': typeof RssDotxmlRoute
@@ -132,6 +141,7 @@ export interface FileRouteTypes {
     | '/'
     | '/callback'
     | '/connect'
+    | '/home'
     | '/outside'
     | '/projects'
     | '/rss.xml'
@@ -146,6 +156,7 @@ export interface FileRouteTypes {
     | '/'
     | '/callback'
     | '/connect'
+    | '/home'
     | '/outside'
     | '/projects'
     | '/rss.xml'
@@ -160,6 +171,7 @@ export interface FileRouteTypes {
     | '/'
     | '/callback'
     | '/connect'
+    | '/home'
     | '/outside'
     | '/projects'
     | '/rss.xml'
@@ -175,6 +187,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CallbackRoute: typeof CallbackRoute
   ConnectRoute: typeof ConnectRoute
+  HomeRoute: typeof HomeRoute
   OutsideRoute: typeof OutsideRoute
   ProjectsRoute: typeof ProjectsRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
@@ -207,6 +220,13 @@ declare module '@tanstack/react-router' {
       path: '/connect'
       fullPath: '/connect'
       preLoaderRoute: typeof ConnectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/outside': {
@@ -279,6 +299,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CallbackRoute: CallbackRoute,
   ConnectRoute: ConnectRoute,
+  HomeRoute: HomeRoute,
   OutsideRoute: OutsideRoute,
   ProjectsRoute: ProjectsRoute,
   RssDotxmlRoute: RssDotxmlRoute,
