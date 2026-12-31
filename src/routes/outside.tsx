@@ -37,7 +37,7 @@ function Outside() {
         <div>
           <dt>typing</dt>
           <dd>
-            <Place place={typing ? `${typing.wpm} wpm` : 'eghan'} icon="/places/monkeytype.png" link={links.monkeytype} /> on monkeytype
+            <Place place={typing ? `${typing.wpm} wpm` : 'eghan'} icon="/places/monkeytype.svg" link={links.monkeytype} /> on monkeytype
             {typing && <small>best 15 seconds, {typing.acc}% accurate</small>}
           </dd>
         </div>

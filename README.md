@@ -30,7 +30,7 @@ Why these were hard is in the [design notes](docs/design.md#the-hard-parts).
 
 ## Results
 
-GitHub [runs all 37 tests](https://github.com/eghanayem/site/actions/workflows/tests.yml) on every push. A few of them:
+GitHub [runs all 38 tests](https://github.com/eghanayem/site/actions/workflows/tests.yml) on every push. A few of them:
 
 ```
 ✓ a dodger! score higher than the seconds played is refused

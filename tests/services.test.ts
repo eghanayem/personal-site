@@ -26,6 +26,7 @@ beforeEach(() => {
     if (url.includes('letterboxd')) return new Response(FEED)
     if (url.includes('racestats')) return Response.json({ recentRaces: [lastRace] })
     if (url.includes('rwfc')) return Response.json(player)
+    if (url.includes('results/last')) return Response.json({ data: { wpm: 121.6, acc: 95.2, mode: 'time', mode2: '30', timestamp: 3 } })
     return Response.json({ data: { personalBests: { time: { 15: [{ wpm: 100.4, acc: 97.6, timestamp: 1 }, { wpm: 146.2, acc: 100, timestamp: 2 }] } } } })
   })
   return () => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks() }
@@ -55,7 +56,13 @@ test('the race links to its own page, unless the room was private', async () => 
   expect((await wii())?.race?.link).toBeUndefined()
 })
 
-test('the fastest typing test is the one shown', async () => expect(await typing()).toMatchObject({ wpm: 146, acc: 100 }))
+test('the fastest typing test is the one shown', async () => expect(await typing()).toMatchObject({ wpm: 146, acc: 100, last: null }))
+
+test('with a key, the newest typing test comes along too', async () => {
+  Object.assign(env, { MONKEYTYPE_KEY: 'test' })
+  try { expect(await typing()).toMatchObject({ wpm: 146, last: { wpm: 122, acc: 95, seconds: '30', when: 3 } }) }
+  finally { delete (env as { MONKEYTYPE_KEY?: string }).MONKEYTYPE_KEY }
+})
 
 test('a song from listenbrainz always has a link', () => {
   const song = { track_name: 'a song', artist_name: 'someone' }

@@ -17,8 +17,8 @@ type Card = {
   explicit?: boolean
 }
 
-const ORDER: Card['id'][] = ['song', 'race', 'typing', 'film', 'food']
-const ICONS = { song: '/places/spotify.png', race: '/places/wii.png', typing: '/places/monkeytype.png', film: '/places/letterboxd.svg', food: '/places/beli.png' }
+const ORDER: Card['id'][] = ['song', 'film', 'typing', 'race', 'food']
+const ICONS = { song: '/places/spotify.png', race: '/places/wii.png', typing: '/places/monkeytype.svg', film: '/places/letterboxd.svg', food: '/places/beli.png' }
 
 const plate =
   'data:image/svg+xml,' +
@@ -65,7 +65,7 @@ async function filmCard(film: Film): Promise<Card> {
   }
 }
 
-/** Song, race, typing test, film and food, one at a time. The one showing gives the site its color. */
+/** Song, film, typing test, race and food, one at a time. The one showing gives the site its color. */
 export function Cards({ onColor }: { onColor: (h: number, s: number) => void }) {
   const [cards, setCards] = useState<Card[]>(
     places[0] ? [{ id: 'food', kicker: 'last ate at', title: places[0].name, detail: `${places[0].score} on beli`, link: links.beli, img: plate, h: 166, s: 45 }] : [],
