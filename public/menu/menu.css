@@ -63,7 +63,8 @@ button, a { font: inherit; color: inherit; border: 0; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 
 /* A pointing hand while you're on the menu */
-html, button, a { cursor: url(cursor.svg) 12 4, pointer; }
+/* The hand is from Wii Homebrew Cursors by drmr, public domain: wiibrew.org/wiki/Wii_Homebrew_Cursors */
+html, button, a { cursor: url(cursor.png) 12 7, pointer; }
 
 /* The channel looks like an old television: the curved black corners are the ones from Wii.JS */
 .tv {
