@@ -22,7 +22,7 @@ function Outside() {
           </dd>
         </div>
         <div><dt>typing</dt><dd><Place place="eghan" icon="/places/monkeytype.svg" link={links.monkeytype} /> on monkeytype</dd></div>
-        <div><dt>racing</dt><dd><Place place="3526-5399-9859" icon="/places/wii.png" link={links.wii} /> on mario kart wii</dd></div>
+        <div><dt>racing</dt><dd><Place place="3526-5399-9859" icon="/places/wii.png" link={links.wii} /> on retro rewind (mario kart wii)</dd></div>
       </dl>
       <h2>other jobs</h2>
       <ul className="roles">

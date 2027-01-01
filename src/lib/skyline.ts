@@ -5,8 +5,8 @@ const pair = (day: string, night: string): [RGB, RGB] => [hex(day), hex(night)]
 const mix = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const SKY = [pair('#8fcdea', '#0b1030'), pair('#a9daee', '#141742'), pair('#c4e6f0', '#232056'), pair('#e0eff0', '#3a2a66'), pair('#f5efdf', '#573469')];
 const SHADE = [null, pair('#b3cbd6', '#241f4d'), pair('#7fa3b5', '#1b1a42'), pair('#5b8299', '#131435'), pair('#dcebee', '#3b3a72'), pair('#48697d', '#6b6aa0'), pair('#a3c3d1', '#3b3a72'),
-  pair('#a9583f', '#33203f'), pair('#e9e0cb', '#5a5490'), pair('#56697a', '#1c1f45'), pair('#7f9aa0', '#2e3b66'), pair('#4d8a45', '#14283c'), pair('#7db557', '#1f3b4c'), pair('#3f332d', '#0e0d26'),
-  pair('#35693c', '#0d1c30'), pair('#7d3d30', '#231735'), pair('#c3b99f', '#403c72'), pair('#4fa38c', '#2b5a68'), pair('#a3bcbd', '#3f4f7d'), pair('#79a67c', '#1c2c4c')];
+  pair('#a9583f', '#33203f'), pair('#e9e0cb', '#5a5490'), pair('#56697a', '#1c1f45'), pair('#6f8f86', '#2b3f60'), pair('#4d8a45', '#14283c'), pair('#7db557', '#1f3b4c'), pair('#3f332d', '#0e0d26'),
+  pair('#35693c', '#0d1c30'), pair('#7d3d30', '#231735'), pair('#c3b99f', '#403c72'), pair('#4fa38c', '#2b5a68'), pair('#94b0a5', '#3b5575'), pair('#79a67c', '#1c2c4c')];
 const LAWN = [pair('#7fb653', '#17303c'), pair('#71a94b', '#132a38'), pair('#ddd2b6', '#38365f')];
 const WINDOW = pair('#a5c3d0', '#24234f'), LAKE = pair('#4f9fc0', '#10153a');
 // A 4 x 4 checkerboard of thresholds. Comparing each pixel with its number mixes two colors without blending them,

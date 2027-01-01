@@ -122,17 +122,16 @@ tree(48, 59, [[0, -14, 6], [-3, -10, 5], [3, -9, 5]]); tree(137, 59, [[0, -13, 6
 tree(33, 59, [[0, -22, 8], [-6, -16, 7], [6, -15, 7], [0, -12, 7]]); tree(152, 59, [[0, -23, 8], [-6, -16, 7], [6, -15, 7], [0, -12, 7]]);
 tree(10, 59, [[0, -36, 10], [-9, -27, 10], [9, -27, 9], [-2, -18, 11], [10, -17, 8]], 3); tree(174, 59, [[0, -37, 10], [9, -27, 10], [-9, -27, 9], [2, -18, 11], [-10, -17, 8]], 3);
 
-// The lawn, back to front: mown stripes, crossing paths that widen toward you, and a few people
+// The lawn, back to front. The real quad has no walk straight up to the doors. Near the building two walks slant in
+// and meet one that runs side to side, and closer to you two long ones cross in a wide X.
 export const lawn = Array.from({ length: (H - SHORE) * W }, (_, i) => {
-  // d is how many rows toward you, off is how far from the center, and w is how wide the paths are by then
-  const x = i % W, d = Math.floor(i / W), off = x - 91.5, w = .7 + d * .42;
-  if (d === 0 || d === 12) return 2;
-  if (Math.abs(off) < 2.5 + d * .1 && d < 4) return 2;
-  // The two crossing paths. They meet 4 rows down, and are 13 pixels farther apart on each side for every row away from there.
-  if (d > 1 && Math.abs(Math.abs(off) - Math.abs(d - 4) * 13) < w * 6.2 - 2) return 2;
-  // Stripes get wider toward you too. Adding 400 keeps the number positive, so left and right alternate the same way.
-  const stripe = Math.floor((off / (1 + d * .16) + 400) / 11) % 2;
-  return stripe;
+  // d is how many rows toward you, off is how far from the center, and far is the same from 0 to 1
+  const x = i % W, d = Math.floor(i / W), off = x - 91.5, far = Math.abs(off) / 92;
+  if (d === 3 || d === Math.round(2.4 - far * 2.2)) return 2;
+  // The X, as its two far arms and its two near ones. Near ones drop faster and get wider, because they come toward you.
+  if (Math.abs(d - (8 - far * 3)) < .8 || Math.abs(d - (8 + far * 6)) < 1 + far) return 2;
+  // Mown stripes. Adding 400 keeps the number positive, so left and right alternate the same way.
+  return Math.floor((off / (1 + d * .16) + 400) / 11) % 2;
 });
 const people: [number, number, string][] = [[66, 61, '#f2f0e8'], [71, 62, '#e8743b'], [118, 61, '#3f5fae'], [33, 66, '#e8743b'], [37, 66, '#f2f0e8'], [146, 65, '#f0c84b'], [124, 67, '#3f5fae']]
 export const PEOPLE = people.map(([x, y, c]) => ({ x, y, shirt: hex(c) }))
