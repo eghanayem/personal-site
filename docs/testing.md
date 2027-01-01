@@ -1,6 +1,6 @@
 # Testing
 
-`npm test` runs 38 tests, and all of them pass. `npm run coverage` shows how much of the code they reach.
+`npm test` runs 40 tests, and all of them pass. `npm run coverage` shows how much of the code they reach.
 
 GitHub runs both, checks the code for mistakes and makes sure it builds [on every push](https://github.com/eghanayem/site/actions/workflows/tests.yml). The steps are in [tests.yml](../.github/workflows/tests.yml).
 

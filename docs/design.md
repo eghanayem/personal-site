@@ -54,6 +54,9 @@ The channel menu and games don't use React. The games came first, in high school
 ### The email address isn't in the page
 It's stored scrambled and put together on a click. That's not security, only enough to skip the bots that collect addresses from pages.
 
+### Project pages are plain
+Each project has its own page, without the skyline or the cards, because a recruiter who opens one came to read about the work. On team projects the parts I built are marked, so nobody has to guess.
+
 ### Movement is optional
 If your device asks for less motion, animations are skipped, the skyline holds still and the 404 snaps into place.
 
@@ -63,4 +66,3 @@ The main pages are silent. The channel menu, the gamepad and its games make soun
 ## Maybe later
 
 - A channel for each project on the menu
-- Longer walkthroughs of the projects

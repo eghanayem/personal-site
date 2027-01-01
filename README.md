@@ -30,7 +30,7 @@ Why these were hard is in the [design notes](docs/design.md#the-hard-parts).
 
 ## Results
 
-GitHub [runs all 38 tests](https://github.com/eghanayem/site/actions/workflows/tests.yml) on every push. A few of them:
+GitHub [runs all 40 tests](https://github.com/eghanayem/site/actions/workflows/tests.yml) on every push. A few of them:
 
 ```
 ✓ a dodger! score higher than the seconds played is refused
@@ -38,7 +38,7 @@ GitHub [runs all 38 tests](https://github.com/eghanayem/site/actions/workflows/t
 ✓ letterboxd is asked once, then remembered, then kept when the service is down
 ✓ nobody else's account can be connected
 ✓ every tengen level can be finished on a phone
-  Tests  37 passed (37)
+  Tests  40 passed (40)
 ```
 
 What the live site answers:

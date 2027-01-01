@@ -60,7 +60,8 @@ Only the account in `OWNER` can connect. Sign-ins last 6 months, then it's `/con
 
 ## Changing things
 
-- **Words, projects and links:** `src/content.ts`
+- **Words and links:** `src/content.ts`
+- **Projects:** `src/projects.ts`. Pictures go in `public/projects/`, 1200 by 750
 - **Blog posts:** one Markdown file each in `posts/`. Unfinished ones go in `posts/drafts/`, which stays on your computer and never reaches the site or GitHub. `posts/drafts/_example.md` shows how one starts
 - **Pixel art:** `src/lib/scenes.ts`
 - **Games:** `public/games/`

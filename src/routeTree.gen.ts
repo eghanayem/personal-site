@@ -14,7 +14,6 @@ import { Route as CallbackRouteImport } from './routes/callback'
 import { Route as ConnectRouteImport } from './routes/connect'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as OutsideRouteImport } from './routes/outside'
-import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as ApiFilmRouteImport } from './routes/api/film'
 import { Route as ApiPosterRouteImport } from './routes/api/poster'
@@ -22,6 +21,8 @@ import { Route as ApiScoresRouteImport } from './routes/api/scores'
 import { Route as ApiSongRouteImport } from './routes/api/song'
 import { Route as ApiTypingRouteImport } from './routes/api/typing'
 import { Route as ApiWiiRouteImport } from './routes/api/wii'
+import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
+import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 import { Route as WritingIndexRouteImport } from './routes/writing.index'
 import { Route as WritingSlugRouteImport } from './routes/writing.$slug'
 
@@ -48,11 +49,6 @@ const HomeRoute = HomeRouteImport.update({
 const OutsideRoute = OutsideRouteImport.update({
   id: '/outside',
   path: '/outside',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsRoute = ProjectsRouteImport.update({
-  id: '/projects',
-  path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RssDotxmlRoute = RssDotxmlRouteImport.update({
@@ -90,6 +86,16 @@ const ApiWiiRoute = ApiWiiRouteImport.update({
   path: '/api/wii',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
+  id: '/projects/',
+  path: '/projects/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
+  id: '/projects/$slug',
+  path: '/projects/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WritingIndexRoute = WritingIndexRouteImport.update({
   id: '/writing/',
   path: '/writing/',
@@ -107,7 +113,6 @@ export interface FileRoutesByFullPath {
   '/connect': typeof ConnectRoute
   '/home': typeof HomeRoute
   '/outside': typeof OutsideRoute
-  '/projects': typeof ProjectsRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/api/film': typeof ApiFilmRoute
   '/api/poster': typeof ApiPosterRoute
@@ -115,7 +120,9 @@ export interface FileRoutesByFullPath {
   '/api/song': typeof ApiSongRoute
   '/api/typing': typeof ApiTypingRoute
   '/api/wii': typeof ApiWiiRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/writing/$slug': typeof WritingSlugRoute
+  '/projects/': typeof ProjectsIndexRoute
   '/writing/': typeof WritingIndexRoute
 }
 export interface FileRoutesByTo {
@@ -124,7 +131,6 @@ export interface FileRoutesByTo {
   '/connect': typeof ConnectRoute
   '/home': typeof HomeRoute
   '/outside': typeof OutsideRoute
-  '/projects': typeof ProjectsRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/api/film': typeof ApiFilmRoute
   '/api/poster': typeof ApiPosterRoute
@@ -132,7 +138,9 @@ export interface FileRoutesByTo {
   '/api/song': typeof ApiSongRoute
   '/api/typing': typeof ApiTypingRoute
   '/api/wii': typeof ApiWiiRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/writing/$slug': typeof WritingSlugRoute
+  '/projects': typeof ProjectsIndexRoute
   '/writing': typeof WritingIndexRoute
 }
 export interface FileRoutesById {
@@ -142,7 +150,6 @@ export interface FileRoutesById {
   '/connect': typeof ConnectRoute
   '/home': typeof HomeRoute
   '/outside': typeof OutsideRoute
-  '/projects': typeof ProjectsRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/api/film': typeof ApiFilmRoute
   '/api/poster': typeof ApiPosterRoute
@@ -150,7 +157,9 @@ export interface FileRoutesById {
   '/api/song': typeof ApiSongRoute
   '/api/typing': typeof ApiTypingRoute
   '/api/wii': typeof ApiWiiRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/writing/$slug': typeof WritingSlugRoute
+  '/projects/': typeof ProjectsIndexRoute
   '/writing/': typeof WritingIndexRoute
 }
 export interface FileRouteTypes {
@@ -161,7 +170,6 @@ export interface FileRouteTypes {
     | '/connect'
     | '/home'
     | '/outside'
-    | '/projects'
     | '/rss.xml'
     | '/api/film'
     | '/api/poster'
@@ -169,7 +177,9 @@ export interface FileRouteTypes {
     | '/api/song'
     | '/api/typing'
     | '/api/wii'
+    | '/projects/$slug'
     | '/writing/$slug'
+    | '/projects/'
     | '/writing/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -178,7 +188,6 @@ export interface FileRouteTypes {
     | '/connect'
     | '/home'
     | '/outside'
-    | '/projects'
     | '/rss.xml'
     | '/api/film'
     | '/api/poster'
@@ -186,7 +195,9 @@ export interface FileRouteTypes {
     | '/api/song'
     | '/api/typing'
     | '/api/wii'
+    | '/projects/$slug'
     | '/writing/$slug'
+    | '/projects'
     | '/writing'
   id:
     | '__root__'
@@ -195,7 +206,6 @@ export interface FileRouteTypes {
     | '/connect'
     | '/home'
     | '/outside'
-    | '/projects'
     | '/rss.xml'
     | '/api/film'
     | '/api/poster'
@@ -203,7 +213,9 @@ export interface FileRouteTypes {
     | '/api/song'
     | '/api/typing'
     | '/api/wii'
+    | '/projects/$slug'
     | '/writing/$slug'
+    | '/projects/'
     | '/writing/'
   fileRoutesById: FileRoutesById
 }
@@ -213,7 +225,6 @@ export interface RootRouteChildren {
   ConnectRoute: typeof ConnectRoute
   HomeRoute: typeof HomeRoute
   OutsideRoute: typeof OutsideRoute
-  ProjectsRoute: typeof ProjectsRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   ApiFilmRoute: typeof ApiFilmRoute
   ApiPosterRoute: typeof ApiPosterRoute
@@ -221,7 +232,9 @@ export interface RootRouteChildren {
   ApiSongRoute: typeof ApiSongRoute
   ApiTypingRoute: typeof ApiTypingRoute
   ApiWiiRoute: typeof ApiWiiRoute
+  ProjectsSlugRoute: typeof ProjectsSlugRoute
   WritingSlugRoute: typeof WritingSlugRoute
+  ProjectsIndexRoute: typeof ProjectsIndexRoute
   WritingIndexRoute: typeof WritingIndexRoute
 }
 
@@ -260,13 +273,6 @@ declare module '@tanstack/react-router' {
       path: '/outside'
       fullPath: '/outside'
       preLoaderRoute: typeof OutsideRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects': {
-      id: '/projects'
-      path: '/projects'
-      fullPath: '/projects'
-      preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rss.xml': {
@@ -318,6 +324,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiWiiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/': {
+      id: '/projects/'
+      path: '/projects'
+      fullPath: '/projects/'
+      preLoaderRoute: typeof ProjectsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$slug': {
+      id: '/projects/$slug'
+      path: '/projects/$slug'
+      fullPath: '/projects/$slug'
+      preLoaderRoute: typeof ProjectsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/writing/': {
       id: '/writing/'
       path: '/writing'
@@ -341,7 +361,6 @@ const rootRouteChildren: RootRouteChildren = {
   ConnectRoute: ConnectRoute,
   HomeRoute: HomeRoute,
   OutsideRoute: OutsideRoute,
-  ProjectsRoute: ProjectsRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   ApiFilmRoute: ApiFilmRoute,
   ApiPosterRoute: ApiPosterRoute,
@@ -349,7 +368,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiSongRoute: ApiSongRoute,
   ApiTypingRoute: ApiTypingRoute,
   ApiWiiRoute: ApiWiiRoute,
+  ProjectsSlugRoute: ProjectsSlugRoute,
   WritingSlugRoute: WritingSlugRoute,
+  ProjectsIndexRoute: ProjectsIndexRoute,
   WritingIndexRoute: WritingIndexRoute,
 }
 export const routeTree = rootRouteImport

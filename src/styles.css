@@ -187,7 +187,8 @@ dialog::backdrop { background: none; }
 .waiting { height: 66px; }
 
 /* The 404 page shows its own picture in place of the skyline */
-.page:has(.lost) :is(#city, .under, .cards) { display: none; }
+/* A project's page is for reading, so it opens without the picture and cards */
+.page:has(.lost, .case) :is(#city, .under, .cards) { display: none; }
 .lost canvas { display: block; width: 100%; height: auto; color: var(--accent); cursor: crosshair; touch-action: pan-y; margin-bottom: 20px; }
 .lost button { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .post-row { text-decoration: none; }
@@ -198,6 +199,27 @@ dialog::backdrop { background: none; }
 .post img { max-width: 100%; height: auto; }
 .post pre { overflow-x: auto; padding: 14px; border-radius: 6px; background: var(--wash); font-size: 15px; }
 .post blockquote { margin: 0 0 16px; padding-left: 16px; border-left: 1px solid var(--line); }
+
+/* A project's own page */
+.case h3 { font-size: 20px; font-weight: 600; line-height: 1.3; margin: 36px 0 8px; text-wrap: balance; }
+.case .lead { margin-bottom: 12px; }
+.case > .links { flex-wrap: wrap; margin-bottom: 24px; }
+.case > img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 20px; }
+.case ul { margin: 0 0 16px; padding-left: 18px; }
+.case li { margin-bottom: 4px; }
+.case dt b { color: var(--text); font-weight: 600; }
+/* The parts in order, joined by a line. Yours are filled in. */
+.flow { list-style: none; margin: 12px 0 16px; padding: 0; }
+.flow li { position: relative; margin: 0; padding: 0 0 14px 26px; }
+.flow li::before { content: ""; position: absolute; left: 0; top: 8px; width: 11px; height: 11px; border: 2px solid var(--muted); border-radius: 50%; }
+.flow li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 23px; bottom: -5px; border-left: 2px solid var(--line); }
+.flow .mine::before { border-color: var(--accent); background: var(--accent); }
+.flow b { font-weight: 600; }
+.flow small { margin-left: 8px; color: var(--accent); font-size: 14px; white-space: nowrap; }
+.case > .small { margin-top: 28px; }
+.case > .small:first-child { margin-top: 0; }
+.next { border-top: 1px solid var(--line); margin-top: 40px; }
+.next > span { grid-column: 1 / -1; }
 
 /* Arriving from the channel menu */
 /* As tall as the window, so the picture is sized to that and not to the whole page */

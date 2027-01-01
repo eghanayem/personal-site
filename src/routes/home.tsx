@@ -1,10 +1,9 @@
 import { posts } from '../lib/posts'
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { about, currently, links, previously, projects } from '../content'
+import { about, currently, links, previously } from '../content'
 import type { MouseEvent } from 'react'
 import { Place } from '../components/Place'
 
-const codeOf = (name: string) => projects.find((p) => p.name === name)?.code
 const STORY = 'how-i-got-here' // the link shows up once posts/how-i-got-here.md is published
 
 export const Route = createFileRoute('/home')({ component: Home })
@@ -22,13 +21,13 @@ function Home() {
         <div>
           <dt>building</dt>
           <dd>
-            <a href={codeOf('tortes')}>tortes</a>, a time and habit tracker
+            <Link to="/projects/$slug" params={{ slug: 'tortes' }}>tortes</Link>, a time and habit tracker
           </dd>
         </div>
         <div>
           <dt>freelance</dt>
           <dd>
-            websites for people and small businesses, like <a href={codeOf('scarlett rivera hair')}>scarlett rivera hair</a>. want one? <a href="#contact" onClick={toFooter}>get in touch</a>
+            websites for people and small businesses, like <Link to="/projects/$slug" params={{ slug: 'scarlett-rivera-hair' }}>scarlett rivera hair</Link>. want one? <a href="#contact" onClick={toFooter}>get in touch</a>
           </dd>
         </div>
         <div>
