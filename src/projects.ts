@@ -532,8 +532,9 @@ export const projects: Project[] = [
     ],
     stack: 'react · javascript · cloudflare pages',
     code: 'https://github.com/eghanayem/scarlettriverahair',
+    site: 'https://scarlettriverahair.com',
     role: 'design and code',
-    status: 'rebuilt in december 2026, not online yet',
+    status: 'live since january 2027',
     shots: [
       { src: '/projects/scarlett-rivera-hair.webp', says: 'the home page', alt: 'the top of the website, which says luxury cuts, laidback vibes, above a button to book an appointment' },
       { src: '/projects/scarlett-rivera-hair-walk.webp', says: 'from the home page to prices to weddings', alt: 'a recording of the home, services and bridal pages', video: true },
@@ -568,7 +569,7 @@ export const projects: Project[] = [
       {
         part: 'hosting',
         with: 'cloudflare pages',
-        is: 'will rebuild the site by itself whenever something changes on github.',
+        is: 'rebuilds the site by itself whenever something changes on github.',
         why: 'the finished site is only files, so there is no server to look after.',
       },
     ],
