@@ -22,7 +22,7 @@ flowchart LR
 | Folder | What's in it |
 | --- | --- |
 | `src/content.ts` | Most of the words: about me, jobs, links |
-| `src/projects.ts` | The projects. Each one fills a row on `/projects` and its own page |
+| `src/projects.ts` | The projects. Each one fills a row on `/projects` and its own page, with its pictures and videos in `public/projects/` |
 | `src/routes/` | One file per page. `src/routes/api/` has one file per question the page can ask |
 | `src/components/` | The parts of the pages |
 | `src/lib/` | Code that runs in the browser: pixel art, the Game of Life, colors |

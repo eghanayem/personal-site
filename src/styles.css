@@ -204,7 +204,15 @@ dialog::backdrop { background: none; }
 .case h3 { font-size: 20px; font-weight: 600; line-height: 1.3; margin: 36px 0 8px; text-wrap: balance; }
 .case .lead { margin-bottom: 12px; }
 .case > .links { flex-wrap: wrap; margin-bottom: 24px; }
-.case > img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 20px; }
+.slides { margin-bottom: 20px; }
+.case .slides ul { display: flex; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.case .slides li { flex: 0 0 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.slides figure { margin: 0; }
+.slides :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: contain; background: #000; border: 1px solid var(--line); border-radius: 6px; }
+.slides figcaption { margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1.45; text-wrap: balance; }
+.slides > p { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px 0 0; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.slides button { text-align: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 24px; cursor: pointer; }
+.slides button:disabled { opacity: .3; cursor: default; }
 .case ul { margin: 0 0 16px; padding-left: 18px; }
 .case li { margin-bottom: 4px; }
 .case dt b { color: var(--text); font-weight: 600; }
@@ -215,7 +223,10 @@ dialog::backdrop { background: none; }
 .flow li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 23px; bottom: -5px; border-left: 2px solid var(--line); }
 .flow .mine::before { border-color: var(--accent); background: var(--accent); }
 .flow b { font-weight: 600; }
-.flow small { margin-left: 8px; color: var(--accent); font-size: 14px; white-space: nowrap; }
+.flow small { margin-left: 6px; color: var(--muted); font-size: 14px; }
+.flow em { color: var(--accent); font-style: normal; white-space: nowrap; }
+.flow p { margin: 2px 0 0; }
+.flow .why { margin-top: 4px; color: var(--muted); font-size: 15px; line-height: 1.5; }
 .case > .small { margin-top: 28px; }
 .case > .small:first-child { margin-top: 0; }
 .next { border-top: 1px solid var(--line); margin-top: 40px; }

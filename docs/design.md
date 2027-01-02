@@ -57,6 +57,8 @@ It's stored scrambled and put together on a click. That's not security, only eno
 ### Project pages are plain
 Each project has its own page, without the skyline or the cards, because a recruiter who opens one came to read about the work. On team projects the parts I built are marked, so nobody has to guess.
 
+Each part says what it's made with, how it connects to the others, and why it was picked over something else. Pictures and recordings share one small slideshow. A recording is a short, silent video and not a GIF, because the same few seconds would be many times bigger as a GIF. It only downloads when someone presses play.
+
 ### Movement is optional
 If your device asks for less motion, animations are skipped, the skyline holds still and the 404 snaps into place.
 

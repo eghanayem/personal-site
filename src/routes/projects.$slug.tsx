@@ -1,4 +1,5 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
+import { Slides } from '../components/Slides'
 import { projects } from '../projects'
 
 const SITE = 'https://me.eghan.workers.dev'
@@ -19,7 +20,7 @@ export const Route = createFileRoute('/projects/$slug')({
         { name: 'description', content: p.line },
         { property: 'og:title', content: title },
         { property: 'og:description', content: p.line },
-        ...(p.picture ? [{ property: 'og:image', content: SITE + p.picture.src }] : []),
+        ...(p.shots ? [{ property: 'og:image', content: SITE + p.shots[0].src }] : []),
       ],
     }
   },
@@ -41,7 +42,7 @@ function ProjectPage() {
         {p.site && <a href={p.site}>{p.siteIs ?? 'see it live'}</a>}
         <a href={p.code}>view code</a>
       </p>
-      {p.picture && <img src={p.picture.src} alt={p.picture.alt} width={1200} height={750} />}
+      {p.shots && <Slides shots={p.shots} />}
       <dl>{facts.map(([name, is]) => is && <div key={name}><dt>{name}</dt><dd>{is}</dd></div>)}</dl>
 
       <h3>the problem</h3>
@@ -53,17 +54,24 @@ function ProjectPage() {
 
       {p.team && <><h3>what i did</h3>{points}</>}
 
-      <h3>how it works</h3>
+      <h3>how it's built</h3>
+      <p>each part, what it's made with, and how it connects to the rest.{p.team && ' the filled dots are mine.'}</p>
       <ol className="flow">
         {p.how.map((step) => (
           <li key={step.part} className={step.mine ? 'mine' : undefined}>
-            <b>{step.part}</b> {step.is}{step.mine && <small>my part</small>}
+            <b>{step.part}</b> <small>{step.with}{step.mine && <em> · my part</em>}</small>
+            <p>{step.is}</p>
+            {step.why && <p className="why"><b>why:</b> {step.why}</p>}
           </li>
         ))}
       </ol>
 
-      <h3>the hard part: {p.hard.title}</h3>
-      {p.hard.text.map((part) => <p key={part}>{part}</p>)}
+      {p.hard.map((hard) => (
+        <section key={hard.title}>
+          <h3>a hard part: {hard.title}</h3>
+          {hard.text.map((part) => <p key={part}>{part}</p>)}
+        </section>
+      ))}
 
       {p.numbers && (
         <>
